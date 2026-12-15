@@ -1,28 +1,34 @@
 /* ============================================================
    Portfolio JS — Rémi Misery
    ============================================================ */
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
-  const isSubpage = window.location.pathname.includes("pages");
+  const isSubpage = /\/pages\//.test(window.location.pathname);
   const base = isSubpage ? "../" : "";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- inject header ---- */
+  const links = [
+    ["index.html", "Accueil"],
+    ["pages/cv.html", "CV"],
+    ["pages/projets.html", "Projets"],
+    ["pages/stage.html", "Stage"],
+    ["pages/experience.html", "Expérience"],
+    ["pages/apropos.html", "À propos"],
+    ["pages/bilan.html", "Bilan"],
+    ["pages/contact.html", "Contact"]
+  ];
   const headerHTML = `
   <header>
     <div class="nav-inner">
-      <a href="${base}index.html" class="nav-logo">R<span>.</span>Misery</a>
-      <nav>
+      <a href="${base}index.html" class="nav-logo" aria-label="Rémi Misery — accueil">R<span>.</span>Misery</a>
+      <nav aria-label="Navigation principale">
         <ul id="nav-menu">
-          <li><a href="${base}index.html">Accueil</a></li>
-          <li><a href="${base}pages/cv.html">CV</a></li>
-          <li><a href="${base}pages/projets.html">Projets</a></li>
-          <li><a href="${base}pages/stage.html">Stage</a></li>
-          <li><a href="${base}pages/experience.html">Expérience</a></li>
-          <li><a href="${base}pages/apropos.html">À propos</a></li>
-          <li><a href="${base}pages/bilan.html">Bilan</a></li>
-          <li><a href="${base}pages/contact.html">Contact</a></li>
+          ${links.map(([href, label]) => `<li><a href="${base}${href}">${label}</a></li>`).join("")}
         </ul>
       </nav>
-      <button class="burger" id="nav-toggle" aria-label="Menu">
+      <button class="burger" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -30,103 +36,176 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
 
   /* ---- active link ---- */
-  const path = window.location.pathname;
-  document.querySelectorAll("nav ul li a").forEach(link => {
-    const href = link.getAttribute("href");
-    if (path.endsWith(href.replace(/^\.\.\//, "").replace(/^\.\//, ""))) {
+  let current = window.location.pathname.split("/").pop() || "index.html";
+  if (!current.endsWith(".html")) current = "index.html";
+  document.querySelectorAll("#nav-menu a").forEach(link => {
+    const file = link.getAttribute("href").split("/").pop();
+    if (file === current) {
       link.classList.add("active");
-    }
-    if (path.endsWith("index.html") && href.endsWith("index.html")) {
-      link.classList.add("active");
-    }
-    if ((path === "/" || path.endsWith("/")) && href.endsWith("index.html")) {
-      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
     }
   });
 
   /* ---- burger toggle ---- */
   const toggle = document.getElementById("nav-toggle");
   const menu = document.getElementById("nav-menu");
-  if (toggle && menu) {
-    toggle.addEventListener("click", () => {
-      menu.classList.toggle("show");
-      toggle.classList.toggle("open");
-    });
-    menu.querySelectorAll("a").forEach(a =>
-      a.addEventListener("click", () => {
-        menu.classList.remove("show");
-        toggle.classList.remove("open");
-      })
-    );
-  }
+  const setMenu = (open) => {
+    menu.classList.toggle("show", open);
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  };
+  toggle.addEventListener("click", () => setMenu(!menu.classList.contains("show")));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("show")) { setMenu(false); toggle.focus(); }
+  });
+  document.addEventListener("click", e => {
+    if (menu.classList.contains("show") && !e.target.closest("header")) setMenu(false);
+  });
 
-  /* ---- scroll progress bar ---- */
+  /* ---- back to top button ---- */
+  document.body.insertAdjacentHTML("beforeend",
+    `<button id="to-top" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>`);
+  const toTop = document.getElementById("to-top");
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+
+  /* ---- scroll: progress bar, hide nav, back-to-top ---- */
   const bar = document.getElementById("progress-bar");
-  if (bar) {
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = h > 0 ? ((window.scrollY / h) * 100) + "%" : "0%";
-    }, { passive: true });
-  }
-
-  /* ---- hide/show nav on scroll ---- */
-  let lastY = 0;
   const header = document.querySelector("header");
-  window.addEventListener("scroll", () => {
+  let lastY = 0, ticking = false;
+  const onScroll = () => {
     const y = window.scrollY;
-    if (y > 200 && y > lastY) header.classList.add("hide-nav");
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = h > 0 ? (y / h) * 100 + "%" : "0%";
+    if (y > 200 && y > lastY && !menu.classList.contains("show")) header.classList.add("hide-nav");
     else header.classList.remove("hide-nav");
+    toTop.classList.toggle("show", y > 600);
     lastY = y;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
+  header.addEventListener("focusin", () => header.classList.remove("hide-nav"));
 
   /* ---- reveal on scroll ---- */
   const reveals = document.querySelectorAll(".reveal, .reveal-children");
-  if (reveals.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+  if (!("IntersectionObserver" in window) || reduceMotion) {
+    reveals.forEach(el => el.classList.add("visible"));
+  } else if (reveals.length) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach(el => io.observe(el));
+    // filet de sécurité : tout afficher si l'utilisateur arrive via une ancre / impression
+    window.addEventListener("beforeprint", () => reveals.forEach(el => el.classList.add("visible")));
+  }
+
+  /* ---- animated counters (home KPI) ---- */
+  const counters = document.querySelectorAll("[data-count]");
+  const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g, " ");
+  const runCounter = el => {
+    const target = parseInt(el.dataset.count, 10);
+    const prefix = el.dataset.prefix || "";
+    if (reduceMotion) { el.textContent = prefix + fmt(target); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (counters.length && "IntersectionObserver" in window) {
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(c => co.observe(c));
   }
 
   /* ---- complexity bars (animate width on reveal) ---- */
   const bars = document.querySelectorAll(".complexity-fill[data-pct]");
   if (bars.length) {
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const pct = e.target.getAttribute("data-pct");
-          requestAnimationFrame(() => { e.target.style.width = pct + "%"; });
-          barObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    bars.forEach(b => barObserver.observe(b));
+    const setW = b => { b.style.width = b.dataset.pct + "%"; };
+    if (!("IntersectionObserver" in window)) bars.forEach(setW);
+    else {
+      const barObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { requestAnimationFrame(() => setW(e.target)); barObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.3 });
+      bars.forEach(b => barObserver.observe(b));
+    }
   }
 
-  /* ---- project filters ---- */
+  /* ---- project filters (with counts) ---- */
   const filterBar = document.getElementById("project-filters");
   const grid = document.getElementById("project-grid");
   if (filterBar && grid) {
     const cards = Array.from(grid.querySelectorAll(".project-card"));
-    filterBar.addEventListener("click", (ev) => {
+    filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+      const f = btn.dataset.filter;
+      const n = f === "all" ? cards.length : cards.filter(c => c.dataset.cat === f).length;
+      if (n === 0) { btn.remove(); return; }
+      btn.insertAdjacentHTML("beforeend", `<span class="n">${n}</span>`);
+      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+    });
+    filterBar.addEventListener("click", ev => {
       const btn = ev.target.closest(".filter-btn");
       if (!btn) return;
-      filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      filterBar.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
-      const f = btn.getAttribute("data-filter");
+      btn.setAttribute("aria-pressed", "true");
+      const f = btn.dataset.filter;
       cards.forEach(card => {
-        const show = (f === "all" || card.getAttribute("data-cat") === f);
+        const show = f === "all" || card.dataset.cat === f;
         card.style.display = show ? "" : "none";
+        if (show) {
+          card.classList.add("visible");
+          card.querySelectorAll(".complexity-fill[data-pct]").forEach(b => { b.style.width = b.dataset.pct + "%"; });
+        }
       });
     });
   }
 
-  /* ---- loader ---- */
-  const loader = document.getElementById("loader");
-  if (loader) {
-    window.addEventListener("load", () => {
-      loader.classList.add("hide");
-      setTimeout(() => loader.remove(), 600);
+  /* ---- contact form (AJAX, real feedback) ---- */
+  const form = document.getElementById("contact-form");
+  if (form) {
+    const status = document.getElementById("form-status");
+    const submit = form.querySelector("button[type=submit]");
+    const show = (cls, msg) => { status.className = "form-status " + cls; status.textContent = msg; };
+    form.addEventListener("submit", async ev => {
+      if (!window.fetch) return; // envoi classique
+      ev.preventDefault();
+      if (form.querySelector("[name=_honey]").value) return;
+      submit.disabled = true;
+      show("pending", "Envoi en cours…");
+      try {
+        const res = await fetch(form.dataset.ajax, {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: new FormData(form)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && String(data.success) !== "false") {
+          show("ok", "Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.");
+          form.reset();
+        } else {
+          throw new Error(data.message || "Erreur d'envoi");
+        }
+      } catch (err) {
+        show("err", "L'envoi a échoué. Vous pouvez m'écrire directement à remi.misery@etu.univ-poitiers.fr.");
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
+
+  /* ---- loader (legacy) ---- */
+  const loader = document.getElementById("loader");
+  if (loader) loader.remove();
 });
