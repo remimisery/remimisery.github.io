@@ -5,14 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Expériences professionnelles de Rémi Misery — stage de développement, industrie, BTP, restauration.">
   <title>Expérience — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/experience.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Expérience — Rémi Misery">
+  <meta property="og:description" content="Expériences professionnelles de Rémi Misery — stage de développement, industrie, BTP, restauration.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/experience.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/png" href="../assets/images/photo.jpg">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <div id="progress-bar"></div>
 
-<div class="page-wrap">
+<main class="page-wrap" id="main">
 
   <section class="reveal">
     <h2>Expériences professionnelles</h2>
@@ -20,36 +36,49 @@
   </section>
 
   <!-- STAGE TIKIMOB -->
-  <div class="card reveal">
+  <div class="card reveal" style="border-color: rgba(245,197,24,.3);">
     <span class="tag">Stage de fin de BUT</span>
-    <div class="timeline-date">7 avril – 12 juin 2026 · Tikimob</div>
-    <h3>Tikimob (groupe e-commerce) — Développeur full-stack / Concepteur d'un mini-ERP de production</h3>
-    <p>Tikimob est un fabricant français de mobilier en kit sur mesure, qui opère treize boutiques WooCommerce (France, Espagne, Allemagne, Italie et marques spécialisées) convergeant toutes vers un atelier de production unique et fortement automatisé, près de La Rochelle.</p>
-    <p>Mon stage s'est articulé autour de deux missions complémentaires que j'ai menées de bout en bout : analyse du besoin, modélisation, développement, déploiement en production et dialogue continu avec les opérateurs.</p>
+    <div class="timeline-date">7 avril – 12 juin 2026 · Périgny (La Rochelle)</div>
+    <h3>Tikimob (groupe e-commerce) — Développeur full-stack, concepteur d'un mini-ERP de production</h3>
+    <p>Tikimob est un fabricant français de mobilier en kit sur mesure. Il opère treize boutiques WooCommerce (France, Espagne, Allemagne, Italie et marques spécialisées : vans, cuisines, mobilier carton, rénovation de placards…). Toutes ces boutiques convergent vers un atelier de production unique et fortement automatisé, près de La Rochelle.</p>
+    <p>J'ai mené de bout en bout deux missions complémentaires, sous la responsabilité de mon tuteur Fabien Benetreau. J'ai pris en charge l'analyse du besoin, la modélisation, le développement, le déploiement en production et le dialogue continu avec les opérateurs.</p>
+
+    <div class="stat-grid reveal-children">
+      <div class="stat"><div class="stat-num">~80 <small>min/j</small></div><div class="stat-label">gagnées par opérateur</div></div>
+      <div class="stat"><div class="stat-num">13</div><div class="stat-label">sites centralisés</div></div>
+      <div class="stat"><div class="stat-num">60</div><div class="stat-label">routes d'API REST</div></div>
+    </div>
 
     <h4>Mission 1 — le mini-ERP « Suivi Commandes »</h4>
-    <p>Conception et développement d'un plugin WordPress (environ 33 000 lignes de code, 18 fichiers) en architecture API-first : back-end PHP exposant une API REST de 60 routes, front-end Vue.js fonctionnant comme une Single Page Application. Il remplace un fichier Excel partagé et centralise les commandes des treize boutiques dans un tableau de bord unifié.</p>
+    <p>Un plugin WordPress d'environ 33 000 lignes de code (18 fichiers) en architecture API-first : un back-end PHP exposant 60 routes REST et un front-end Vue.js en application monopage. Il remplace un fichier Excel partagé de sept onglets et centralise les commandes des treize boutiques.</p>
     <ul>
-      <li>Import multi-sites automatique via l'API REST WooCommerce, avec stratégie d'import par lots dégradée en trois niveaux pour résister aux sites lents.</li>
-      <li>Workflow de production modélisé en machine à états (du bureau d'étude à l'expédition), avec boucle qualité et rétrogradation automatique en cas de non-conformité.</li>
-      <li>Synchronisation bidirectionnelle (« chemin retour ») renvoyant les modifications de l'atelier vers les sites d'origine, avec détection de conflit et file d'attente persistante.</li>
-      <li>Système de rôles granulaires (RBAC, une vingtaine de profils) et base de données MySQL de 18 tables, avec migrations automatisées.</li>
-      <li>Modules avancés : tableau de bord analytique, archivage automatique, tickets SAV, gestion des paiements en plusieurs fois, extraction des dimensions par expressions régulières.</li>
+      <li><strong>Recueil du besoin</strong> auprès du bureau d'étude, du lancement et des opérateurs, qui a fait émerger des besoins absents du cahier des charges (circuits quincaillerie et carton, acomptes, exports transporteurs, retours qualité).</li>
+      <li><strong>Modélisation</strong> d'une base MySQL de 18 tables, avec des migrations automatiques et un historique horodaté de chaque changement d'état.</li>
+      <li><strong>Import multi-sites</strong> via l'API WooCommerce : scan léger, import groupé et stratégie dégradée à trois niveaux pour résister aux sites lents.</li>
+      <li><strong>Interface par poste</strong> : une vue dédiée par rôle, avec édition en ligne par double-clic, tri par ancienneté et alerte rouge sur les commandes en retard.</li>
+      <li><strong>Workflow de production</strong> en machine à états, du bureau d'étude à l'expédition. Une boucle qualité ramène automatiquement une pièce non conforme au poste concerné.</li>
+      <li><strong>Synchronisation bidirectionnelle</strong> vers les sites d'origine, avec détection de conflit et file d'attente persistante.</li>
+      <li><strong>Système de rôles (RBAC)</strong> d'une vingtaine de profils, avec des permissions vérifiées côté serveur.</li>
+      <li><strong>Modules avancés</strong> : tableau de bord analytique (Chart.js), archivage automatique, tickets SAV, gestion des acomptes et soldes, notifications.</li>
     </ul>
 
     <h4>Mission 2 — outil de conversion transport</h4>
-    <p>Reprise et modernisation d'un classeur Excel à macros VBA (environ 3 750 lignes) : comprendre la logique métier (calcul du poids des panneaux, regroupement des pièces en colis, routage transporteur par département), la documenter, puis la ré-implémenter en PHP pour l'intégrer directement au plugin — afin qu'un opérateur n'ait plus à ouvrir Excel ni à ressaisir les données client.</p>
+    <p>J'ai repris un classeur Excel à macros VBA d'environ 3 750 lignes et reconstitué sa logique métier : poids des panneaux, regroupement des pièces en colis, routage transporteur par département. Je l'ai documentée, puis ré-implémentée en PHP dans le plugin. Huit fichiers (EDI transporteur, fichiers d'usinage, bon de livraison, étiquettes, feuille pilotant la machine à cartons…) se génèrent désormais en un clic depuis la commande, sans ressaisie des données client.</p>
 
     <h4>Impact mesurable</h4>
     <ul>
-      <li>Gain de productivité estimé à environ 80 minutes par jour et par opérateur, soit près de 290 heures par an.</li>
-      <li>Import de cinquante commandes multi-sites passé de plusieurs heures manuelles à moins de dix minutes automatisées.</li>
-      <li>Élimination des conflits d'accès concurrent qui bloquaient le travail sur le fichier Excel partagé, et fin des erreurs de ressaisie.</li>
+      <li>Environ 80 minutes gagnées par jour et par opérateur, soit près de 290 heures par an.</li>
+      <li>Import de cinquante commandes multi-sites ramené de 2 à 3 heures manuelles à moins de dix minutes.</li>
+      <li>Fin des conflits d'accès au fichier partagé et des erreurs de ressaisie.</li>
+      <li>Cahier des charges livré à 100 % (11 exigences), accompagné d'un manuel de maintenance d'environ 18 pages.</li>
     </ul>
 
-    <p><strong>Compétences développées :</strong> développement full-stack (PHP, Vue.js, SQL, API REST), écosystème WordPress/WooCommerce (HPOS, ACF), modélisation métier, reprise et portage de code (VBA → PHP), résolution de problèmes complexes, développement itératif avec tests terrain auprès des opérateurs.</p>
+    <p><strong>Compétences développées :</strong> développement full-stack (PHP, Vue.js, SQL, API REST), écosystème WordPress / WooCommerce, modélisation métier, portage de code (VBA vers PHP), débogage en production, recueil du besoin et vulgarisation.</p>
 
-    <div class="mt-40"><a href="stage.html" class="btn btn-primary">Lire l'étude de cas détaillée du stage</a></div>
+    <div class="mt-40 hero-cta">
+      <a href="stage.html" class="btn btn-primary">Lire l'étude de cas détaillée</a>
+      <a href="../assets/docs/Rapport_de_stage_Tikimob.pdf" download class="btn btn-outline">Rapport de stage (PDF)</a>
+    </div>
   </div>
 
   <!-- DL ATLANTIQUE -->
@@ -136,9 +165,15 @@
     <p><strong>Compétences développées :</strong> rigueur manuelle, travail d'équipe, respect des consignes, initiation au BTP.</p>
   </div>
 
-</div>
+</main>
 
 <footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_Alternance.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
   <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
 </footer>
 </body>

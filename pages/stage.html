@@ -5,26 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Stage de fin de BUT de Rémi Misery chez Tikimob : conception et développement d'un mini-ERP de production sous WordPress (PHP, Vue.js, API REST) et portage d'un outil de conversion transport VBA vers PHP.">
   <title>Stage Tikimob — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/stage.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Stage Tikimob — Rémi Misery">
+  <meta property="og:description" content="Stage de fin de BUT de Rémi Misery chez Tikimob : conception et développement d'un mini-ERP de production sous WordPress (PHP, Vue.js, API REST) et portage d'un outil de conversion transport VBA vers PHP.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/stage.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/png" href="../assets/images/photo.jpg">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="progress-bar"></div>
 <div id="progress-bar"></div>
 
-<div class="page-wrap">
+<main class="page-wrap" id="main">
 
   <!-- ===================== HERO ===================== -->
   <section class="stage-hero reveal">
     <span class="kicker">Stage de fin de BUT · 2026</span>
     <h1>Conception d'un mini-ERP de production sous WordPress</h1>
-    <p class="lead">De l'Excel partagé à l'outil de gestion industrielle : un projet mené de bout en bout pour Tikimob, fabricant français de mobilier en kit sur mesure — analyse du besoin, modélisation, développement full-stack, déploiement en production et dialogue continu avec les opérateurs de l'atelier.</p>
+    <p class="lead">De l'Excel partagé à l'outil de gestion industrielle : un projet mené de bout en bout pour Tikimob, fabricant français de mobilier en kit sur mesure. J'ai pris en charge l'analyse du besoin, la modélisation, le développement full-stack et le déploiement en production, en dialogue continu avec les opérateurs de l'atelier.</p>
     <div class="stage-meta">
       <div><b>Entreprise</b> · Tikimob (groupe e-commerce)</div>
       <div><b>Période</b> · 7 avril – 12 juin 2026</div>
       <div><b>Rôle</b> · Développeur full-stack</div>
       <div><b>Tuteur entreprise</b> · Fabien Benetreau</div>
       <div><b>Tuteur pédagogique</b> · Éric Payet</div>
+    </div>
+    <div class="hero-cta" style="margin-top:26px">
+      <a href="../assets/docs/Rapport_de_stage_Tikimob.pdf" download class="btn btn-primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Rapport de stage (PDF, 45 p.)
+      </a>
+      <a href="#mission1" class="btn btn-outline">Aller aux missions</a>
     </div>
   </section>
 
@@ -35,138 +59,385 @@
     <div class="stat"><div class="stat-num">~33 000</div><div class="stat-label">lignes de code, réparties en 18 fichiers</div></div>
     <div class="stat"><div class="stat-num">60</div><div class="stat-label">routes d'API REST développées sur mesure</div></div>
     <div class="stat"><div class="stat-num">18</div><div class="stat-label">tables de base de données modélisées</div></div>
-    <div class="stat"><div class="stat-num">2</div><div class="stat-label">missions complémentaires menées en parallèle</div></div>
+    <div class="stat"><div class="stat-num">11/11</div><div class="stat-label">exigences du cahier des charges livrées en production</div></div>
   </div>
 
-  <div class="text-center mt-40 reveal">
-    <a href="../assets/docs/Rapport_de_stage_Tikimob.pdf" download class="btn btn-primary">Télécharger le rapport de stage complet (PDF)</a>
-  </div>
+  <!-- ===================== SOMMAIRE ===================== -->
+  <nav class="toc reveal" aria-label="Sommaire de l'étude de cas">
+    <span class="toc-title">Sommaire</span>
+    <a href="#entreprise">L'entreprise</a>
+    <a href="#probleme">Le problème</a>
+    <a href="#cdc">Cahier des charges</a>
+    <a href="#mission1">Mission 1 — mini-ERP</a>
+    <a href="#mission2">Mission 2 — transport</a>
+    <a href="#difficultes">Difficultés</a>
+    <a href="#resultats">Résultats</a>
+    <a href="#competences">Compétences</a>
+  </nav>
 
   <!-- ===================== L'ENTREPRISE ===================== -->
-  <div class="card reveal">
-    <h3>L'entreprise — Tikimob</h3>
-    <p>Tikimob est un fabricant français, fort de plus de trente ans d'expérience, spécialisé dans la conception et la vente en ligne de mobilier en kit sur mesure. Chaque meuble est conçu à la commande grâce à un configurateur 3D développé en interne — le client définit lui-même dimensions, agencement, coloris et finitions — puis fabriqué en France, dans un atelier unique, avant d'être emballé en kit et expédié.</p>
-    <p>L'originalité du groupe tient à son modèle industriel : toutes les commandes, qu'elles viennent du site français, espagnol, allemand ou italien, ou de l'une des marques spécialisées (vans, cuisines, mobilier carton, rénovation de placards…), convergent vers un même atelier. C'est précisément cette centralisation, doublée d'un atelier fortement automatisé, qui rend nécessaire un outil capable d'agréger des commandes hétérogènes venues de l'ensemble du groupe.</p>
-    <h4>Un atelier 4.0</h4>
-    <p>La production est concentrée dans une usine française largement automatisée, implantée à Périgny, près de La Rochelle, et bâtie en partenariat avec le fabricant de machines Biesse : magasin automatisé d'environ 1 800 panneaux, centre d'usinage 3 axes au millimètre, étiquetage à codes-barres pour la traçabilité, et machine de fabrication de cartons sur mesure. Un atelier piloté numériquement ne pouvait pas rester suivi, côté commandes, par un simple fichier Excel ressaisi à la main : c'est tout l'objet de mon stage.</p>
-  </div>
+  <section class="card reveal" id="entreprise">
+    <span class="section-num">01</span>
+    <h3>L'entreprise : Tikimob</h3>
+    <p>Tikimob est un fabricant français, fort de plus de trente ans d'expérience, spécialisé dans la conception et la vente en ligne de mobilier en kit sur mesure. Chaque meuble est conçu à la commande grâce à un <strong>configurateur 3D développé en interne</strong> : le client définit lui-même dimensions, agencement, coloris et finitions, avec un prix mis à jour en temps réel. Le meuble est ensuite fabriqué en France à partir de panneaux mélaminés, garanti dix ans et expédié en kit. Cette production à la commande limite le gaspillage et permet des meubles pensés pour des configurations complexes (sous-pente, sous-escalier, angle…).</p>
+
+    <h4>Un groupe de 13 boutiques en ligne, un seul atelier</h4>
+    <p>Toutes les commandes, quelle que soit leur provenance, convergent vers le même atelier. C'est cette centralisation qui rend indispensable un outil capable d'agréger des commandes hétérogènes.</p>
+    <div class="site-cloud">
+      <span>Tikimob FR</span><span>Tikimob ES</span><span>Tikimob DE</span><span>Tikimob IT</span>
+      <span>Tikivan <em>vans</em></span><span>Atelier TKM <em>pros</em></span><span>RenovPlacard</span><span>Mobbia</span>
+      <span>Tipano <em>panneaux</em></span><span>Fabrique du Carton</span><span>Loft Collection</span><span>Cuisina9 <em>cuisines</em></span><span>Frontenmeister <em>DE</em></span>
+    </div>
+
+    <h4>Un atelier 4.0 à Périgny</h4>
+    <p>L'usine, implantée près de La Rochelle et bâtie avec le fabricant de machines Biesse, est largement automatisée :</p>
+    <div class="mini-grid">
+      <div><b>~1 800 panneaux</b><span>stockés dans un magasin automatisé qui alimente directement les machines</span></div>
+      <div><b>Centre d'usinage 3 axes</b><span>découpe au millimètre des pièces conçues en 3D par les clients</span></div>
+      <div><b>Codes-barres</b><span>chaque panneau est étiqueté pour assurer la traçabilité</span></div>
+      <div><b>Cartons sur mesure</b><span>une machine adapte l'emballage aux dimensions exactes de chaque meuble</span></div>
+    </div>
+
+    <h4>La chaîne de production que j'ai modélisée</h4>
+    <ol class="steps">
+      <li><b>Bureau d'étude</b> reçoit la commande et crée les plans techniques du meuble.</li>
+      <li><b>Lancement</b> contrôle les plans, modélise les panneaux à découper et envoie les fichiers aux commandes numériques.</li>
+      <li><b>Usinage</b> découpe et façonne les panneaux.</li>
+      <li><b>Plaqueuse</b> pose le chant (la bande qui habille la tranche des panneaux).</li>
+      <li><b>Contrôle / Emballage</b> vérifie la qualité de chaque pièce puis conditionne le meuble en kit.</li>
+      <li><b>Préparation palette</b> regroupe les colis d'une même commande.</li>
+      <li><b>Attente expédition</b> : la commande attend l'enlèvement par le transporteur.</li>
+      <li><b>Expédition / Expédié</b> : départ effectif, puis clôture de la commande.</li>
+    </ol>
+    <div class="callout"><p><strong>Deux circuits particuliers.</strong> Les commandes avec <em>quincaillerie</em> (vis, charnières, coulisses) sont dupliquées dès le Lancement dans un circuit dédié ; la copie disparaît une fois traitée. Les commandes de <em>mobilier carton</em> sautent l'usinage et rejoignent directement l'attente d'expédition.</p></div>
+  </section>
 
   <!-- ===================== CONTEXTE & PROBLÈME ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="probleme">
+    <span class="section-num">02</span>
     <h3>Le point de départ : un fichier Excel partagé</h3>
-    <p>À mon arrivée, le suivi de production reposait entièrement sur un fichier Excel partagé entre les postes de l'atelier, structuré en sept onglets. Un excellent point de départ, mais qui atteignait ses limites. Une grande partie de mon travail initial a consisté à approfondir chaque besoin en interrogeant tour à tour le bureau d'étude, le lancement et les opérateurs — faisant émerger des besoins absents du cahier des charges initial (circuits quincaillerie et cartons, acomptes, exports transporteurs, retours qualité…).</p>
-    <h4>Les limites identifiées</h4>
-    <ul>
-      <li>Édition impossible à plusieurs : une seule personne à la fois, d'où files d'attente et conflits de versions.</li>
-      <li>Saisie manuelle de chaque commande depuis WooCommerce — source d'erreurs et de perte de temps.</li>
-      <li>Aucune traçabilité (impossible de savoir qui avait modifié quoi, et quand) ni contrôle d'accès.</li>
-      <li>Données fragiles, aucune automatisation des calculs, et couverture limitée historiquement à un seul site.</li>
+    <p>À mon arrivée, le suivi de production reposait sur un fichier Excel partagé de <strong>sept onglets</strong> : une vue d'ensemble (24 colonnes), une vue « Bureau » (40 colonnes), puis un onglet par poste (Usinage, Plaqueuse, Contrôle Emballage, Expédition) et un gabarit. Le besoin m'a lui-même été transmis sous forme d'un fichier Excel décrivant les colonnes souhaitées par chaque poste. Une grande partie de mon travail initial a consisté à approfondir ce besoin en interrogeant le bureau d'étude, le lancement et les opérateurs. Ces échanges ont fait apparaître des besoins absents du document : circuits quincaillerie et carton, acomptes, exports transporteurs, retours qualité.</p>
+
+    <h4>Les 8 limites identifiées</h4>
+    <div class="limits-grid">
+      <div><b>1</b>Édition impossible à plusieurs : files d'attente et conflits de versions</div>
+      <div><b>2</b>Saisie manuelle de chaque commande depuis WooCommerce</div>
+      <div><b>3</b>Aucune traçabilité : qui a modifié quoi, et quand ?</div>
+      <div><b>4</b>Pas de contrôle d'accès, données commerciales visibles de tous</div>
+      <div><b>5</b>Données fragiles en cas de corruption ou de fausse manipulation</div>
+      <div><b>6</b>Aucune automatisation des surfaces, dimensions et agrégations</div>
+      <div><b>7</b>Un seul site couvert (Tikimob FR) sur treize</div>
+      <div><b>8</b>Recherche lente, site par site, dans chaque WordPress</div>
+    </div>
+
+    <h4>Mesurer le temps perdu</h4>
+    <p>Pour objectiver l'intérêt du projet, j'ai mené avec mon tuteur une estimation comparative, tâche par tâche :</p>
+    <div class="table-wrap">
+      <table class="data-table compare">
+        <thead><tr><th>Tâche</th><th>Excel</th><th>Plugin</th><th>Gain</th></tr></thead>
+        <tbody>
+          <tr><td>Saisie d'une nouvelle commande</td><td>10–15 min</td><td>automatique</td><td><span class="gain" style="--g:100%">100 %</span></td></tr>
+          <tr><td>Recherche d'une commande</td><td>3–5 min</td><td>30 s</td><td><span class="gain" style="--g:85%">~85 %</span></td></tr>
+          <tr><td>Mise à jour de l'état (par poste)</td><td>8–12 min</td><td>30 s</td><td><span class="gain" style="--g:95%">~95 %</span></td></tr>
+          <tr><td>Vérification du poids total</td><td>2–3 min</td><td>automatique</td><td><span class="gain" style="--g:100%">100 %</span></td></tr>
+          <tr><td>Import de 50 commandes multi-sites</td><td>2 h – 3 h</td><td>5–10 min</td><td><span class="gain" style="--g:95%">~95 %</span></td></tr>
+          <tr><td>Gestion d'une non-conformité</td><td>5–10 min</td><td>1 min</td><td><span class="gain" style="--g:85%">~85 %</span></td></tr>
+          <tr class="total"><td>Total estimé / jour (30 commandes)</td><td>~90 min</td><td>~10 min</td><td><span class="gain" style="--g:89%">~89 %</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p><strong>Le bénéfice central du projet :</strong> environ <strong>80 minutes gagnées par jour et par opérateur</strong>, soit plus de 6 heures par semaine et près de <strong>290 heures par an</strong> sur 220 jours ouvrés.</p></div>
+  </section>
+
+  <!-- ===================== CAHIER DES CHARGES ===================== -->
+  <section class="card reveal" id="cdc">
+    <span class="section-num">03</span>
+    <h3>Le cahier des charges consolidé, entièrement livré</h3>
+    <ul class="checklist">
+      <li><b>CC1</b> Centraliser les commandes de tous les sites dans un tableau unique</li>
+      <li><b>CC2</b> Automatiser l'import via l'API REST WooCommerce</li>
+      <li><b>CC3</b> Proposer des vues filtrées par poste de travail</li>
+      <li><b>CC4</b> Implémenter un workflow de production avec progression d'état automatisée</li>
+      <li><b>CC5</b> Mettre en place un système de rôles (RBAC)</li>
+      <li><b>CC6</b> Extraire automatiquement dimensions et surfaces depuis les noms de produits</li>
+      <li><b>CC7</b> Gérer la non-conformité avec retour automatique au poste concerné</li>
+      <li><b>CC8</b> Synchroniser les données dans les deux sens avec les sites distants</li>
+      <li><b>CC9</b> S'intégrer nativement à WordPress / WooCommerce sous forme de plugin</li>
+      <li><b>CC10</b> Fournir un tableau de bord analytique de pilotage</li>
+      <li><b>CC11</b> Automatiser la génération des fichiers d'usinage et de transport</li>
     </ul>
-    <div class="callout"><p><strong>Le bénéfice central du projet :</strong> le passage de l'Excel au plugin représente un gain estimé d'environ <strong>80 minutes par jour et par opérateur</strong> sur les tâches de suivi, soit plus de 6 heures par semaine et près de <strong>290 heures par an</strong> de temps libéré pour les équipes.</p></div>
-  </div>
+    <p class="mb-0">Le périmètre livré dépasse même le cahier des charges initial, avec les <strong>tickets SAV</strong>, la <strong>gestion des paiements en plusieurs fois</strong> et l'<strong>archivage automatique</strong>.</p>
+  </section>
 
   <!-- ===================== MISSION 1 ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="mission1">
+    <span class="section-num">04</span>
     <div class="mission-block">
       <span class="mission-tag">Mission 1 — principale</span>
       <h3>Le mini-ERP « Suivi Commandes »</h3>
-      <p>Concevoir, développer et déployer un outil de suivi de production sous forme de plugin WordPress, qui agrège automatiquement les commandes de tous les sites du groupe, propose à chaque opérateur une vue adaptée à son poste, modélise le workflow de fabrication, garantit la traçabilité grâce à un système de rôles et synchronise les données dans les deux sens entre l'atelier et les boutiques en ligne.</p>
+      <p>Concevoir, développer et déployer un outil de suivi de production sous forme de plugin WordPress. Il agrège automatiquement les commandes de tous les sites du groupe et propose à chaque opérateur une vue adaptée à son poste. Il modélise le workflow de fabrication, garantit la traçabilité grâce à un système de rôles et synchronise les données dans les deux sens entre l'atelier et les boutiques.</p>
     </div>
 
-    <h4>Architecture <span style="color:var(--muted);font-weight:400">— API-first</span></h4>
-    <p>Le plugin suit une architecture inspirée des applications web modernes (SPA, Single Page Application). Le serveur PHP ne renvoie pas des pages déjà construites : il expose une API REST que le navigateur interroge pour lire et écrire des données au format JSON. Côté navigateur, une application Vue.js consomme cette API et met à jour l'affichage sans jamais recharger toute la page. Cette séparation nette entre les données (l'API) et l'affichage (l'interface) rend l'expérience très fluide pour l'opérateur et rend le cœur métier réutilisable demain par un autre front-end, voire une application mobile.</p>
+    <h4>Architecture API-first</h4>
+    <p>Le serveur PHP ne renvoie pas de pages toutes faites : il expose une <strong>API REST</strong> que le navigateur interroge en JSON. Une application <strong>Vue.js</strong> consomme cette API et met à jour l'affichage sans recharger la page. L'interface est ainsi très fluide pour l'opérateur, et le cœur métier pourra demain servir à un autre front-end, voire à une application mobile.</p>
+    <div class="arch" aria-label="Schéma d'architecture">
+      <div class="arch-node">13 sites distants<small>Tikimob FR / ES / DE / IT…</small></div>
+      <div class="arch-link">webhook / API<br>⇄<br>chemin retour</div>
+      <div class="arch-node arch-core">API REST PHP<small>60 routes · class-api.php</small></div>
+      <div class="arch-link">SQL<br>⇄</div>
+      <div class="arch-node">MySQL<small>18 tables wp_sc_*</small></div>
+      <div class="arch-ui">↑ fetch JSON ↓<div class="arch-node">Interface Vue.js 3<small>SPA · ~10 500 lignes</small></div></div>
+    </div>
 
     <h4>Pile technologique</h4>
     <div class="spec-grid">
-      <div class="spec"><div class="spec-k">Front-end</div><div class="spec-v">Vue.js 3 (SPA) · Chart.js · CSS3 sur mesure</div></div>
+      <div class="spec"><div class="spec-k">Front-end</div><div class="spec-v">Vue.js 3 (SPA) · Chart.js · CSS3 sur mesure (~4 700 lignes)</div></div>
       <div class="spec"><div class="spec-k">Back-end</div><div class="spec-v">PHP 8 · API REST · hooks WooCommerce</div></div>
-      <div class="spec"><div class="spec-k">Plateforme</div><div class="spec-v">WordPress 6 · WooCommerce + HPOS</div></div>
+      <div class="spec"><div class="spec-k">Plateforme</div><div class="spec-v">WordPress 6 · WooCommerce + HPOS · hébergement OVH</div></div>
       <div class="spec"><div class="spec-k">Données</div><div class="spec-v">MySQL / MariaDB · 18 tables · Advanced Custom Fields</div></div>
+      <div class="spec"><div class="spec-k">Tâches planifiées</div><div class="spec-v">WP-Cron : file d'attente, archivage, actualisation</div></div>
+      <div class="spec"><div class="spec-k">Organisation</div><div class="spec-v">18 fichiers · environnement de test avant chaque déploiement</div></div>
     </div>
 
     <h4>Modèle de données</h4>
-    <p>Le plugin crée 18 tables personnalisées autour d'une table maîtresse <em>wp_sc_commandes</em>, entourée de tables satellites (un article par ligne avec sa surface, une ligne de suivi par poste, historique horodaté des états, file d'attente de synchronisation, archives…). Quelques choix structurants : la surface est stockée <em>par article</em> et non par commande (des meubles différents utilisent des panneaux d'épaisseurs différentes), et le statut commercial WooCommerce est volontairement séparé de l'état de production interne.</p>
+    <p>Le plugin crée 18 tables autour d'une table maîtresse <code>wp_sc_commandes</code> (une ligne par commande : client, site, état, montants, date de sortie d'usine). Autour d'elle :</p>
+    <ul>
+      <li><code>wp_sc_commande_articles</code> : un meuble par ligne avec ses dimensions et sa surface ;</li>
+      <li>une table de suivi par poste (bureau d'étude, lancement, usinage, plaqueuse, quincaillerie, contrôle, emballage, carton, attente d'expédition) ;</li>
+      <li><code>wp_sc_pieces_refaire</code>, <code>wp_sc_retours_atelier</code> et <code>wp_sc_etat_history</code> pour la qualité, le SAV et l'historique horodaté ;</li>
+      <li><code>wp_sc_push_queue</code>, <code>wp_sc_notifications</code>, <code>wp_sc_commandes_archive</code> et <code>wp_sc_sites_origine</code> pour la synchronisation, les alertes, l'archivage et les accès aux sites.</li>
+    </ul>
+    <div class="callout"><p><strong>Trois choix de modélisation.</strong> La surface est stockée <em>par article</em> et non par commande, car les meubles n'utilisent pas tous les mêmes panneaux. Le statut commercial WooCommerce est séparé de l'état de production interne. Enfin, une contrainte d'unicité garantit <em>une ligne de suivi par commande et par poste</em>.</p></div>
 
     <h4>Front-end : une vue par poste</h4>
-    <p>L'interface affiche un contenu différent selon le rôle connecté : chaque opérateur ne voit que les colonnes et actions qui le concernent, et un routage automatique l'amène sur sa vue dédiée dès la connexion (bureau d'étude, lancement, usinage, plaqueuse, contrôle/emballage, expédition, comptable…). Parmi les fonctionnalités d'interface : édition en ligne par double-clic, tri par ancienneté (logique FIFO de l'atelier), badges de statut colorés, et surlignage rouge des commandes dont la date de sortie d'usine est dépassée.</p>
+    <p>Dès la connexion, chaque opérateur est routé vers sa vue dédiée et ne voit que les colonnes et actions qui le concernent :</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Vue</th><th>Colonnes principales</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>Bureau (global)</td><td>Toutes les colonnes</td><td>Édition complète</td></tr>
+          <tr><td>Bureau d'étude</td><td>Plans techniques, opérateur, temps</td><td>Saisie plans, valider</td></tr>
+          <tr><td>Lancement</td><td>Plans, panneaux, quincaillerie</td><td>Contrôle plans, lancer</td></tr>
+          <tr><td>Usinage / Plaqueuse</td><td>Nom, n° commande, date de sortie d'usine, configurateur</td><td>Temps, commentaire, valider</td></tr>
+          <tr><td>Quincaillerie</td><td>Commandes avec quincaillerie</td><td>Préparer (la copie disparaît)</td></tr>
+          <tr><td>Contrôle / Emballage</td><td>Nom, n° commande, date de sortie d'usine</td><td>Contrôle, pièce à refaire</td></tr>
+          <tr><td>Préparation / Expédition</td><td>Poids, transporteur, palette</td><td>Monter palette, expédier</td></tr>
+          <tr><td>Comptable</td><td>Montants, acomptes, soldes</td><td>Lecture seule</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Édition en ligne</strong> par double-clic sur une cellule, sans formulaire séparé.</li>
+      <li><strong>Tri par ancienneté</strong> (logique « premier arrivé, premier servi » de l'atelier) et filtres par statut ou par site.</li>
+      <li><strong>Badges de statut colorés</strong> pour le statut commercial, distincts de l'état de production.</li>
+      <li><strong>Signalement d'urgence</strong> : les commandes dont la date de sortie d'usine est dépassée sont surlignées en rouge, avec un compteur en pied de tableau.</li>
+    </ul>
 
     <h4>Back-end : une API REST sur mesure</h4>
-    <p>Le back-end expose 60 routes couvrant la gestion des commandes, l'avancement d'état, la synchronisation, les statistiques et les exports. Le défi technique le plus marquant a été l'extraction automatique des dimensions des meubles à partir de noms de produits aux formats variés (« L=160 cm H=200 cm P=35 cm », « 70x35x15cm »…), résolue par expressions régulières avec repli d'un format sur l'autre. Un module dédié traduit par ailleurs les dizaines de libellés de statut propres à chaque site vers une poignée d'états internes communs, unifiant des boutiques hétérogènes derrière un même workflow.</p>
+    <p>L'API compte <strong>60 routes</strong> couvrant la gestion des commandes, l'avancement d'état, la synchronisation, les statistiques et les exports. Quelques exemples :</p>
+    <div class="table-wrap">
+      <table class="data-table api">
+        <tbody>
+          <tr><td><span class="verb get">GET</span></td><td><code>/commandes</code></td><td>Liste toutes les commandes</td></tr>
+          <tr><td><span class="verb post">POST</span></td><td><code>/commandes/{id}/advance</code></td><td>Fait avancer la commande au poste suivant</td></tr>
+          <tr><td><span class="verb post">POST</span></td><td><code>/commandes/{id}/push</code></td><td>Renvoie les modifications vers le site d'origine</td></tr>
+          <tr><td><span class="verb post">POST</span></td><td><code>/commandes/{id}/ticket-commande</code></td><td>Crée un ticket SAV</td></tr>
+          <tr><td><span class="verb post">POST</span></td><td><code>/commandes/{id}/export-conversion</code></td><td>Génère le fichier d'usinage (mission 2)</td></tr>
+          <tr><td><span class="verb get">GET</span></td><td><code>/stats/dashboard</code></td><td>Données du tableau de bord</td></tr>
+          <tr><td><span class="verb del">DELETE</span></td><td><code>/commandes/{id}</code></td><td>Suppression (administrateur)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Extraction des dimensions par expressions régulières.</strong> Les noms de produits suivent des formats variés (« L=160 cm H=200 cm P=35 cm », « 70x35x15cm »…). Le code essaie le format détaillé, puis se replie sur le format compact, et calcule la surface en m².</li>
+      <li><strong>Calcul automatique de la date de sortie d'usine</strong> à partir de la date de commande et d'un délai en jours ouvrés, modifiable par le bureau d'étude.</li>
+      <li><strong>Traduction des statuts.</strong> Chaque site a ses propres libellés (placage-chants, prepa-quincaille, une quarantaine de statuts transport…) : une table de correspondance les ramène à une poignée d'états internes communs.</li>
+      <li><strong>Plugin compagnon</strong> déployé sur chaque site. Il expose les données métier absentes de l'API (poids, date de sortie d'usine, plans), remonte toujours la dernière version de plan et propose un mode allégé qui accélère les imports.</li>
+    </ul>
 
-    <h4>Import multi-sites et chemin retour</h4>
-    <p>L'un des apports majeurs est l'agrégation automatique des commandes des treize sites. L'import se fait en trois phases — scan léger des identifiants, import groupé par lots, puis enrichissement local — avec une <strong>stratégie dégradée à trois niveaux</strong> (complet, sans métadonnées, minimal) pour résister aux sites lents sans jamais perdre la totalité des données. Le <strong>chemin retour</strong> referme la boucle : les modifications faites dans l'atelier (DSU, notes, statut, version de plan validée) sont renvoyées vers le site d'origine, avec détection de conflit et file d'attente persistante qui retente les envois en erreur.</p>
+    <h4>Système de rôles (RBAC)</h4>
+    <p>Une vingtaine de rôles s'appuient sur les permissions natives de WordPress, chaque permission étant vérifiée côté serveur avant toute opération :</p>
+    <div class="role-grid">
+      <div><b>Super Admin</b>Tout : vue globale, tous les postes, suppression, import, utilisateurs</div>
+      <div><b>Admin Commerce</b>Vue globale, statistiques, données commerciales</div>
+      <div><b>Admin Production</b>Vue globale, statistiques, édition de tous les postes</div>
+      <div><b>Opérateur mono-poste</b>Vue et édition d'un seul poste</div>
+      <div><b>Atelier multi-postes</b>Contrôle, emballage et attente d'expédition réunis</div>
+      <div><b>Comptable</b>Lecture des acomptes, soldes et montants</div>
+    </div>
 
-    <h4>Workflow de production — une machine à états</h4>
-    <p>Le cœur du plugin est une machine à états : une commande suit un chemin défini, sans pouvoir sauter d'étape ni revenir en arrière arbitrairement, à l'exception d'une boucle qualité.</p>
+    <h4>Import multi-sites en trois phases</h4>
+    <ol class="steps">
+      <li><b>Scan des identifiants.</b> Une requête ultra-légère ne récupère que les identifiants des commandes.</li>
+      <li><b>Import groupé.</b> Plusieurs commandes sont récupérées en un seul appel réseau : <em>un appel de 8 s au lieu de 20 appels de 5 s</em>.</li>
+      <li><b>Enrichissement local.</b> Les dimensions sont décodées, les surfaces calculées, les doublons supprimés et l'état classé avant l'insertion en base.</li>
+    </ol>
+    <div class="levels">
+      <div><b>Niveau 1 · complet</b><span>tous les champs et métadonnées · 60 s</span></div>
+      <div><b>Niveau 2 · sans métadonnées</b><span>on garde les articles · 45 s</span></div>
+      <div><b>Niveau 3 · minimal</b><span>statut, dates, client · 30 s</span></div>
+    </div>
+    <p class="small-note">Stratégie dégradée : si un niveau dépasse le délai, le plugin réessaie automatiquement avec le suivant. Au moins une partie des données est toujours récupérée, même sur un site lent.</p>
+
+    <h4>Le chemin retour : synchronisation bidirectionnelle</h4>
+    <p>Le module (environ 1 300 lignes) renvoie au site d'origine les modifications faites à l'atelier : date de sortie d'usine, notes, statut, version de plan validée.</p>
+    <ol class="steps">
+      <li>Construction des données à envoyer, champ par champ.</li>
+      <li>Traduction de l'état interne dans le statut propre à chaque site.</li>
+      <li><b>Détection de conflit</b> : si le site a été modifié entre-temps, le plugin le signale au lieu d'écraser les données.</li>
+      <li>Envoi via l'API REST du site distant.</li>
+      <li>En cas d'erreur serveur, mise en <b>file d'attente persistante</b> et nouvel essai automatique. Si seul le statut est refusé, le reste est renvoyé sans lui pour ne rien perdre.</li>
+    </ol>
+
+    <h4>Workflow de production : une machine à états</h4>
+    <p>Une commande suit un chemin défini, sans pouvoir sauter d'étape ni revenir en arrière arbitrairement, à l'exception d'une boucle qualité.</p>
     <div class="flow">
       <span>En attente</span><i>→</i><span>Bureau d'étude</span><i>→</i><span>Lancement</span><i>→</i><span>Usinage</span><i>→</i><span>Plaqueuse</span><i>→</i><span>Contrôle</span><i>→</i><span>Emballage</span><i>→</i><span>Attente exp.</span><i>→</i><span>Expédié</span>
     </div>
-    <p>Lorsque le contrôle signale une « pièce à refaire », la commande est automatiquement ramenée au poste de fabrication concerné, une alerte rouge de haute priorité est déclenchée et le signalement est tracé. Cette règle métier garantit qu'aucune pièce non conforme ne peut atteindre l'expédition sans avoir été retravaillée puis re-contrôlée.</p>
+    <ul>
+      <li><strong>Non-conformité</strong> : une « pièce à refaire » ramène automatiquement la commande au poste concerné, déclenche une alerte rouge prioritaire et laisse une trace. Aucune pièce non conforme ne peut être expédiée.</li>
+      <li><strong>Avancement contrôlé</strong> : un opérateur ne peut faire avancer que les commandes de son poste, et chaque transition est horodatée.</li>
+    </ul>
 
-    <h4>Modules avancés</h4>
-    <p>Au-delà du socle, le plugin s'est enrichi de nombreux modules nés de besoins de terrain : tableau de bord analytique (Chart.js), archivage automatique des commandes anciennes, actualisation quotidienne des sites distants, tickets SAV et retours atelier, gestion du paiement en plusieurs fois (acompte/solde), notifications internes et routes de diagnostic.</p>
-
-    <h4>Le système de rôles (RBAC)</h4>
-    <p>Le plugin implémente un contrôle d'accès basé sur les rôles, en s'appuyant sur le système natif de WordPress. Il compte une vingtaine de rôles — des administrateurs aux opérateurs mono-poste, en passant par des rôles combinés et un rôle comptable — chaque permission étant vérifiée côté serveur avant toute opération.</p>
-  </div>
+    <h4>Modules avancés, nés des besoins du terrain</h4>
+    <div class="module-grid">
+      <div><b>Tableau de bord analytique</b>Commandes par état, temps moyens par poste, charge par opérateur, taux de non-conformité, comparaison mensuelle (Chart.js)</div>
+      <div><b>Archivage automatique</b>Les commandes expédiées depuis plus de 30 jours sont archivées chaque jour</div>
+      <div><b>Actualisation quotidienne</b>Les sites distants sont réinterrogés deux fois par jour pour rafraîchir les commandes actives</div>
+      <div><b>Tickets SAV</b>Une commande déjà avancée peut être renvoyée vers n'importe quel poste, avec un motif</div>
+      <div><b>Acompte et solde</b>Les commandes de solde ne créent plus de doublon : elles sont rattachées à la commande d'origine</div>
+      <div><b>Notifications et diagnostic</b>Alertes internes et routes techniques pour réparer la base en production sans toucher au serveur</div>
+    </div>
+  </section>
 
   <!-- ===================== MISSION 2 ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="mission2">
+    <span class="section-num">05</span>
     <div class="mission-block">
       <span class="mission-tag sec">Mission 2 — secondaire</span>
       <h3>Outil de calcul et de conversion transport</h3>
-      <p>Reprendre un classeur Excel truffé de macros VBA (environ 3 750 lignes), en comprendre la logique métier, la documenter, puis la ré-implémenter en PHP pour l'intégrer directement au plugin — afin qu'à terme un opérateur n'ait plus besoin d'ouvrir Excel.</p>
+      <p>Reprendre un classeur Excel à macros VBA (environ 3 750 lignes, deux gros modules) et en comprendre la logique métier. La documenter, puis la ré-implémenter en PHP dans le plugin, pour qu'un opérateur n'ait plus besoin d'ouvrir Excel.</p>
     </div>
-    <p>Cet outil partait d'un fichier brut exporté par le logiciel de conception et le transformait, bouton après bouton, en une série de fichiers exploitables : fichier d'usinage, fichiers transporteurs (EDI), feuille à imprimer pilotant la machine à cartons, étiquettes, bon de livraison. J'ai reconstitué puis porté en PHP trois briques métier essentielles :</p>
+    <p>Ce classeur partait d'un fichier brut exporté par le logiciel de conception et, bouton après bouton, produisait les fichiers de fabrication et d'expédition. J'ai mené la mission en trois temps : <strong>lire tout le code</strong>, <strong>le documenter</strong>, puis <strong>le ré-implémenter</strong>.</p>
+
+    <h4>La logique métier reconstituée</h4>
+    <div class="module-grid">
+      <div><b>Référentiel des poids</b>Chaque matière (mélaminé 8 à 28 mm, contreplaqué, MDF, compact, plexiglas) a une épaisseur et un poids au m² : poids = surface × poids au m²</div>
+      <div><b>Routage transporteur</b>Le département de destination détermine le code d'agence à inscrire, selon le transporteur choisi</div>
+      <div><b>Conversion du fichier</b>Nettoyage des onglets, import du fichier, découpage des dimensions et orientation normalisée de chaque pièce</div>
+      <div><b>Regroupement en colis</b>Les grandes pièces voyagent à part ; les petites sont regroupées dans la limite de 20 kg et de marges définies</div>
+    </div>
+
+    <h4>Huit livrables générés depuis une seule commande</h4>
+    <div class="site-cloud">
+      <span>Fichier EDI transporteur</span><span>Fichier d'usinage Sormec</span><span>Fichier Panotech</span><span>Liste des grandes pièces</span><span>Liste des petites pièces</span><span>Feuille pilotant la machine à cartons</span><span>Bon de livraison</span><span>Étiquettes colis</span>
+    </div>
+
+    <h4>Le portage en PHP</h4>
+    <p>La vraie difficulté n'était pas de réécrire le code, mais d'en extraire l'intention métier. Le VBA mélange logique et manipulation de cellules (« copier la colonne C dans la colonne AB »). J'ai traduit chaque manipulation en fonctions claires (<code>calculer_poids_panneau()</code>, <code>code_agence()</code>…), réparties en trois modules :</p>
     <ul>
-      <li><strong>Le référentiel des poids de panneaux</strong> — calcul du poids réel d'un panneau à partir de ses seules dimensions (surface × poids au m²).</li>
-      <li><strong>Le routage transporteur par département</strong> — table associant chaque département au bon code d'agence selon le transporteur retenu.</li>
-      <li><strong>Le regroupement des pièces (« calcul collision »)</strong> — séparation des grandes pièces, qui voyagent à part, et marriage des petites dans des colis cohérents, dans la limite d'un poids et de marges définis.</li>
+      <li>un moteur d'export d'environ 1 600 lignes ;</li>
+      <li>un référentiel des panneaux ;</li>
+      <li>un générateur de fichiers Excel colorés sans dépendance externe.</li>
     </ul>
-    <p>La vraie difficulté n'était pas de réécrire le code, mais d'en extraire l'intention métier : le VBA mélange logique et manipulation de cellules (« copier la colonne C dans la colonne AB »). J'ai donc traduit chaque manipulation en fonctions claires, puis reproduit chaque étape du classeur sous forme d'une page d'administration où l'opérateur choisit une commande et lance l'export voulu en un clic — les données client étant désormais récupérées automatiquement depuis la base, sans ressaisie.</p>
-  </div>
+    <p>Une page d'administration reproduit chaque étape du classeur : l'opérateur choisit une commande et lance l'export voulu en un clic. Les paramètres sont mémorisés et les données client sont récupérées automatiquement depuis la base.</p>
+    <div class="callout"><p><strong>Avant :</strong> exporter depuis le logiciel de conception, ouvrir le bon classeur, saisir les paramètres et cliquer sur huit boutons dans le bon ordre, en ressaisissant les coordonnées du client. <strong>Après :</strong> tout se déclenche depuis la commande, dans le même outil que le suivi de production.</p></div>
+  </section>
 
   <!-- ===================== DIFFICULTÉS ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="difficultes">
+    <span class="section-num">06</span>
     <h3>Difficultés rencontrées et solutions</h3>
-    <p>Les difficultés les plus formatrices n'ont pas été les bugs ponctuels, mais les problèmes de cohérence de données entre treize sites conçus indépendamment : mêmes informations nommées différemment, formats hétérogènes, champs parfois absents. Le cas le plus représentatif fut celui des statuts de commande, résolu par une table de correspondance complète construite en dialoguant avec les équipes, assortie d'un comportement par défaut prudent pour qu'une commande ne disparaisse jamais silencieusement.</p>
-    <ul>
-      <li><strong>Erreurs silencieuses en base</strong> — fiabilisées par des migrations automatiques qui vérifient et complètent la structure à chaque mise à jour, et par une journalisation systématique des opérations sensibles.</li>
-      <li><strong>Interface</strong> — en-tête « collant » interceptant les clics (réglé via <em>pointer-events</em>), chaîne « 0 » évaluée comme fausse en JavaScript (comparaison stricte), bouton de suppression invisible (uniformisation du format des permissions).</li>
-      <li><strong>Déploiement</strong> — rechargements d'anciennes versions, neutralisés par un marqueur de version affiché à l'écran.</li>
-    </ul>
-  </div>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">Treize sites conçus indépendamment, avec des données nommées et formatées différemment</div>
+        <div class="p-a">Une table de correspondance construite avec les équipes, et un comportement par défaut prudent pour qu'aucune commande ne disparaisse silencieusement.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Des insertions en base qui échouaient sans aucun message</div>
+        <div class="p-a">Des migrations automatiques qui vérifient la structure à chaque mise à jour, et une journalisation systématique des opérations sensibles.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Un en-tête « collant » qui interceptait les clics sur la première ligne</div>
+        <div class="p-a">Désactivation des clics sur l'en-tête (<code>pointer-events</code>) tout en gardant ses cellules interactives.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">La chaîne « 0 » considérée comme fausse en JavaScript</div>
+        <div class="p-a">Des comparaisons strictes (<code>===</code>) pour afficher correctement les badges à zéro.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Un bouton de suppression invisible pour les administrateurs</div>
+        <div class="p-a">Uniformisation du format des permissions entre le serveur et l'interface.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">D'anciennes versions rechargées par erreur lors des déploiements</div>
+        <div class="p-a">Un numéro de version affiché à l'écran : une capture suffit à vérifier ce qui tourne en production.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Comprendre ce que fait vraiment chaque macro VBA</div>
+        <div class="p-a">Une lecture ligne à ligne et de nombreux échanges avec les utilisateurs de l'ancien classeur.</div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===================== RÉSULTATS ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="resultats">
+    <span class="section-num">07</span>
     <h3>Résultats et perspectives</h3>
-    <p>Le plugin « Suivi Commandes » répond aujourd'hui à l'intégralité du cahier des charges, largement enrichi en cours de route. Centralisation multi-sites, workflow de production, système de rôles, synchronisation bidirectionnelle, tableau de bord analytique et exports industriels de la mission 2 sont développés, déployés et utilisés en production — avec, en prime, les tickets SAV, la gestion des paiements en plusieurs fois et l'archivage automatique, absents du périmètre initial.</p>
-    <p>Avant la fin du stage, j'ai rédigé un manuel de maintenance et de reprise complet (une quinzaine de pages) destiné à la personne qui reprendra le projet : arborescence du code, procédures de mise à jour, ajout d'un site ou d'un poste, dépannage, sauvegarde et procédures d'urgence. L'objectif était que le travail réalisé reste pérenne au-delà de mon passage.</p>
-    <div class="callout"><p>Au-delà du temps gagné, c'est la qualité des décisions qui s'améliore : un commercial dispose d'une vue consolidée, un opérateur usinage voit immédiatement les pièces à refaire, le bureau d'étude suit sans confusion les versions de plans.</p></div>
-  </div>
+    <p>Le plugin « Suivi Commandes » (version 6.16) répond à l'<strong>intégralité du cahier des charges</strong> et il est utilisé en production. Les onze exigences sont développées et déployées : centralisation multi-sites, workflow, rôles, synchronisation bidirectionnelle, tableau de bord et exports industriels.</p>
+    <p>Avant de partir, j'ai rédigé un <strong>manuel de maintenance et de reprise d'environ 18 pages</strong>. Il couvre :</p>
+    <ul>
+      <li>l'arborescence du code ;</li>
+      <li>les mises à jour ;</li>
+      <li>l'ajout d'un site ou d'un poste ;</li>
+      <li>la gestion des rôles ;</li>
+      <li>le dépannage, la sauvegarde et les procédures d'urgence.</li>
+    </ul>
+    <p>Un développeur qui découvre le plugin peut ainsi intervenir sans dépendre d'une transmission orale.</p>
+    <div class="two-col">
+      <div>
+        <h4>Court terme</h4>
+        <ul><li>Activer les exports de la mission 2 sur tous les sites.</li><li>Retirer définitivement l'ancien classeur Excel après une période de double fonctionnement.</li></ul>
+      </div>
+      <div>
+        <h4>Long terme</h4>
+        <ul><li>Notifications en temps réel aux opérateurs.</li><li>Module d'expédition relié aux API des transporteurs.</li><li>Gestion du stock de panneaux.</li><li>Prévision de charge et détection des goulots d'étranglement.</li></ul>
+      </div>
+    </div>
+    <div class="callout"><p>Au-delà du temps gagné, c'est la qualité des décisions qui s'améliore. Un commercial dispose d'une vue consolidée, un opérateur usinage voit immédiatement les pièces à refaire et le bureau d'étude suit sans confusion les versions de plans.</p></div>
+  </section>
 
   <!-- ===================== COMPÉTENCES ===================== -->
-  <div class="card reveal">
+  <section class="card reveal" id="competences">
+    <span class="section-num">08</span>
     <h3>Compétences développées</h3>
-    <ul>
-      <li><strong>Développement full-stack</strong> — PHP, JavaScript / Vue.js, SQL, API REST, expressions régulières.</li>
-      <li><strong>Écosystème WordPress / WooCommerce</strong> — hooks, filtres, API REST, HPOS, rôles, plugin ACF.</li>
-      <li><strong>Reprise de l'existant</strong> — lecture et portage d'environ 3 750 lignes de VBA vers PHP.</li>
-      <li><strong>Modélisation métier</strong> — traduction de processus industriels en structures de données et machines à états.</li>
-      <li><strong>Résolution de problèmes</strong> — débogage de bugs complexes et d'imports silencieux.</li>
-      <li><strong>Optimisation des performances</strong> — requêtes par lot, court-circuit, stratégies dégradées, files d'attente.</li>
-      <li><strong>Méthodologie</strong> — développement itératif, tests terrain, versioning et déploiement maîtrisés.</li>
-    </ul>
-  </div>
+    <div class="module-grid">
+      <div><b>Développement full-stack</b>PHP, JavaScript / Vue.js, SQL, API REST, expressions régulières</div>
+      <div><b>WordPress / WooCommerce</b>Hooks, filtres, API REST, HPOS, rôles, Advanced Custom Fields</div>
+      <div><b>Reprise de l'existant</b>Lecture et portage d'environ 3 750 lignes de VBA vers PHP</div>
+      <div><b>Modélisation métier</b>Traduction de processus industriels en structures de données et machines à états</div>
+      <div><b>Résolution de problèmes</b>Débogage de bugs d'interface, de données et d'imports silencieux en production</div>
+      <div><b>Performance</b>Requêtes groupées, mode allégé, stratégies dégradées, files d'attente</div>
+      <div><b>Méthodologie</b>Développement itératif, tests terrain, versioning et déploiement maîtrisés</div>
+      <div><b>Communication</b>Recueil du besoin auprès des opérateurs, vulgarisation et documentation</div>
+    </div>
+  </section>
 
   <div class="text-center mt-40 reveal">
     <a href="../assets/docs/Rapport_de_stage_Tikimob.pdf" download class="btn btn-primary">Rapport de stage complet (PDF)</a>
+    <a href="bilan.html" class="btn btn-outline">Lire mon bilan</a>
     <a href="projets.html" class="btn btn-outline">Voir tous les projets</a>
   </div>
 
-</div>
+</main>
 
 <footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_Alternance.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
   <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
 </footer>
 </body>

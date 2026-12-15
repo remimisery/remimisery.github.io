@@ -5,14 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contactez Rémi Misery pour toute proposition d'alternance, de projet ou de collaboration.">
   <title>Contact — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/contact.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Contact — Rémi Misery">
+  <meta property="og:description" content="Contactez Rémi Misery pour toute proposition d'alternance, de projet ou de collaboration.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/contact.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="../assets/js/main.js" defer></script>
-  <link rel="icon" type="image/png" href="../assets/images/photo.jpg">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <div id="progress-bar"></div>
 
-<div class="page-wrap">
+<main class="page-wrap" id="main">
 
   <section class="reveal">
     <h2>Me contacter</h2>
@@ -23,7 +39,7 @@
     <div class="contact-item">
       <h3>Coordonnées</h3>
       <p><strong>Email</strong><br><a href="mailto:remi.misery@etu.univ-poitiers.fr">remi.misery@etu.univ-poitiers.fr</a></p>
-      <p><strong>Téléphone</strong><br>07 83 57 90 28</p>
+      <p><strong>Téléphone</strong><br><a href="tel:+33783579028">07 83 57 90 28</a></p>
       <p><strong>Adresse</strong><br>18 rue des marguerites, 17440 Aytré</p>
     </div>
     <div class="contact-item">
@@ -34,18 +50,20 @@
 
   <div class="card reveal mt-40">
     <h3>Formulaire de contact</h3>
-    <form action="https://formsubmit.co/remi.misery@etu.univ-poitiers.fr" method="POST" id="contact-form">
+    <form action="https://formsubmit.co/remi.misery@etu.univ-poitiers.fr" data-ajax="https://formsubmit.co/ajax/remi.misery@etu.univ-poitiers.fr" method="POST" id="contact-form">
+      <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="box">
+      <div class="hp-field" aria-hidden="true"><label for="_honey">Ne pas remplir</label><input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off"></div>
 
       <div class="form-group">
         <label for="name">Nom</label>
-        <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+        <input type="text" id="name" name="name" placeholder="Votre nom complet" autocomplete="name" required>
       </div>
 
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
+        <input type="email" id="email" name="email" placeholder="exemple@mail.com" autocomplete="email" required>
       </div>
 
       <div class="form-group">
@@ -54,21 +72,21 @@
       </div>
 
       <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
     </form>
   </div>
 
-</div>
+</main>
 
 <footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_Alternance.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
   <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
 </footer>
 
-<script>
-document.getElementById("contact-form").addEventListener("submit", function() {
-  setTimeout(function() {
-    alert("Merci, votre message a bien été envoyé.");
-  }, 100);
-});
-</script>
 </body>
 </html>
