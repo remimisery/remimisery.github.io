@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["index.html", "Accueil"],
     ["pages/cv.html", "CV"],
     ["pages/projets.html", "Projets"],
+    ["pages/alternance.html", "Alternance"],
     ["pages/stage.html", "Stage"],
     ["pages/experience.html", "Expérience"],
     ["pages/apropos.html", "À propos"],
