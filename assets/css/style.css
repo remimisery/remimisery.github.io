@@ -1166,8 +1166,8 @@ code {
 .tag-live { color: #8ff0b0; background: rgba(74,222,128,.12); }
 .tag-live::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 8px #4ade80; }
 .featured-now { border-color: rgba(74,222,128,.35); background: radial-gradient(800px 300px at 100% 0%, rgba(74,222,128,.08), transparent 60%), linear-gradient(135deg, #161616 0%, #0d0d0d 100%); }
-.page-wide .nav-cards { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 860px) { .page-wide .nav-cards { grid-template-columns: repeat(4, 1fr); } }
+.page-wide .nav-cards { grid-template-columns: repeat(7, 1fr); }
+@media (max-width: 860px) { .page-wide .nav-cards { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .page-wide .nav-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 769px) and (max-width: 1100px) { nav ul li a { padding: 7px 9px; font-size: .78rem; } nav ul { gap: 2px; } }
 
