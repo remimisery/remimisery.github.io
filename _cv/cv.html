@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CV — Rémi Misery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --gold: #e0b000; --gold-l: #f5c518; --ink: #1a1a1a; --muted: #5d5d5d; --side: #111; --side-t: #d6d6d6; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); font-size: 8.7pt; line-height: 1.38;
+         display: grid; grid-template-columns: 67mm 1fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, .s { font-family: 'Sora', sans-serif; }
+
+  /* ---------- sidebar ---------- */
+  aside { background: var(--side); color: var(--side-t); padding: 11mm 7mm 8mm; display: flex; flex-direction: column; gap: 5.2mm; }
+  .photo { width: 32mm; height: 32mm; border-radius: 50%; border: 1.1mm solid var(--gold-l); object-fit: cover; margin: 0 auto 1mm; display: block; }
+  aside h2 { font-size: 8.2pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); font-weight: 700;
+             padding-bottom: 1.4mm; margin-bottom: 2mm; border-bottom: .3mm solid #333; }
+  .contact div { display: flex; gap: 2.2mm; align-items: flex-start; margin-bottom: 1.5mm; font-size: 8.1pt; }
+  .contact svg { width: 3.3mm; height: 3.3mm; flex-shrink: 0; margin-top: .4mm; stroke: var(--gold-l); fill: none; stroke-width: 2; }
+  .contact a { color: var(--side-t); text-decoration: none; }
+  .skill { margin-bottom: 2.1mm; }
+  .skill b { display: block; font-family: 'Sora', sans-serif; font-size: 7.7pt; color: #fff; font-weight: 600; margin-bottom: .6mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips span { font-family: 'Sora', sans-serif; font-size: 6.6pt; border: .25mm solid #3a3a3a; background: #1c1c1c; border-radius: 1mm; padding: .5mm 1.5mm; color: #e6e6e6; }
+  .lang div { display: flex; justify-content: space-between; font-size: 8.1pt; margin-bottom: 1mm; }
+  .lang span { color: var(--gold-l); font-family: 'Sora', sans-serif; font-size: 7.4pt; }
+  aside ul { list-style: none; }
+  aside li { position: relative; padding-left: 3.2mm; margin-bottom: 1.1mm; font-size: 8.1pt; }
+  aside li::before { content: ''; position: absolute; left: 0; top: 1.6mm; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--gold-l); }
+  aside li b { color: #fff; font-weight: 600; }
+
+  /* ---------- main ---------- */
+  main { padding: 11mm 10mm 8mm 9mm; display: flex; flex-direction: column; gap: 4.2mm; }
+  header h1 { font-size: 25pt; letter-spacing: -.02em; line-height: 1; font-weight: 700; }
+  header h1 span { color: var(--gold); }
+  .role { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 10.4pt; color: var(--gold); margin: 2mm 0 2.6mm; }
+  .pitch { font-size: 9.1pt; color: #333; }
+  .pitch b { color: var(--ink); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-top: 3mm; }
+  .kpis div { border: .3mm solid #e4e4e4; border-top: .8mm solid var(--gold-l); border-radius: 1.2mm; padding: 1.6mm 1.8mm; background: #fafafa; }
+  .kpis b { display: block; font-family: 'Sora', sans-serif; font-size: 12pt; line-height: 1.1; }
+  .kpis span { font-size: 6.9pt; color: var(--muted); line-height: 1.25; display: block; }
+
+  section h2 { font-size: 9.4pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; margin-bottom: 2.2mm; }
+  section h2::after { content: ''; flex: 1; height: .35mm; background: linear-gradient(90deg, var(--gold-l), #eee); }
+  .item { margin-bottom: 2.5mm; }
+  .item:last-child { margin-bottom: 0; }
+  .ih { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .ih h3 { font-size: 9pt; font-weight: 700; }
+  .date { font-family: 'Sora', sans-serif; font-size: 7.2pt; color: var(--muted); white-space: nowrap; }
+  .org { font-family: 'Sora', sans-serif; font-size: 7.8pt; color: var(--gold); font-weight: 600; margin: .3mm 0 .8mm; }
+  .tag { font-family: 'Sora', sans-serif; font-size: 6.4pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--gold-l); color: #000; border-radius: .8mm; padding: .3mm 1.3mm; margin-left: 1.5mm; vertical-align: 1px; }
+  main ul { list-style: none; }
+  main li { position: relative; padding-left: 3.2mm; margin-bottom: .55mm; }
+  main li::before { content: ''; position: absolute; left: .3mm; top: 1.55mm; width: 1.3mm; height: 1.3mm; background: var(--gold-l); border-radius: .3mm; transform: rotate(45deg); }
+  main li b { font-weight: 600; }
+  .others { font-size: 8.1pt; color: #333; }
+  .others b { font-family: 'Sora', sans-serif; font-size: 7.8pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 5mm; }
+  .proj b { font-family: 'Sora', sans-serif; font-size: 7.9pt; display: block; }
+  .proj span { font-size: 7.9pt; color: #444; }
+  .edu .item { margin-bottom: 1.7mm; }
+  .edu .org { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<aside>
+  <img class="photo" src="photo.jpg" alt="Rémi Misery">
+
+  <div class="contact">
+    <h2>Contact</h2>
+    <div><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:remi.misery@etu.univ-poitiers.fr">remi.misery@etu.univ-poitiers.fr</a></div>
+    <div><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07 83 57 90 28</div>
+    <div><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Aytré (17) · Permis B · 22 ans</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><a href="https://remimisery.github.io">remimisery.github.io</a></div>
+    <div><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0">linkedin.com/in/rémi-misery</a></div>
+  </div>
+
+  <div>
+    <h2>Compétences</h2>
+    <div class="skill"><b>Statistiques</b><div class="chips"><span>Tests d'hypothèses</span><span>Régressions</span><span>ANOVA à mesures répétées</span><span>Friedman</span><span>Séries temporelles</span><span>ACP</span></div></div>
+    <div class="skill"><b>Data &amp; programmation</b><div class="chips"><span>Python · pandas</span><span>R</span><span>SQL · MySQL</span><span>VBA</span><span>JavaScript</span><span>PHP</span><span>Vue.js</span></div></div>
+    <div class="skill"><b>BI &amp; reporting</b><div class="chips"><span>Power BI</span><span>Tableau</span><span>Excel avancé</span><span>Tableaux de bord</span><span>KPI</span></div></div>
+    <div class="skill"><b>Bases de données</b><div class="chips"><span>Modélisation MCD/MLD</span><span>DBeaver</span><span>API REST</span></div></div>
+    <div class="skill"><b>Outils</b><div class="chips"><span>Sphinx iQ</span><span>Copilot M365</span><span>SharePoint</span><span>Git</span><span>WordPress</span></div></div>
+  </div>
+
+  <div class="lang">
+    <h2>Langues</h2>
+    <div>Anglais <span>B1 · TOEIC ITP</span></div>
+    <div>Espagnol <span>A2</span></div>
+  </div>
+
+  <div>
+    <h2>Qualités</h2>
+    <ul>
+      <li>Rigueur et sens de l'analyse</li>
+      <li>Autonomie, apprentissage rapide</li>
+      <li>Écoute du besoin utilisateur</li>
+      <li>Persévérance</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Centres d'intérêt</h2>
+    <ul>
+      <li><b>Course à pied</b> · semi de La Rochelle (1 h 29), semi de Paris</li>
+      <li><b>Haute montagne</b> · Ladakh, Inde (4 900 m)</li>
+      <li><b>Football</b> · 8 ans en club, niveau régional</li>
+      <li><b>Natation</b> · Pass'compétition</li>
+    </ul>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <h1>Rémi <span>Misery</span></h1>
+    <div class="role">Chargé d'études data en alternance · BUT Science des Données</div>
+    <p class="pitch">Profil hybride <b>data et développement</b> : j'analyse les données avec rigueur statistique et je construis les outils qui les automatisent. En stage, j'ai conçu et mis en production un <b>mini-ERP</b> utilisé chaque jour par un atelier industriel ; en alternance, j'automatise l'analyse des <b>études sensorielles</b> d'un laboratoire.</p>
+    <div class="kpis">
+      <div><b>~80 min</b><span>gagnées par jour et par opérateur</span></div>
+      <div><b>13</b><span>boutiques en ligne centralisées</span></div>
+      <div><b>33 000</b><span>lignes de code en production</span></div>
+      <div><b>2</b><span>formats de rapport générés automatiquement</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Expériences</h2>
+    <div class="item">
+      <div class="ih"><h3>Chargé d'études — alternance <span class="tag">En cours</span></h3><span class="date">2026 – 2027</span></div>
+      <div class="org">Léa Senso · laboratoire d'analyse sensorielle du groupe Léa Nature</div>
+      <ul>
+        <li>Garantie de la <b>qualité méthodologique</b> des études consommateurs, du questionnaire à l'analyse.</li>
+        <li>Développement d'un <b>outil web d'analyse</b> (JavaScript, sans serveur) : classement reproductible des commentaires par règles fixes et IA, tableau de bord statistique, rapports PDF et PowerPoint à la charte.</li>
+        <li>Choix de méthodes adaptées aux plans appariés : tests appariés, ANOVA à mesures répétées, Friedman.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="ih"><h3>Développeur full-stack — stage</h3><span class="date">avril – juin 2026</span></div>
+      <div class="org">Tikimob · mobilier en kit sur mesure, Périgny</div>
+      <ul>
+        <li>Conception et mise en production d'un <b>mini-ERP</b> (plugin WordPress, PHP, Vue.js, MySQL) qui centralise les commandes de <b>13 boutiques</b> WooCommerce.</li>
+        <li>API REST de 60 routes, base de 18 tables, workflow en machine à états, synchronisation bidirectionnelle et rôles.</li>
+        <li>Portage de 3 750 lignes de <b>VBA vers PHP</b> ; gain estimé de <b>~290 h par an</b> ; manuel de reprise de 18 pages.</li>
+      </ul>
+    </div>
+    <p class="others"><b>Expériences de terrain · 2021 – 2025 :</b> opérateur en découpe et perçage (DL Atlantique, étés 2024 et 2025), BTP (Ravalement de France 17, Ates Constructions), restauration rapide (Burger King), missions intérimaires (Manpower, Adecco).</p>
+  </section>
+
+  <section>
+    <h2>Projets académiques</h2>
+    <div class="two proj">
+      <div><b>Base de données — coopérative de sel</b><span>Modélisation Merise, MySQL, requêtes avancées, interface Tkinter</span></div>
+      <div><b>Analyse multivariée — R Shiny</b><span>Application interactive sur la pauvreté des départements</span></div>
+      <div><b>Pipeline d'ingestion — Python</b><span>Lecture, nettoyage et contrôle qualité de fichiers hétérogènes</span></div>
+      <div><b>Reporting automatisé — Excel VBA</b><span>Tableau de bord dynamique et indicateurs de suivi</span></div>
+      <div><b>Analyse d'enquête — Le Sphinx</b><span>Protocole, tests statistiques et tableau de bord</span></div>
+      <div><b>Prévision — séries temporelles</b><span>Modélisation du cours de l'aluminium</span></div>
+    </div>
+  </section>
+
+  <section class="edu">
+    <h2>Formation</h2>
+    <div class="item"><div class="ih"><h3>BUT Science des Données — parcours EMS</h3><span class="date">2024 – 2027</span></div><div class="org">Université de Poitiers · IUT de Niort · 3e année en alternance</div></div>
+    <div class="item"><div class="ih"><h3>Classes préparatoires intégrées — écoles d'ingénieurs</h3><span class="date">2022 – 2024</span></div><div class="org">ESILV, Nantes · 3IL, Limoges · découverte des bases de données, point de départ de mon orientation data</div></div>
+    <div class="item"><div class="ih"><h3>Baccalauréat général — mention assez bien</h3><span class="date">2019 – 2022</span></div><div class="org">Fénelon Notre-Dame, La Rochelle · spécialités mathématiques et physique-chimie</div></div>
+  </section>
+</main>
+
+</body>
+</html>

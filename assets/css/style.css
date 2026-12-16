@@ -1170,3 +1170,9 @@ code {
 @media (max-width: 860px) { .page-wide .nav-cards { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .page-wide .nav-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 769px) and (max-width: 1100px) { nav ul li a { padding: 7px 9px; font-size: .78rem; } nav ul { gap: 2px; } }
+
+/* ---------- Page compétences ---------- */
+.prog-table td:first-child { color: var(--white); min-width: 120px; }
+.prog-table td { font-size: .9rem; }
+.prog-table td a { white-space: nowrap; }
+@media (max-width: 700px) { .prog-table { min-width: 640px; } }
