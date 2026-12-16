@@ -1176,3 +1176,26 @@ code {
 .prog-table td { font-size: .9rem; }
 .prog-table td a { white-space: nowrap; }
 @media (max-width: 700px) { .prog-table { min-width: 640px; } }
+
+/* ---------- Projets du semestre 5 : détail repliable et compétences BUT ---------- */
+.chip-but {
+  font-family: var(--font-heading);
+  font-size: .72rem; font-weight: 600;
+  color: #0a0a0a;
+  background: var(--gold);
+  border-radius: 6px;
+  padding: 4px 10px;
+  line-height: 1.4;
+}
+.project-more { margin: 4px 0 14px; border: 1px solid var(--border); border-radius: 10px; background: #12141a; }
+.project-more summary {
+  cursor: pointer; list-style: none; padding: 9px 14px;
+  font-family: var(--font-heading); font-size: .8rem; font-weight: 600; color: var(--accent);
+}
+.project-more summary::-webkit-details-marker { display: none; }
+.project-more summary::before { content: '+'; display: inline-block; width: 1em; font-weight: 700; }
+.project-more[open] summary::before { content: '−'; }
+.project-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
+.project-more ul { margin: 0; padding: 0 14px 12px 30px; font-size: .86rem; line-height: 1.55; }
+.project-more li { margin-bottom: 6px; }
+.project-more code { font-size: .8rem; }

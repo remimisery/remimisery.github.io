@@ -16,14 +16,14 @@
   h1, h2, h3, .s { font-family: 'Sora', sans-serif; }
 
   /* ---------- sidebar ---------- */
-  aside { background: var(--side); color: var(--side-t); padding: 11mm 7mm 8mm; display: flex; flex-direction: column; gap: 5.2mm; }
-  .photo { width: 32mm; height: 32mm; border-radius: 50%; border: 1.1mm solid var(--gold-l); object-fit: cover; margin: 0 auto 1mm; display: block; }
+  aside { background: var(--side); color: var(--side-t); padding: 10mm 7mm 7mm; display: flex; flex-direction: column; gap: 4.2mm; }
+  .photo { width: 30mm; height: 30mm; border-radius: 50%; border: 1.1mm solid var(--gold-l); object-fit: cover; margin: 0 auto 1mm; display: block; }
   aside h2 { font-size: 8.2pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); font-weight: 700;
              padding-bottom: 1.4mm; margin-bottom: 2mm; border-bottom: .3mm solid #333; }
   .contact div { display: flex; gap: 2.2mm; align-items: flex-start; margin-bottom: 1.5mm; font-size: 8.1pt; }
   .contact svg { width: 3.3mm; height: 3.3mm; flex-shrink: 0; margin-top: .4mm; stroke: var(--gold-l); fill: none; stroke-width: 2; }
   .contact a { color: var(--side-t); text-decoration: none; }
-  .skill { margin-bottom: 2.1mm; }
+  .skill { margin-bottom: 1.5mm; }
   .skill b { display: block; font-family: 'Sora', sans-serif; font-size: 7.7pt; color: #fff; font-weight: 600; margin-bottom: .6mm; }
   .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
   .chips span { font-family: 'Sora', sans-serif; font-size: 6.6pt; border: .25mm solid #3a3a3a; background: #1c1c1c; border-radius: 1mm; padding: .5mm 1.5mm; color: #e6e6e6; }
@@ -84,10 +84,10 @@
 
   <div>
     <h2>Compétences</h2>
-    <div class="skill"><b>Statistiques</b><div class="chips"><span>Tests d'hypothèses</span><span>Régressions</span><span>ANOVA à mesures répétées</span><span>Friedman</span><span>Séries temporelles</span><span>ACP</span></div></div>
-    <div class="skill"><b>Data &amp; programmation</b><div class="chips"><span>Python · pandas</span><span>R</span><span>SQL · MySQL</span><span>VBA</span><span>JavaScript</span><span>PHP</span><span>Vue.js</span></div></div>
-    <div class="skill"><b>BI &amp; reporting</b><div class="chips"><span>Power BI</span><span>Tableau</span><span>Excel avancé</span><span>Tableaux de bord</span><span>KPI</span></div></div>
-    <div class="skill"><b>Bases de données</b><div class="chips"><span>Modélisation MCD/MLD</span><span>DBeaver</span><span>API REST</span></div></div>
+    <div class="skill"><b>Statistiques</b><div class="chips"><span>Tests d'hypothèses</span><span>Régressions</span><span>ANOVA à mesures répétées</span><span>Friedman</span><span>Séries temporelles</span><span>ACP</span><span>Forêt aléatoire</span><span>Inférence</span></div></div>
+    <div class="skill"><b>Data &amp; programmation</b><div class="chips"><span>Python · pandas</span><span>R</span><span>SQL · MySQL</span><span>scikit-learn</span><span>Keras</span><span>VBA</span><span>JavaScript</span><span>PHP</span></div></div>
+    <div class="skill"><b>BI &amp; reporting</b><div class="chips"><span>Power BI · DAX</span><span>Qlik Sense</span><span>Streamlit</span><span>Tableau</span><span>Excel avancé</span></div></div>
+    <div class="skill"><b>Bases de données</b><div class="chips"><span>MCD/MLD</span><span>MongoDB</span><span>Elasticsearch</span><span>DBeaver</span><span>API REST</span></div></div>
     <div class="skill"><b>Outils</b><div class="chips"><span>Sphinx iQ</span><span>Copilot M365</span><span>SharePoint</span><span>Git</span><span>WordPress</span></div></div>
   </div>
 
@@ -157,12 +157,12 @@
   <section>
     <h2>Projets académiques</h2>
     <div class="two proj">
+      <div><b>Prévision d'activité — IMA (SAE)</b><span>14,9 M de dossiers, forêt aléatoire contre ARIMA, MAPE de 6,0 %, outil Power BI</span></div>
+      <div><b>Migration SQL vers MongoDB — Olist (SAE)</b><span>Modèle documentaire, 16 requêtes rejouées à l'identique, Streamlit</span></div>
+      <div><b>Métiers en tension au Canada — Qlik Sense</b><span>Nettoyage dans le script de chargement, set analysis, 5 feuilles</span></div>
+      <div><b>Fiabilisation de données de salaires</b><span>Audit, z-score et Tukey : une valeur aberrante inversait la conclusion</span></div>
+      <div><b>Régression régularisée et réseaux de neurones</b><span>Ridge, Lasso, validation croisée, Keras</span></div>
       <div><b>Base de données — coopérative de sel</b><span>Modélisation Merise, MySQL, requêtes avancées, interface Tkinter</span></div>
-      <div><b>Analyse multivariée — R Shiny</b><span>Application interactive sur la pauvreté des départements</span></div>
-      <div><b>Pipeline d'ingestion — Python</b><span>Lecture, nettoyage et contrôle qualité de fichiers hétérogènes</span></div>
-      <div><b>Reporting automatisé — Excel VBA</b><span>Tableau de bord dynamique et indicateurs de suivi</span></div>
-      <div><b>Analyse d'enquête — Le Sphinx</b><span>Protocole, tests statistiques et tableau de bord</span></div>
-      <div><b>Prévision — séries temporelles</b><span>Modélisation du cours de l'aluminium</span></div>
     </div>
   </section>
 
