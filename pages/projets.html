@@ -112,18 +112,18 @@
           <span class="banner-pill">SAE · BUT 3</span>
         </div>
         <div class="project-body">
-          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Prévoir l'activité d'un plateau d'assistance (IMA)</h3>
-          <p class="project-desc">Prévision du nombre de dossiers par jour pour 2026, afin qu'Inter Mutuelles Assistance place chaque jour le bon nombre de conseillers face aux automobilistes en panne ou accidentés. Projet de groupe, de la donnée brute jusqu'à l'outil de suivi.</p>
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Prévoir l'activité quotidienne d'un plateau d'assistance</h3>
+          <p class="project-desc">Prévision du nombre de dossiers par jour sur 13 mois pour un acteur de l'assistance automobile, afin de placer chaque jour le bon nombre de conseillers face aux automobilistes en panne ou accidentés. Projet en trinôme, de la donnée brute jusqu'à l'outil de suivi Power BI. Les données sont confidentielles : seuls la démarche et la qualité des modèles sont présentées ici.</p>
           <details class="project-more">
             <summary>Démarche et résultats</summary>
             <ul>
-              <li><strong>Les données :</strong> 4,5 millions de lignes, soit 14,9 millions de dossiers ouverts entre 2015 et 2025, pour 145 clients et 2 segments (moins de 50 km, et 50 km et plus).</li>
-              <li><strong>Audit :</strong> nous avons traité trois ruptures : la crise sanitaire (jusqu'à −83 % d'activité en avril 2020), les clients sortis du portefeuille (d'où un travail à périmètre constant sur 54 clients actifs) et des changements de codage.</li>
-              <li><strong>Calendrier :</strong> ajout des vacances scolaires et des ponts, contrôlé contre les arrêtés officiels (5 corrections).</li>
-              <li><strong>Modélisation :</strong> régression dynamique (log-linéaire à erreurs ARIMA) contre forêt aléatoire, testées sur 2 années hors échantillon et comparées à une prévision naïve (ME, MAE, RMSE, MAPE, MASE).</li>
-              <li><strong>Résultat :</strong> la forêt aléatoire est retenue, avec une erreur quotidienne (MAPE) de 6,0 % sur décembre 2025, un mois que le modèle n'avait jamais vu. Prévision 2026 : environ 377 000 dossiers sur le segment longue distance (+4,6 %), avec un pic attendu le samedi 8 août (environ 2 490 dossiers).</li>
-              <li><strong>Livrables :</strong> document de restitution, code R commenté, prévisions en CSV et outil Power BI (modèle en étoile, table de dates en DAX, réel contre prévu, filtres par segment, période et granularité).</li>
-              <li><strong>Ce que j'en retiens :</strong> l'audit compte autant que le modèle. Il faut repérer les ruptures avant de modéliser, et valider dans les conditions réelles d'utilisation.</li>
+              <li><strong>Audit des données :</strong> une base de plusieurs millions de lignes sur dix ans. Nous avons mis au jour trois familles de ruptures : la crise sanitaire, les clients sortis du portefeuille (d'où un travail à périmètre constant) et des changements de codage.</li>
+              <li><strong>Enrichissement calendaire :</strong> vacances scolaires par zone, jours fériés, ponts, week-ends prolongés, chassé-croisé et semaines d'été, avec un calendrier contrôlé contre les arrêtés officiels (5 corrections).</li>
+              <li><strong>Deux modèles comparés :</strong> une régression dynamique (log-linéaire à erreurs ARIMA, 38 variables, ordre choisi par AIC) et une forêt aléatoire de 800 arbres appliquée à l'écart à une tendance, avec des intervalles de prévision par forêt quantile.</li>
+              <li><strong>Un protocole proche de l'usage réel :</strong> prévoir 12 mois sans aucune donnée de la période, sur deux années de test en origine glissante, face à une référence naïve saisonnière (ME, MAE, RMSE, MAPE, MASE, R²).</li>
+              <li><strong>Résultat :</strong> la forêt aléatoire est retenue. Son erreur quotidienne (MAPE) est de 6,4 % en test, contre 8,6 % pour la régression et 11,9 % pour la référence naïve, soit près de deux fois moins d'erreur que la reconduction de l'année précédente. Elle tombe à 6,0 % sur le dernier mois de la base, jamais vu par le modèle, avec des intervalles de prévision bien calibrés.</li>
+              <li><strong>Outil Power BI :</strong> modèle en étoile, table de dates en DAX, comparaison du réel et du prévu, métriques recalculées selon les filtres, choix de la granularité (jour, semaine, mois, année), et une page qui convertit la prévision en nombre de conseillers nécessaires.</li>
+              <li><strong>Ce que j'en retiens :</strong> l'audit compte autant que le modèle. Il faut repérer les ruptures avant de modéliser, valider dans les conditions réelles d'utilisation, et connaître les limites : la météo, par exemple, reste la principale source d'erreur.</li>
             </ul>
           </details>
           <div class="skill-block">
