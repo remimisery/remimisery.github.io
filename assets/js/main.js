@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["pages/experience.html", "Expérience"],
     ["pages/apropos.html", "À propos"],
     ["pages/bilan.html", "Bilan"],
+    ["pages/competences.html", "Compétences"],
     ["pages/contact.html", "Contact"]
   ];
   const headerHTML = `
