@@ -32,7 +32,7 @@
 
   <section class="reveal projects-intro">
     <h2>Projets réalisés</h2>
-    <p>Une sélection de projets concrets couvrant l'ensemble du spectre data : statistique, business intelligence, data engineering, systèmes d'information géographique et développement logiciel.</p>
+    <p>Une sélection de projets concrets couvrant l'ensemble du spectre data : statistique et modélisation, business intelligence, data engineering, qualité des données, systèmes d'information géographique et développement logiciel. Les projets les plus récents, ceux de ma 3e année, sont en tête : ouvrez « Démarche et résultats » pour le détail.</p>
   </section>
 
   <!-- ===================== PROJET PHARE — STAGE ===================== -->
@@ -104,6 +104,315 @@
         <div class="project-foot">
           <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>En cours</span>
           <a class="project-dl" href="alternance.html">Voir le détail</a>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="stat" style="--accent:#f5c518">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="banner-pill">SAE · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Prévoir l'activité d'un plateau d'assistance (IMA)</h3>
+          <p class="project-desc">Prévision du nombre de dossiers par jour pour 2026, afin qu'Inter Mutuelles Assistance place chaque jour le bon nombre de conseillers face aux automobilistes en panne ou accidentés. Projet de groupe, de la donnée brute jusqu'à l'outil de suivi.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Les données :</strong> 4,5 millions de lignes, soit 14,9 millions de dossiers ouverts entre 2015 et 2025, pour 145 clients et 2 segments (moins de 50 km, et 50 km et plus).</li>
+              <li><strong>Audit :</strong> nous avons traité trois ruptures : la crise sanitaire (jusqu'à −83 % d'activité en avril 2020), les clients sortis du portefeuille (d'où un travail à périmètre constant sur 54 clients actifs) et des changements de codage.</li>
+              <li><strong>Calendrier :</strong> ajout des vacances scolaires et des ponts, contrôlé contre les arrêtés officiels (5 corrections).</li>
+              <li><strong>Modélisation :</strong> régression dynamique (log-linéaire à erreurs ARIMA) contre forêt aléatoire, testées sur 2 années hors échantillon et comparées à une prévision naïve (ME, MAE, RMSE, MAPE, MASE).</li>
+              <li><strong>Résultat :</strong> la forêt aléatoire est retenue, avec une erreur quotidienne (MAPE) de 6,0 % sur décembre 2025, un mois que le modèle n'avait jamais vu. Prévision 2026 : environ 377 000 dossiers sur le segment longue distance (+4,6 %), avec un pic attendu le samedi 8 août (environ 2 490 dossiers).</li>
+              <li><strong>Livrables :</strong> document de restitution, code R commenté, prévisions en CSV et outil Power BI (modèle en étoile, table de dates en DAX, réel contre prévu, filtres par segment, période et granularité).</li>
+              <li><strong>Ce que j'en retiens :</strong> l'audit compte autant que le modèle. Il faut repérer les ruptures avant de modéliser, et valider dans les conditions réelles d'utilisation.</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Prévision</span><span class="chip">Séries temporelles</span><span class="chip">Forêt aléatoire</span><span class="chip">Audit de données</span><span class="chip">Métriques d'erreur</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">R</span><span class="chip-tool">Power BI</span><span class="chip-tool">DAX</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C2 — Analyser</span><span class="chip-but">C3 — Valoriser</span><span class="chip-but">C4 — Modéliser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>80 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill high" data-pct="80"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Nov. – déc. 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="eng" style="--accent:#4f9dff">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span class="banner-pill">SAE · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Migrer une base SQL vers MongoDB — Olist</h3>
+          <p class="project-desc">Migration de la base e-commerce brésilienne Olist (SQLite, 9 tables) vers MongoDB, en prouvant que les résultats restent identiques, puis restitution dans un tableau de bord Streamlit. Projet en équipe de quatre.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Modèle documentaire en 4 collections</strong> (commandes, vendeurs, produits, géolocalisation) : nous avons imbriqué ce qui se lit avec la commande (client, articles, paiements, avis) et gardé à part ce qui est partagé par beaucoup de commandes.</li>
+              <li><strong>Contrôle des documents :</strong> schémas validés par <code>$jsonSchema</code>, géolocalisation en GeoJSON avec un index <code>2dsphere</code>.</li>
+              <li><strong>Preuve de la migration :</strong> 16 requêtes rejouées dans les deux bases, avec des résultats identiques et un écart maximal nul.</li>
+              <li><strong>Tableau de bord</strong> Streamlit avec des cartes folium et des graphiques.</li>
+              <li><strong>Chiffres clés :</strong> 99 441 commandes dont 96 470 livrées, 96 096 clients réels, 93,2 % des livraisons à l'heure, et une note moyenne qui passe de 4,29 (à l'heure) à 1,70 (plus de 7 jours de retard).</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Modélisation documentaire</span><span class="chip">Pipelines d'agrégation</span><span class="chip">Index géospatial</span><span class="chip">Tests de non-régression</span><span class="chip">Dataviz</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">MongoDB</span><span class="chip-tool">Python</span><span class="chip-tool">SQLite</span><span class="chip-tool">Streamlit</span><span class="chip-tool">folium</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>70 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill high" data-pct="70"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Automne 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="bi" style="--accent:#6f72f0">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="banner-pill">Dataviz · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Pénurie de main-d'œuvre au Canada — Qlik Sense</h3>
+          <p class="project-desc">Croisement des offres d'emploi ouvertes aux travailleurs étrangers avec le chômage par profession, pour repérer les métiers en tension au Canada. Projet en binôme.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Nettoyage dans le script de chargement</strong> Qlik, à partir des fichiers bruts et sans Excel préparé (<code>RESIDENT</code>, <code>INLINE</code>, <code>Hash128</code>, variables <code>SET</code>, set analysis).</li>
+              <li><strong>Rapprochement de deux nomenclatures</strong> de professions (CNP 2011 et CNP 2021).</li>
+              <li><strong>Application de 5 feuilles</strong>, avec une table de contrôle qualité et une conclusion par feuille.</li>
+              <li><strong>Résultats (données 2022) :</strong> environ 195 000 postes et 5,3 % de chômage. L'agriculture compte 9,2 % de chômage et 218 postes pour 1 000 emplois, contre 1,1 % de chômage dans la santé.</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Script de chargement</span><span class="chip">Modèle de données</span><span class="chip">Set analysis</span><span class="chip">Contrôle qualité</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">Qlik Sense</span><span class="chip-tool">Python</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>55 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="55"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Octobre 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="gov" style="--accent:#9aa7b8">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="banner-pill">Qualité des données · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Fiabiliser des données : écarts de salaires femmes-hommes</h3>
+          <p class="project-desc">Contrôle de qualité d'un fichier de salaires avant analyse, pour mesurer l'écart entre femmes et hommes. Travail individuel, qui montre qu'une seule valeur aberrante peut inverser une conclusion.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Contrôle de 439 lignes :</strong> une ligne vide, un salaire saisi en texte (ignoré sans prévenir par la fonction MOYENNE), un identifiant en double, des sexes manquants ou mal codés, et des classes d'ancienneté qui se chevauchent.</li>
+              <li><strong>Valeurs atypiques</strong> détectées par le z-score et la règle de Tukey (écart interquartile).</li>
+              <li><strong>Choix argumentés :</strong> j'ai exclu une valeur impossible (21 634 € par mois) et gardé les hauts salaires rares mais plausibles.</li>
+              <li><strong>Résultat :</strong> l'écart de salaire moyen passe de −0,1 % (on croirait à l'égalité) à 2,2 % en faveur des hommes après nettoyage. La médiane, robuste, ne bouge presque pas (3,0 % puis 3,2 %).</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Audit de données</span><span class="chip">Détection d'anomalies</span><span class="chip">Journal des anomalies</span><span class="chip">Statistique robuste</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">Excel</span><span class="chip-tool">Python</span><span class="chip-tool">pandas</span><span class="chip-tool">scipy</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C2 — Analyser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>40 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="40"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Décembre 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="gov" style="--accent:#fb7185">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="banner-pill">Gestion de projet · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Conversion des abonnés étudiants d'une plateforme de streaming</h3>
+          <p class="project-desc">Projet de gestion de projet en équipe de quatre : faire passer la part d'étudiants qui restent abonnés après leurs études d'environ 27 % à au moins 45 %, sans baisser le revenu de la plateforme.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Planning</strong> en 7 phases sur un Gantt de 17 semaines, avec 4 jalons.</li>
+              <li><strong>Périmètre</strong> classé en obligatoire, optionnel et hors périmètre.</li>
+              <li><strong>Critères de qualité</strong> mesurables : moins de 5 % de valeurs manquantes, AUC d'au moins 0,75.</li>
+              <li><strong>Analyse des risques</strong> et répartition des rôles dans l'équipe.</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Planification</span><span class="chip">Gestion du périmètre</span><span class="chip">Critères de qualité</span><span class="chip">Analyse des risques</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">Diagramme de Gantt</span><span class="chip-tool">Python</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>40 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="40"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Novembre 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="stat" style="--accent:#8b7cf6">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/></svg>
+          <span class="banner-pill">Modélisation · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/></svg>Régression régularisée : Ridge, Lasso, Elastic Net</h3>
+          <p class="project-desc">Travaux pratiques du module de régression régularisée : passer de la régression linéaire multiple à des modèles pénalisés, plus robustes quand les variables sont nombreuses ou corrélées.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Régression linéaire multiple</strong>, puis Ridge (pénalité L2), Lasso (pénalité L1, qui sélectionne les variables) et Elastic Net.</li>
+              <li><strong>Choix de λ par validation croisée</strong> (<code>RidgeCV</code>, <code>GridSearchCV</code>, <code>RepeatedKFold</code>).</li>
+              <li><strong>Standardisation des variables</strong> et compromis biais-variance.</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Régression pénalisée</span><span class="chip">Validation croisée</span><span class="chip">Sélection de variables</span><span class="chip">Biais-variance</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">Python</span><span class="chip-tool">scikit-learn</span><span class="chip-tool">pandas</span><span class="chip-tool">seaborn</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C4 — Modéliser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>50 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="50"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Sept. – déc. 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="stat" style="--accent:#f5c518">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6l3 5M7 18l3-5M14 12h3"/></svg>
+          <span class="banner-pill">Machine learning · BUT 3</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6l3 5M7 18l3-5M14 12h3"/></svg>Réseaux de neurones avec Keras</h3>
+          <p class="project-desc">Travaux pratiques du module de réseaux de neurones : du perceptron aux réseaux denses, comparés à des méthodes de classification classiques.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Perceptron</strong> (équivalent d'une régression logistique) pour prédire la malignité d'une tumeur.</li>
+              <li><strong>Réseaux denses</strong> pour la classification, y compris d'images.</li>
+              <li><strong>Évaluation</strong> par matrice de confusion.</li>
+              <li><strong>Comparaison</strong> avec les k plus proches voisins et les arbres de décision (entropie, Gini).</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Classification supervisée</span><span class="chip">Réseaux de neurones</span><span class="chip">Matrice de confusion</span><span class="chip">KNN · arbres</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">Python</span><span class="chip-tool">Keras</span><span class="chip-tool">TensorFlow</span><span class="chip-tool">scikit-learn</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C4 — Modéliser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>55 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="55"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Nov. – déc. 2026</span>
+          <span class="project-na">Document non disponible</span>
+        </div>
+      </article>
+      <article class="project-card reveal" data-cat="stat" style="--accent:#2dd4bf">
+        <div class="project-banner">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span class="banner-pill">SAE · BUT 2</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Échantillonnage et enquête</h3>
+          <p class="project-desc">Deux volets autour de l'échantillonnage et de l'analyse d'enquête : estimer la population de la région PACA à partir d'un échantillon, puis étudier le sport chez les étudiants.</p>
+          <details class="project-more">
+            <summary>Démarche et résultats</summary>
+            <ul>
+              <li><strong>Estimation de la population de PACA :</strong> comparaison d'un échantillonnage aléatoire simple et d'un échantillonnage stratifié (strates par quartiles de population, puis 6 strates personnalisées), avec des intervalles de confiance à 95 %.</li>
+              <li><strong>Enquête sur le sport chez les étudiants :</strong> liens entre variables qualitatives étudiés avec des tests du χ², le V de Cramér et les résidus standardisés.</li>
+            </ul>
+          </details>
+          <div class="skill-block">
+            <div class="skill-label">Compétences</div>
+            <div class="chips"><span class="chip">Échantillonnage stratifié</span><span class="chip">Intervalles de confiance</span><span class="chip">Test du χ²</span><span class="chip">V de Cramér</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Logiciels</div>
+            <div class="chips"><span class="chip-tool">R</span></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C4 — Modéliser</span></div>
+          </div>
+          <div class="complexity">
+            <div class="complexity-head"><span>Complexité</span><b>45 %</b></div>
+            <div class="complexity-track"><div class="complexity-fill med" data-pct="45"></div></div>
+          </div>
+        </div>
+        <div class="project-foot">
+          <span class="project-dur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mai 2025</span>
+          <span class="project-na">Document non disponible</span>
         </div>
       </article>
       <article class="project-card reveal" data-cat="sig" style="--accent:#2dd4bf">
