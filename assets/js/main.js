@@ -179,10 +179,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = document.getElementById("form-status");
     const submit = form.querySelector("button[type=submit]");
     const show = (cls, msg) => { status.className = "form-status " + cls; status.textContent = msg; };
+    // En cas d'échec, on propose d'envoyer le même message par e-mail pour que rien ne soit perdu.
+    const mailtoFallback = () => {
+      const to = "remi.misery@etu.univ-poitiers.fr";
+      const name = form.querySelector("[name=name]").value.trim();
+      const from = form.querySelector("[name=email]").value.trim();
+      const msg = form.querySelector("[name=message]").value.trim();
+      const body = msg + "\n\n— " + name + (from ? " (" + from + ")" : "");
+      const a = document.createElement("a");
+      a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Message depuis le portfolio") + "&body=" + encodeURIComponent(body);
+      a.className = "btn btn-outline form-fallback";
+      a.textContent = "Envoyer ce message par e-mail";
+      status.appendChild(document.createElement("br"));
+      status.appendChild(a);
+    };
     form.addEventListener("submit", async ev => {
       if (!window.fetch) return; // envoi classique
       ev.preventDefault();
       if (form.querySelector("[name=_honey]").value) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       submit.disabled = true;
       show("pending", "Envoi en cours…");
       try {
@@ -192,14 +207,15 @@ document.addEventListener("DOMContentLoaded", () => {
           body: new FormData(form)
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && String(data.success) !== "false") {
+        if (res.ok && String(data.success) === "true") {
           show("ok", "Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.");
           form.reset();
         } else {
           throw new Error(data.message || "Erreur d'envoi");
         }
       } catch (err) {
-        show("err", "L'envoi a échoué. Vous pouvez m'écrire directement à remi.misery@etu.univ-poitiers.fr.");
+        show("err", "L'envoi par le formulaire n'a pas fonctionné. Votre message n'est pas perdu : vous pouvez me l'envoyer directement par e-mail.");
+        mailtoFallback();
       } finally {
         submit.disabled = false;
       }

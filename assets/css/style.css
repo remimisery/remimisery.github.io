@@ -1199,3 +1199,6 @@ code {
 .project-more ul { margin: 0; padding: 0 14px 12px 30px; font-size: .86rem; line-height: 1.55; }
 .project-more li { margin-bottom: 6px; }
 .project-more code { font-size: .8rem; }
+
+/* ---------- Formulaire : solution de repli par e-mail ---------- */
+.form-status .form-fallback { display: inline-block; margin-top: 12px; }
