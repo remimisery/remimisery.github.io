@@ -1219,3 +1219,9 @@ code {
   .doc-cols { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) { .doc-cols { grid-template-columns: 1fr; } }
+
+/* ---------- Filtre par année (page Projets) ---------- */
+#project-filters { margin-bottom: 12px; }
+.filter-bar-year { align-items: center; }
+.filter-label { font-family: var(--font-heading); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.filter-empty { text-align: center; color: var(--muted); margin: 10px 0 24px; }

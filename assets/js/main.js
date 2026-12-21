@@ -143,34 +143,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* ---- project filters (with counts) ---- */
+  /* ---- project filters: domaine + année, combinables (with counts) ---- */
   const filterBar = document.getElementById("project-filters");
+  const yearBar = document.getElementById("year-filters");
   const grid = document.getElementById("project-grid");
   if (filterBar && grid) {
     const cards = Array.from(grid.querySelectorAll(".project-card"));
-    filterBar.querySelectorAll(".filter-btn").forEach(btn => {
-      const f = btn.dataset.filter;
-      const n = f === "all" ? cards.length : cards.filter(c => c.dataset.cat === f).length;
-      if (n === 0) { btn.remove(); return; }
-      btn.insertAdjacentHTML("beforeend", `<span class="n">${n}</span>`);
-      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
-    });
-    filterBar.addEventListener("click", ev => {
-      const btn = ev.target.closest(".filter-btn");
-      if (!btn) return;
-      filterBar.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      const f = btn.dataset.filter;
+    const empty = document.getElementById("filter-empty");
+    const state = { cat: "all", year: "all" };
+    const setup = (bar, key, attr) => {
+      if (!bar) return;
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        const v = btn.dataset[key];
+        const n = v === "all" ? cards.length : cards.filter(c => c.dataset[attr] === v).length;
+        if (n === 0) { btn.remove(); return; }
+        btn.insertAdjacentHTML("beforeend", `<span class="n">${n}</span>`);
+        btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+      });
+      bar.addEventListener("click", ev => {
+        const btn = ev.target.closest(".filter-btn");
+        if (!btn) return;
+        bar.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        state[attr] = btn.dataset[key];
+        apply();
+      });
+    };
+    const apply = () => {
+      let shown = 0;
       cards.forEach(card => {
-        const show = f === "all" || card.dataset.cat === f;
+        const show = (state.cat === "all" || card.dataset.cat === state.cat) &&
+                     (state.year === "all" || card.dataset.year === state.year);
         card.style.display = show ? "" : "none";
         if (show) {
+          shown++;
           card.classList.add("visible");
           card.querySelectorAll(".complexity-fill[data-pct]").forEach(b => { b.style.width = b.dataset.pct + "%"; });
         }
       });
-    });
+      if (empty) empty.hidden = shown !== 0;
+    };
+    setup(filterBar, "filter", "cat");
+    setup(yearBar, "year", "year");
   }
 
   /* ---- contact form (AJAX, real feedback) ---- */
