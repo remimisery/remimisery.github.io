@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, modèle documentaire en 4 collections, 16 requêtes rejouées à l'identique et tableau de bord Streamlit.">
+  <title>SAE Olist : migration SQL vers MongoDB — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/olist.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="SAE Olist : migration SQL vers MongoDB — Rémi Misery">
+  <meta property="og:description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, modèle documentaire en 4 collections, 16 requêtes rejouées à l'identique et tableau de bord Streamlit.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/olist.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">SAE · BUT 3 · automne 2026</span>
+    <h1>Migrer une base SQL vers MongoDB, sans perdre un seul résultat</h1>
+    <p class="lead">La base e-commerce brésilienne Olist, stockée dans SQLite en 9 tables, devait être migrée vers MongoDB. Notre défi : choisir un modèle documentaire adapté à l'usage, puis <strong>prouver</strong> que la nouvelle base donne exactement les mêmes résultats que l'ancienne. Nous avons ensuite restitué les analyses dans un tableau de bord Streamlit.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · SAE, projet de groupe</div>
+      <div><b>Équipe</b> · 4 étudiants</div>
+      <div><b>Données</b> · Olist, jeu de données public</div>
+      <div><b>Outils</b> · Python, SQLite, MongoDB, Streamlit</div>
+    </div>
+  </section>
+
+  <!-- ===================== CHIFFRES CLÉS ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">9 → 4</div><div class="stat-label">tables SQL transformées en 4 collections MongoDB</div></div>
+    <div class="stat"><div class="stat-num">16</div><div class="stat-label">requêtes rejouées dans les deux bases</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">écart entre les résultats SQL et MongoDB</div></div>
+    <div class="stat"><div class="stat-num">99 441</div><div class="stat-label">commandes migrées, dont 96 470 livrées</div></div>
+  </div>
+
+  <!-- ===================== SOMMAIRE ===================== -->
+  <nav class="toc reveal" aria-label="Sommaire de l'étude de cas">
+    <span class="toc-title">Sommaire</span>
+    <a href="#enjeu">L'enjeu</a>
+    <a href="#modele">Le modèle documentaire</a>
+    <a href="#controle">Contrôler les documents</a>
+    <a href="#preuve">Prouver la migration</a>
+    <a href="#dashboard">Le tableau de bord</a>
+    <a href="#bilan-olist">Ce que j'en retiens</a>
+  </nav>
+
+  <!-- ===================== 01 ENJEU ===================== -->
+  <section class="card reveal" id="enjeu">
+    <span class="section-num">01</span>
+    <h3>L'enjeu : changer de modèle sans changer les réponses</h3>
+    <p>Une base relationnelle répartit l'information dans des tables reliées par des clés : pour reconstituer une commande, il faut joindre le client, les articles, les paiements et les avis. MongoDB fonctionne autrement : il stocke des <strong>documents</strong>, qui peuvent contenir directement les informations liées.</p>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">Mal découpé, un modèle documentaire duplique des données partout, ou oblige à refaire des jointures à chaque lecture.</div>
+        <div class="p-a">Partir de l'usage : regrouper dans un même document ce qui se lit ensemble.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Une migration peut perdre ou déformer des données sans que personne ne s'en aperçoive.</div>
+        <div class="p-a">Ne pas se contenter de « ça a l'air bon » : comparer les résultats des deux bases, requête par requête.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 MODÈLE ===================== -->
+  <section class="card reveal" id="modele">
+    <span class="section-num">02</span>
+    <h3>Le modèle documentaire : 4 collections</h3>
+    <p>Notre règle de découpage : <strong>imbriquer ce qui se lit avec la commande</strong>, et <strong>garder à part ce qui est partagé par beaucoup de commandes</strong>.</p>
+    <div class="docmodel" aria-label="Schéma des quatre collections MongoDB">
+      <div class="doc-src">SQLite<small>9 tables relationnelles</small></div>
+      <div class="doc-arrow">migration<br><i>→</i></div>
+      <div class="doc-cols">
+        <div class="doc-col doc-main">
+          <b>commandes</b>
+          <span class="doc-emb">client</span><span class="doc-emb">articles</span><span class="doc-emb">paiements</span><span class="doc-emb">avis</span>
+          <small>imbriqués dans chaque commande</small>
+        </div>
+        <div class="doc-col"><b>vendeurs</b><small>partagés par de nombreuses commandes</small></div>
+        <div class="doc-col"><b>produits</b><small>partagés par de nombreuses commandes</small></div>
+        <div class="doc-col"><b>géolocalisation</b><small>points GeoJSON, index 2dsphere</small></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h4>Ce qui est imbriqué</h4>
+        <p class="mb-0">Le client, les articles, les paiements et les avis sont lus presque toujours avec leur commande. Les placer dans le même document permet de lire une commande complète en une seule fois, sans jointure.</p>
+      </div>
+      <div>
+        <h4>Ce qui reste à part</h4>
+        <p class="mb-0">Un vendeur ou un produit apparaît dans un grand nombre de commandes. Les recopier dans chaque commande multiplierait les doublons et les risques d'incohérence. Ils ont donc leur propre collection, et les pipelines d'agrégation les rapprochent quand il le faut avec <code>$lookup</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 CONTRÔLE ===================== -->
+  <section class="card reveal" id="controle">
+    <span class="section-num">03</span>
+    <h3>Contrôler les documents dès l'insertion</h3>
+    <div class="module-grid">
+      <div><b>Validation par <code>$jsonSchema</code></b>Chaque collection a un schéma : MongoDB refuse un document dont la structure ou les types ne correspondent pas.</div>
+      <div><b>Géolocalisation en GeoJSON</b>Les coordonnées sont stockées au format GeoJSON, avec un index <code>2dsphere</code> qui permet les recherches de proximité avec <code>$geoNear</code>.</div>
+      <div><b>Pipelines d'agrégation</b>Les analyses sont écrites en pipelines MongoDB (<code>$lookup</code>, <code>$group</code>, <code>$geoNear</code>), pilotés depuis Python avec pymongo.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 PREUVE ===================== -->
+  <section class="card reveal" id="preuve">
+    <span class="section-num">04</span>
+    <h3>Prouver que la migration est fidèle</h3>
+    <p>Pour vérifier la migration, nous avons écrit <strong>16 requêtes</strong> qui répondent à des questions d'analyse, une première fois en SQL sur SQLite, une seconde fois en pipeline d'agrégation sur MongoDB. Nous avons ensuite comparé les résultats valeur par valeur.</p>
+    <div class="flow">
+      <span>Requête SQL sur SQLite</span><i>→</i><span>Même question en pipeline MongoDB</span><i>→</i><span>Comparaison des résultats</span><i>→</i><span>Écart maximal : 0</span>
+    </div>
+    <div class="callout"><p>Résultat : sur les 16 requêtes, les résultats sont <strong>identiques</strong>, avec un <strong>écart maximal nul</strong>. C'est la même logique qu'un test de non-régression : on ne dit pas que la migration fonctionne, on le démontre.</p></div>
+  </section>
+
+  <!-- ===================== 05 DASHBOARD ===================== -->
+  <section class="card reveal" id="dashboard">
+    <span class="section-num">05</span>
+    <h3>Le tableau de bord Streamlit</h3>
+    <p>Nous avons restitué les analyses dans un tableau de bord Streamlit, avec des cartes folium et des graphiques. Quelques résultats :</p>
+    <div class="stat-grid reveal-children">
+      <div class="stat"><div class="stat-num">96 096</div><div class="stat-label">clients réels distincts</div></div>
+      <div class="stat"><div class="stat-num">93,2 <small>%</small></div><div class="stat-label">des livraisons arrivent à l'heure</div></div>
+      <div class="stat"><div class="stat-num">4,29 → 1,70</div><div class="stat-label">note moyenne : à l'heure, puis plus de 7 jours de retard</div></div>
+    </div>
+    <p class="mb-0">Le dernier chiffre est le plus parlant : <strong>le retard de livraison fait chuter la satisfaction</strong>. Une commande livrée à l'heure obtient en moyenne 4,29 sur 5, contre 1,70 quand elle arrive avec plus d'une semaine de retard.</p>
+  </section>
+
+  <!-- ===================== 06 BILAN ===================== -->
+  <section class="card reveal" id="bilan-olist">
+    <span class="section-num">06</span>
+    <h3>Ce que j'en retiens</h3>
+    <div class="site-cloud">
+      <span>Modélisation documentaire</span><span>Pipelines d'agrégation</span><span>Validation de schéma</span><span>Index géospatial</span><span>Tests de non-régression</span><span>Dataviz</span><span>Travail en équipe</span>
+    </div>
+    <ul>
+      <li><strong>Modéliser, c'est partir de l'usage.</strong> En relationnel, on découpe pour éviter les doublons ; en documentaire, on regroupe ce qui se lit ensemble. Les deux logiques se justifient, mais il faut savoir pourquoi on choisit l'une ou l'autre.</li>
+      <li><strong>Une migration se prouve.</strong> Rejouer les mêmes requêtes dans les deux bases est la seule façon sûre de montrer qu'aucune donnée n'a été perdue. C'est la démarche que j'applique aussi en alternance, avec des tests de non-régression après chaque évolution de mon outil.</li>
+      <li><strong>Une bonne analyse raconte quelque chose.</strong> Le lien entre retard et note des clients transforme une base technique en un message clair pour un décideur.</li>
+    </ul>
+    <p class="mb-0"><strong>Compétences du BUT mobilisées :</strong> C1 — Traiter (migration et contrôle des données) et C3 — Valoriser (tableau de bord).</p>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="projets.html" class="btn btn-primary">Voir tous mes projets</a>
+    <a href="stage.html" class="btn btn-outline">Voir mon stage chez Tikimob</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
+</footer>
+</body>
+</html>

@@ -1202,3 +1202,20 @@ code {
 
 /* ---------- Formulaire : solution de repli par e-mail ---------- */
 .form-status .form-fallback { display: inline-block; margin-top: 12px; }
+
+/* ---------- Étude de cas Olist : schéma du modèle documentaire ---------- */
+.docmodel { display: grid; grid-template-columns: 150px 70px 1fr; align-items: center; gap: 10px; margin: 18px 0 22px; }
+.doc-src, .doc-col { border: 1px solid var(--border); border-radius: 12px; background: #151515; padding: 14px 16px; font-family: var(--font-heading); color: var(--white); font-weight: 600; }
+.doc-src small, .doc-col small { display: block; font-weight: 400; color: var(--muted); font-size: .74rem; margin-top: 4px; }
+.doc-arrow i { font-style: normal; }
+.doc-arrow { text-align: center; font-family: var(--font-heading); font-size: .72rem; color: var(--gold); line-height: 1.4; }
+.doc-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; }
+.doc-main { border-color: var(--gold); box-shadow: 0 0 24px var(--gold-dim); }
+.doc-col b { display: block; margin-bottom: 8px; }
+.doc-emb { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--gold); border: 1px solid rgba(245,197,24,.35); background: rgba(245,197,24,.08); border-radius: 6px; padding: 3px 8px; margin: 0 4px 4px 0; }
+@media (max-width: 900px) {
+  .docmodel { grid-template-columns: 1fr; }
+  .doc-arrow i { display: inline-block; transform: rotate(90deg); font-style: normal; }
+  .doc-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .doc-cols { grid-template-columns: 1fr; } }
