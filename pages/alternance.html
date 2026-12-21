@@ -196,6 +196,18 @@
         </tbody>
       </table>
     </div>
+    <div class="test-picker" id="test-picker">
+      <h4>Essayez : quel test choisir ?</h4>
+      <p class="tp-intro">Pour une dégustation où les mêmes panélistes goûtent tous les produits, répondez à ces questions :</p>
+      <div class="tp-q"><span>Type de réponse</span>
+        <div class="tp-opts" data-q="type"><button type="button" data-v="note" class="active">Une note</button><button type="button" data-v="bin">Oui / non</button><button type="button" data-v="rank">Un classement</button></div></div>
+      <div class="tp-q" data-for="note bin"><span>Nombre de produits</span>
+        <div class="tp-opts" data-q="n"><button type="button" data-v="2" class="active">2 produits</button><button type="button" data-v="3">3 ou plus</button></div></div>
+      <div class="tp-q" data-for="note"><span>Les écarts suivent-ils une loi normale ?</span>
+        <div class="tp-opts" data-q="norm"><button type="button" data-v="oui" class="active">Oui</button><button type="button" data-v="non">Non</button></div></div>
+      <div class="tp-result" role="status" aria-live="polite"><b id="tp-test">t de Student apparié</b><span id="tp-why"></span></div>
+    </div>
+
     <h4>Un apport méthodologique</h4>
     <p>Pour comparer un produit à ses concurrents, le laboratoire utilisait un test du khi-deux, qui suppose des groupes indépendants. Quand chaque panéliste goûte toutes les références, j'ai proposé de le remplacer par des <strong>tests appariés</strong> (McNemar, Cochran). Le test de Stuart-Maxwell est envisagé pour les échelles « pas assez / juste bien / trop ».</p>
     <p class="mb-0">Comme l'outil fonctionne sans serveur, j'ai codé moi-même en JavaScript les <strong>fonctions de probabilité</strong> dont les tests ont besoin : lois de Student, de Fisher, du khi-deux, loi normale et quantiles.</p>
