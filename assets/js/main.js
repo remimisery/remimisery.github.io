@@ -5,11 +5,19 @@ document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
   const isSubpage = /\/pages\//.test(window.location.pathname);
-  const base = isSubpage ? "../" : "";
+  const isEn = document.documentElement.lang === "en";
+  const base = (isSubpage || /\/en\//.test(window.location.pathname)) ? "../" : "";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- inject header ---- */
-  const links = [
+  const links = isEn ? [
+    ["en/index.html", "Home"],
+    ["assets/docs/CV_Remi_Misery_EN.pdf", "Resume (PDF)"],
+    ["pages/projets.html", "Projects"],
+    ["pages/alternance.html", "Work-study"],
+    ["pages/stage.html", "Internship"],
+    ["pages/contact.html", "Contact"]
+  ] : [
     ["index.html", "Accueil"],
     ["pages/cv.html", "CV"],
     ["pages/projets.html", "Projets"],
@@ -23,13 +31,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerHTML = `
   <header>
     <div class="nav-inner">
-      <a href="${base}index.html" class="nav-logo" aria-label="Rémi Misery — accueil">R<span>.</span>Misery</a>
+      <a href="${base}${isEn ? "en/" : ""}index.html" class="nav-logo" aria-label="Rémi Misery — ${isEn ? "home" : "accueil"}">R<span>.</span>Misery</a>
       <nav aria-label="Navigation principale">
         <ul id="nav-menu">
           ${links.map(([href, label]) => `<li><a href="${base}${href}">${label}</a></li>`).join("")}
+          ${isEn
+            ? `<li><a href="${base}index.html" class="lang-switch" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>`
+            : `<li><a href="${base}en/index.html" class="lang-switch" hreflang="en" lang="en" aria-label="English version">EN</a></li>`}
         </ul>
       </nav>
-      <button class="burger" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+      <button class="burger" id="nav-toggle" aria-label="${isEn ? "Open menu" : "Ouvrir le menu"}" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -39,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---- active link ---- */
   let current = window.location.pathname.split("/").pop() || "index.html";
   if (!current.endsWith(".html")) current = "index.html";
-  document.querySelectorAll("#nav-menu a").forEach(link => {
+  document.querySelectorAll("#nav-menu a:not(.lang-switch)").forEach(link => {
     const file = link.getAttribute("href").split("/").pop();
     if (file === current) {
       link.classList.add("active");
@@ -54,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.classList.toggle("show", open);
     toggle.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    toggle.setAttribute("aria-label", isEn ? (open ? "Close menu" : "Open menu") : (open ? "Fermer le menu" : "Ouvrir le menu"));
   };
   toggle.addEventListener("click", () => setMenu(!menu.classList.contains("show")));
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
@@ -67,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---- back to top button ---- */
   document.body.insertAdjacentHTML("beforeend",
-    `<button id="to-top" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>`);
+    `<button id="to-top" aria-label="${isEn ? "Back to top" : "Revenir en haut de la page"}"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>`);
   const toTop = document.getElementById("to-top");
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
@@ -107,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---- animated counters (home KPI) ---- */
   const counters = document.querySelectorAll("[data-count]");
-  const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g, " ");
+  const fmt = n => isEn ? n.toLocaleString("en-GB") : n.toLocaleString("fr-FR").replace(/ | /g, " ");
   const runCounter = el => {
     const target = parseInt(el.dataset.count, 10);
     const prefix = el.dataset.prefix || "";
