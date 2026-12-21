@@ -67,7 +67,7 @@
   </article>
 
   <!-- ===================== GRILLE DE PROJETS ===================== -->
-  <h3 class="cat-heading">Tous les projets <span class="cat-count">(filtrer par domaine)</span></h3>
+  <h3 class="cat-heading">Tous les projets <span class="cat-count">(filtrer par domaine et par année)</span></h3>
 
   <div class="filter-bar reveal" id="project-filters">
     <button class="filter-btn active" data-filter="all">Tous</button>
@@ -79,8 +79,19 @@
     <button class="filter-btn" data-filter="gov">Gouvernance &amp; Gestion</button>
   </div>
 
+  <div class="filter-bar filter-bar-year reveal" id="year-filters" aria-label="Filtrer par année">
+    <span class="filter-label">Année</span>
+    <button class="filter-btn active" data-year="all">Toutes</button>
+    <button class="filter-btn" data-year="prepa">Prépa</button>
+    <button class="filter-btn" data-year="but1">BUT 1</button>
+    <button class="filter-btn" data-year="but2">BUT 2</button>
+    <button class="filter-btn" data-year="but3">BUT 3</button>
+    <button class="filter-btn" data-year="pro">Entreprise</button>
+  </div>
+  <p class="filter-empty" id="filter-empty" hidden>Aucun projet ne correspond à ces deux filtres.</p>
+
   <div class="project-grid" id="project-grid">
-      <article class="project-card reveal" data-cat="dev" style="--accent:#4ade80">
+      <article class="project-card reveal" data-year="pro" data-cat="dev" style="--accent:#4ade80">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
           <span class="banner-pill">Alternance — Léa Senso</span>
@@ -96,6 +107,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">JavaScript</span><span class="chip-tool">Sphinx iQ</span><span class="chip-tool">Copilot M365</span><span class="chip-tool">Python</span><span class="chip-tool">Playwright</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C2 — Analyser</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>85 %</b></div>
             <div class="complexity-track"><div class="complexity-fill high" data-pct="85"></div></div>
@@ -106,7 +121,7 @@
           <a class="project-dl" href="alternance.html">Voir le détail</a>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#f5c518">
+      <article class="project-card reveal" data-year="but3" data-cat="stat" style="--accent:#f5c518">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           <span class="banner-pill">SAE · BUT 3</span>
@@ -148,7 +163,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="eng" style="--accent:#4f9dff">
+      <article class="project-card reveal" data-year="but3" data-cat="eng" style="--accent:#4f9dff">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           <span class="banner-pill">SAE · BUT 3</span>
@@ -188,7 +203,7 @@
           <a class="project-dl" href="olist.html">Voir l'étude de cas</a>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="bi" style="--accent:#6f72f0">
+      <article class="project-card reveal" data-year="but3" data-cat="bi" style="--accent:#6f72f0">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span class="banner-pill">Dataviz · BUT 3</span>
@@ -227,7 +242,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="gov" style="--accent:#9aa7b8">
+      <article class="project-card reveal" data-year="but3" data-cat="gov" style="--accent:#9aa7b8">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span class="banner-pill">Qualité des données · BUT 3</span>
@@ -266,7 +281,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="gov" style="--accent:#fb7185">
+      <article class="project-card reveal" data-year="but3" data-cat="gov" style="--accent:#fb7185">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span class="banner-pill">Gestion de projet · BUT 3</span>
@@ -301,7 +316,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#8b7cf6">
+      <article class="project-card reveal" data-year="but3" data-cat="stat" style="--accent:#8b7cf6">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/></svg>
           <span class="banner-pill">Modélisation · BUT 3</span>
@@ -339,7 +354,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#f5c518">
+      <article class="project-card reveal" data-year="but3" data-cat="stat" style="--accent:#f5c518">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6l3 5M7 18l3-5M14 12h3"/></svg>
           <span class="banner-pill">Machine learning · BUT 3</span>
@@ -378,7 +393,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#2dd4bf">
+      <article class="project-card reveal" data-year="but2" data-cat="stat" style="--accent:#2dd4bf">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           <span class="banner-pill">SAE · BUT 2</span>
@@ -415,7 +430,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="sig" style="--accent:#2dd4bf">
+      <article class="project-card reveal" data-year="but2" data-cat="sig" style="--accent:#2dd4bf">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
           <span class="banner-pill">SIG & Géostatistique</span>
@@ -431,6 +446,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">QGIS</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>50 %</b></div>
             <div class="complexity-track"><div class="complexity-fill med" data-pct="50"></div></div>
@@ -441,7 +460,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="bi" style="--accent:#6f72f0">
+      <article class="project-card reveal" data-year="but2" data-cat="bi" style="--accent:#6f72f0">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span class="banner-pill">Application interactive</span>
@@ -457,6 +476,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">R</span><span class="chip-tool">R Shiny</span><span class="chip-tool">Excel</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>65 %</b></div>
             <div class="complexity-track"><div class="complexity-fill med" data-pct="65"></div></div>
@@ -467,7 +490,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#f5c518">
+      <article class="project-card reveal" data-year="but1" data-cat="stat" style="--accent:#f5c518">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           <span class="banner-pill">Prévision</span>
@@ -483,6 +506,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Excel</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C4 — Modéliser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>25 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="25"></div></div>
@@ -493,7 +520,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="gov" style="--accent:#9aa7b8">
+      <article class="project-card reveal" data-year="but1" data-cat="gov" style="--accent:#9aa7b8">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span class="banner-pill">Conformité RGPD</span>
@@ -519,7 +546,7 @@
           <a class="project-dl" href="../assets/docs/RGPD.pdf" download title="Télécharger le document du projet"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PDF</a>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="eng" style="--accent:#4f9dff">
+      <article class="project-card reveal" data-year="but1" data-cat="eng" style="--accent:#4f9dff">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           <span class="banner-pill">Bases de données</span>
@@ -535,6 +562,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">MySQL</span><span class="chip-tool">Python</span><span class="chip-tool">Tkinter</span><span class="chip-tool">Looping</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>60 %</b></div>
             <div class="complexity-track"><div class="complexity-fill med" data-pct="60"></div></div>
@@ -545,7 +576,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="eng" style="--accent:#4f9dff">
+      <article class="project-card reveal" data-year="but1" data-cat="eng" style="--accent:#4f9dff">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           <span class="banner-pill">Data Engineering</span>
@@ -561,6 +592,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Python</span><span class="chip-tool">Pandas</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>40 %</b></div>
             <div class="complexity-track"><div class="complexity-fill med" data-pct="40"></div></div>
@@ -571,7 +606,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="bi" style="--accent:#4ade80">
+      <article class="project-card reveal" data-year="but1" data-cat="bi" style="--accent:#4ade80">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M9 3v18M3 9h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
           <span class="banner-pill">Reporting</span>
@@ -587,6 +622,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Excel</span><span class="chip-tool">VBA</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>35 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="35"></div></div>
@@ -597,7 +636,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="bi" style="--accent:#4ade80">
+      <article class="project-card reveal" data-year="but1" data-cat="bi" style="--accent:#4ade80">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
           <span class="banner-pill">Enquête & Analyse</span>
@@ -613,6 +652,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Le Sphinx</span><span class="chip-tool">Excel</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>25 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="25"></div></div>
@@ -623,7 +666,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#8b7cf6">
+      <article class="project-card reveal" data-year="but1" data-cat="stat" style="--accent:#8b7cf6">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
           <span class="banner-pill">Analyse exploratoire</span>
@@ -639,6 +682,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Python</span><span class="chip-tool">Pandas</span><span class="chip-tool">Matplotlib</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C1 — Traiter</span><span class="chip-but">C2 — Analyser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>35 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="35"></div></div>
@@ -649,7 +696,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="stat" style="--accent:#6f72f0">
+      <article class="project-card reveal" data-year="but1" data-cat="stat" style="--accent:#6f72f0">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           <span class="banner-pill">Statistique</span>
@@ -665,6 +712,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">R</span><span class="chip-tool">RStudio</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C2 — Analyser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>30 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="30"></div></div>
@@ -675,7 +726,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="bi" style="--accent:#4ade80">
+      <article class="project-card reveal" data-year="but1" data-cat="bi" style="--accent:#4ade80">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
           <span class="banner-pill">Tableau de bord</span>
@@ -691,6 +742,10 @@
             <div class="skill-label">Logiciels</div>
             <div class="chips"><span class="chip-tool">Excel</span></div>
           </div>
+          <div class="skill-block">
+            <div class="skill-label">Compétences du BUT</div>
+            <div class="chips"><span class="chip-but">C3 — Valoriser</span></div>
+          </div>
           <div class="complexity">
             <div class="complexity-head"><span>Complexité</span><b>30 %</b></div>
             <div class="complexity-track"><div class="complexity-fill low" data-pct="30"></div></div>
@@ -701,7 +756,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="dev" style="--accent:#fbbf24">
+      <article class="project-card reveal" data-year="prepa" data-cat="dev" style="--accent:#fbbf24">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="banner-pill">École d'ingénieurs</span>
@@ -727,7 +782,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="dev" style="--accent:#fbbf24">
+      <article class="project-card reveal" data-year="prepa" data-cat="dev" style="--accent:#fbbf24">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           <span class="banner-pill">École d'ingénieurs</span>
@@ -753,7 +808,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="gov" style="--accent:#fb7185">
+      <article class="project-card reveal" data-year="but1" data-cat="gov" style="--accent:#fb7185">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span class="banner-pill">Méthodologie agile</span>
@@ -779,7 +834,7 @@
           <span class="project-na">Document non disponible</span>
         </div>
       </article>
-      <article class="project-card reveal" data-cat="gov" style="--accent:#fb7185">
+      <article class="project-card reveal" data-year="but1" data-cat="gov" style="--accent:#fb7185">
         <div class="project-banner">
           <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           <span class="banner-pill">Stratégie d'entreprise</span>

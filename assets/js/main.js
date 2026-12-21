@@ -143,34 +143,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* ---- project filters (with counts) ---- */
+  /* ---- project filters: domaine + année, combinables (with counts) ---- */
   const filterBar = document.getElementById("project-filters");
+  const yearBar = document.getElementById("year-filters");
   const grid = document.getElementById("project-grid");
   if (filterBar && grid) {
     const cards = Array.from(grid.querySelectorAll(".project-card"));
-    filterBar.querySelectorAll(".filter-btn").forEach(btn => {
-      const f = btn.dataset.filter;
-      const n = f === "all" ? cards.length : cards.filter(c => c.dataset.cat === f).length;
-      if (n === 0) { btn.remove(); return; }
-      btn.insertAdjacentHTML("beforeend", `<span class="n">${n}</span>`);
-      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
-    });
-    filterBar.addEventListener("click", ev => {
-      const btn = ev.target.closest(".filter-btn");
-      if (!btn) return;
-      filterBar.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      const f = btn.dataset.filter;
+    const empty = document.getElementById("filter-empty");
+    const state = { cat: "all", year: "all" };
+    const setup = (bar, key, attr) => {
+      if (!bar) return;
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        const v = btn.dataset[key];
+        const n = v === "all" ? cards.length : cards.filter(c => c.dataset[attr] === v).length;
+        if (n === 0) { btn.remove(); return; }
+        btn.insertAdjacentHTML("beforeend", `<span class="n">${n}</span>`);
+        btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+      });
+      bar.addEventListener("click", ev => {
+        const btn = ev.target.closest(".filter-btn");
+        if (!btn) return;
+        bar.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        state[attr] = btn.dataset[key];
+        apply();
+      });
+    };
+    const apply = () => {
+      let shown = 0;
       cards.forEach(card => {
-        const show = f === "all" || card.dataset.cat === f;
+        const show = (state.cat === "all" || card.dataset.cat === state.cat) &&
+                     (state.year === "all" || card.dataset.year === state.year);
         card.style.display = show ? "" : "none";
         if (show) {
+          shown++;
           card.classList.add("visible");
           card.querySelectorAll(".complexity-fill[data-pct]").forEach(b => { b.style.width = b.dataset.pct + "%"; });
         }
       });
-    });
+      if (empty) empty.hidden = shown !== 0;
+    };
+    setup(filterBar, "filter", "cat");
+    setup(yearBar, "year", "year");
   }
 
   /* ---- contact form (AJAX, real feedback) ---- */
@@ -225,4 +240,36 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---- loader (legacy) ---- */
   const loader = document.getElementById("loader");
   if (loader) loader.remove();
+});
+
+/* ---- page Alternance : aide au choix du test statistique ---- */
+document.addEventListener("DOMContentLoaded", () => {
+  const tp = document.getElementById("test-picker");
+  if (!tp) return;
+  const st = { type: "note", n: "2", norm: "oui" };
+  const out = { test: document.getElementById("tp-test"), why: document.getElementById("tp-why") };
+  const pick = () => {
+    if (st.type === "rank") return ["Test des signes", "Pour comparer des classements de préférence."];
+    if (st.type === "bin") return st.n === "2"
+      ? ["McNemar exact", "Deux proportions mesurées sur les mêmes panélistes : on compare les changements d'avis d'un produit à l'autre."]
+      : ["Q de Cochran", "La généralisation de McNemar à trois produits ou plus."];
+    if (st.n === "2") return st.norm === "oui"
+      ? ["t de Student apparié", "On compare la moyenne des écarts de notes entre les deux produits, panéliste par panéliste."]
+      : ["Test de Wilcoxon", "L'équivalent non paramétrique du t apparié, fondé sur les rangs des écarts."];
+    return st.norm === "oui"
+      ? ["ANOVA à mesures répétées + correction de Holm", "Elle tient compte du fait que chaque panéliste note tous les produits ; Holm corrige ensuite les comparaisons deux à deux."]
+      : ["Test de Friedman + correction de Holm", "L'équivalent non paramétrique de l'ANOVA à mesures répétées, fondé sur les rangs."];
+  };
+  const render = () => {
+    tp.querySelectorAll(".tp-q[data-for]").forEach(q => { q.hidden = !q.dataset.for.split(" ").includes(st.type); });
+    const [t, w] = pick(); out.test.textContent = t; out.why.textContent = w;
+  };
+  tp.addEventListener("click", ev => {
+    const b = ev.target.closest(".tp-opts button"); if (!b) return;
+    const g = b.parentElement; st[g.dataset.q] = b.dataset.v;
+    g.querySelectorAll("button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    render();
+  });
+  tp.querySelectorAll(".tp-opts button").forEach(x => x.setAttribute("aria-pressed", x.classList.contains("active") ? "true" : "false"));
+  render();
 });
