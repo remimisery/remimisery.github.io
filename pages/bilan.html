@@ -19,10 +19,12 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261226" defer></script>
+  <script src="../assets/js/main.js?v=20261227" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -56,7 +58,7 @@
   <!-- ===================== PARCOURS ===================== -->
   <section class="card reveal" id="parcours">
     <span class="section-num">01</span>
-    <h3>Un parcours qui a trouvé son sens</h3>
+    <h2 class="sec-h">Un parcours qui a trouvé son sens</h2>
     <ol class="timeline">
       <li><span class="tl-date">2019 – 2022</span><b>Baccalauréat général</b>Lycée Fénelon Notre-Dame, La Rochelle. Spécialités mathématiques et physique-chimie, mention assez bien.</li>
       <li><span class="tl-date">2022 – 2023</span><b>Prépa intégrée — 3IL, Limoges</b>Première année orientée informatique : programmation orientée objet (Java), réseaux, gestion de projet.</li>
@@ -72,10 +74,10 @@
   <!-- ===================== SAVOIR-FAIRE ===================== -->
   <section class="card reveal" id="savoir-faire">
     <span class="section-num">02</span>
-    <h3>Savoir-faire : des compétences techniques solides</h3>
+    <h2 class="sec-h">Savoir-faire : des compétences techniques solides</h2>
     <div class="two-col">
       <div>
-        <h4>Acquis en formation</h4>
+        <h3 class="sub-h">Acquis en formation</h3>
         <ul>
           <li><strong>Python</strong> (Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn) et <strong>R</strong> (ggplot2, dplyr) pour explorer, transformer et visualiser des données réelles.</li>
           <li><strong>Bases de données</strong> : méthode Merise (MCD/MLD) et SQL avancé (jointures, vues, sous-requêtes, GROUP BY/HAVING).</li>
@@ -85,7 +87,7 @@
         </ul>
       </div>
       <div>
-        <h4>Acquis en stage</h4>
+        <h3 class="sub-h">Acquis en stage</h3>
         <ul>
           <li><strong>Développement full-stack</strong> : PHP (API REST de 60 routes), Vue.js (application monopage), SQL, JavaScript.</li>
           <li><strong>Écosystème WordPress / WooCommerce</strong> : hooks, filtres, API REST, HPOS, rôles, ACF.</li>
@@ -101,7 +103,7 @@
   <!-- ===================== SAVOIR-ÊTRE ===================== -->
   <section class="card reveal" id="savoir-etre">
     <span class="section-num">03</span>
-    <h3>Savoir-être : ce que le terrain m'a appris</h3>
+    <h2 class="sec-h">Savoir-être : ce que le terrain m'a appris</h2>
     <div class="module-grid">
       <div><b>Écoute et recueil du besoin</b>Interroger tour à tour le bureau d'étude, le lancement et les opérateurs pour faire émerger des besoins absents du cahier des charges</div>
       <div><b>Vulgarisation</b>Traduire les contraintes des opérateurs en spécifications, puis revenir vers eux pour valider mes choix dans un langage clair</div>
@@ -115,7 +117,7 @@
   <!-- ===================== VALEUR AJOUTÉE ===================== -->
   <section class="card reveal" id="valeur">
     <span class="section-num">04</span>
-    <h3>Ma valeur ajoutée : aller au-delà du cahier des charges</h3>
+    <h2 class="sec-h">Ma valeur ajoutée : aller au-delà du cahier des charges</h2>
     <p>Mon approche s'est distinguée par ma volonté de dépasser les exigences initiales, avec une vision globale des enjeux de l'entreprise :</p>
     <ul>
       <li><strong>Un import beaucoup plus rapide</strong> grâce à un scan léger des identifiants et à des appels groupés : un appel de 8 secondes remplace vingt appels de 5 secondes.</li>
@@ -135,11 +137,11 @@
   <!-- ===================== DÉFIS & PROGRÈS ===================== -->
   <section class="card reveal" id="progres">
     <span class="section-num">05</span>
-    <h3>Défis formateurs et axes de progrès</h3>
+    <h2 class="sec-h">Défis formateurs et axes de progrès</h2>
     <p>En formation, certains projets m'ont poussé dans mes retranchements, notamment la conception d'interfaces complètes, la modélisation de processus complexes et la structuration de rapports techniques clairs. En stage, il a fallu comprendre un écosystème technique inconnu et déboguer des problèmes subtils en production réelle. Surtout, il a fallu concevoir un outil réellement adapté à ceux qui l'utilisent chaque jour.</p>
     <div class="two-col">
       <div class="pro-box">
-        <h4>Mes points forts</h4>
+        <h3 class="sub-h">Mes points forts</h3>
         <ul>
           <li>Mener un projet de bout en bout, du besoin à la mise en production</li>
           <li>Rigueur et persévérance face aux problèmes complexes</li>
@@ -148,7 +150,7 @@
         </ul>
       </div>
       <div class="pro-box improve">
-        <h4>Ce que je travaille</h4>
+        <h3 class="sub-h">Ce que je travaille</h3>
         <ul>
           <li><strong>La vulgarisation statistique</strong> : expliquer simplement des résultats à des personnes qui ne sont pas statisticiennes, un défi de mon alternance</li>
           <li><strong>Le perfectionnisme technique</strong>, qui m'a parfois fait passer trop de temps sur des optimisations marginales au détriment de fonctionnalités plus visibles</li>
@@ -156,14 +158,14 @@
         </ul>
       </div>
     </div>
-    <h4>Ce que ce stage a changé en moi</h4>
+    <h3 class="sub-h">Ce que ce stage a changé en moi</h3>
     <p class="mb-0">Avant ce stage, je voyais le code comme une fin en soi. Travailler au plus près des opérateurs m'a appris que le code n'est qu'un moyen : ce qui compte, c'est l'outil livré et son adoption. <em>Une fonctionnalité élégante mais peu utilisée vaut moins qu'un bouton trivial qui fait gagner cinq minutes par commande.</em></p>
   </section>
 
   <!-- ===================== PROJET PRO ===================== -->
   <section class="card reveal" id="projet">
     <span class="section-num">06</span>
-    <h3>Mon projet professionnel</h3>
+    <h2 class="sec-h">Mon projet professionnel</h2>
     <p>J'ai désormais une vision claire de ce qui m'anime : l'analyse, la modélisation et l'exploitation rigoureuse des données au service de décisions concrètes, et la conception d'outils qui ont un impact mesurable. Je m'oriente vers le parcours EMS et les métiers suivants :</p>
     <div class="role-grid two">
       <div><b>Data Analyst</b>Exploration de données, tableaux de bord, indicateurs de pilotage</div>
@@ -172,17 +174,17 @@
       <div><b>Analyste Reporting</b>Reportings automatisés, suivi des KPI, aide à la décision</div>
     </div>
 
-    <h4>Mon regard sur les métiers de la data</h4>
+    <h3 class="sub-h">Mon regard sur les métiers de la data</h3>
     <ul>
       <li><strong>Une donnée n'a de valeur que si elle est utilisée.</strong> Chez Tikimob, l'enjeu n'était pas d'avoir les données, mais de les rendre accessibles au bon poste, au bon moment.</li>
       <li><strong>L'IA est un accélérateur, pas un juge.</strong> Elle aide à proposer, mais un résultat doit rester reproductible et explicable.</li>
       <li><strong>Mon profil se situe entre data analyst et data engineer :</strong> j'analyse les données avec rigueur, et je construis les outils qui les collectent et les automatisent. Ma mission idéale part d'un besoin métier concret et va jusqu'au tableau de bord, avec un gain mesurable.</li>
     </ul>
 
-    <h4>Aujourd'hui : en alternance chez Léa Nature</h4>
+    <h3 class="sub-h">Aujourd'hui : en alternance chez Léa Nature</h3>
     <p>Pour ma troisième année, je suis chargé d'études en alternance chez Léa Senso, le laboratoire d'analyse sensorielle du groupe Léa Nature. J'y ai développé un outil d'analyse en sept modules, aujourd'hui utilisé par l'équipe : il classe les commentaires des panélistes de façon reproductible (la machine compte, l'IA propose, l'humain valide), choisit les tests statistiques adaptés aux dégustations et génère les rapports à la charte. Je l'ai fiabilisé avec des tests de non-régression et documenté avec un manuel de 99 pages et un tutoriel vidéo. <a href="alternance.html">Voir mon alternance →</a> Mes missions y sont davantage tournées vers l'exploitation et l'analyse de données. J'y vois une chance : après avoir conçu une application complète en environnement industriel, je confronte mes acquis à un autre contexte, d'autres outils et d'autres problématiques, au contact de professionnels expérimentés. J'élargis ainsi mon profil.</p>
 
-    <h4>À plus long terme : un projet entrepreneurial</h4>
+    <h3 class="sub-h">À plus long terme : un projet entrepreneurial</h3>
     <p>Ce stage a nourri un projet personnel : créer une petite agence technologique destinée aux TPE/PME et aux e-commerçants. Beaucoup de petites structures souffrent de données éclatées : boutique en ligne, site vitrine, logiciel de stocks et base clients qui ne communiquent pas entre eux. Il en résulte des ressaisies, des erreurs et du temps perdu. Mon offre consisterait à automatiser ces tâches, connecter les outils et centraliser les données, avec des tableaux de bord de pilotage.</p>
     <div class="mini-grid three">
       <div><b>Une cible délaissée</b><span>les petites structures, entre grandes agences et missions freelance ponctuelles</span></div>

@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerHTML = `
   <header>
     <div class="nav-inner">
-      <a href="${base}${isEn ? "en/" : ""}index.html" class="nav-logo" aria-label="Rémi Misery — ${isEn ? "home" : "accueil"}">R<span>.</span>Misery</a>
+      <a href="${base}${isEn ? "en/" : ""}index.html" class="nav-logo" aria-label="R.Misery — ${isEn ? "home page of Rémi Misery" : "accueil, Rémi Misery"}">R<span>.</span>Misery</a>
       <nav aria-label="Navigation principale">
         <ul id="nav-menu">
           ${links.map(([href, label]) => `<li><a href="${base}${href}">${label}</a></li>`).join("")}

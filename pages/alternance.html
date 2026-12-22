@@ -21,10 +21,12 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261226" defer></script>
+  <script src="../assets/js/main.js?v=20261227" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -74,7 +76,7 @@
   <!-- ===================== 01 STRUCTURE ===================== -->
   <section class="card reveal" id="structure">
     <span class="section-num">01</span>
-    <h3>La structure : Léa Senso, laboratoire du groupe Léa Nature</h3>
+    <h2 class="sec-h">La structure : Léa Senso, laboratoire du groupe Léa Nature</h2>
     <p>Léa Senso est le laboratoire d'évaluation et d'analyse sensorielle du groupe Léa Nature. Il réalise des <strong>études consommateurs, sensorielles, quantitatives et qualitatives</strong>, sur les produits des marques du groupe, qu'il compare à ceux de la concurrence. Je travaille surtout sur des produits alimentaires, et je commence à travailler sur la cosmétique.</p>
     <div class="mini-grid">
       <div><b>Notes hédoniques</b><span>ce que les panélistes pensent de chaque produit</span></div>
@@ -82,12 +84,12 @@
       <div><b>Intentions d'achat</b><span>est-ce que le panéliste achèterait le produit</span></div>
       <div><b>Commentaires libres</b><span>« ce qui vous a plu » et « ce qui vous a déplu »</span></div>
     </div>
-    <h4>Mon équipe : l'analyse sensorielle</h4>
+    <h3 class="sub-h">Mon équipe : l'analyse sensorielle</h3>
     <p>Je suis intégré à l'équipe qui porte chaque étude de bout en bout :</p>
     <div class="flow">
       <span>Conception du questionnaire</span><i>→</i><span>Recrutement des panélistes</span><i>→</i><span>Dégustations</span><i>→</i><span>Analyse des données</span><i>→</i><span>Rapport</span>
     </div>
-    <h4>Mes missions</h4>
+    <h3 class="sub-h">Mes missions</h3>
     <ul>
       <li>Garantir la <strong>qualité de la méthode</strong> à chaque étape d'une étude, du questionnaire à l'analyse.</li>
       <li>Participer à la <strong>transformation digitale</strong> du laboratoire.</li>
@@ -100,7 +102,7 @@
   <!-- ===================== 02 ENJEUX ===================== -->
   <section class="card reveal" id="enjeux">
     <span class="section-num">02</span>
-    <h3>Contexte et enjeux</h3>
+    <h2 class="sec-h">Contexte et enjeux</h2>
     <p>Chaque étude produit beaucoup de données. Au départ, une grande partie du traitement se faisait à la main dans Excel.</p>
     <div class="problem-list">
       <div class="problem">
@@ -127,7 +129,7 @@
     <span class="section-num">03</span>
     <div class="mission-block">
       <span class="mission-tag">Réalisation principale</span>
-      <h3>Un outil d'analyse au centre des outils du pôle</h3>
+      <h2 class="sec-h">Un outil d'analyse au centre des outils du pôle</h2>
       <p>Une application web en un seul fichier HTML/JavaScript, qui fonctionne dans le navigateur sans serveur. Les données restent sur le poste de l'analyste : <strong>aucune donnée d'étude ne sort de l'entreprise</strong>. L'outil réunit en une seule interface des traitements qui étaient jusque-là dispersés entre plusieurs fichiers et macros.</p>
     </div>
     <div class="module-grid">
@@ -139,14 +141,14 @@
       <div><b>6. Planning de recrutement</b>Affectation automatique des panélistes aux créneaux de dégustation, gestion des réservistes et des désistements, convocations</div>
       <div><b>7. Indicateurs du laboratoire</b>Nombre d'études, délais, respect des dates butoirs, satisfaction : des jauges à cibles réglables et une phrase de synthèse automatique</div>
     </div>
-    <h4>Le planning de recrutement, un problème d'affectation sous contraintes</h4>
+    <h3 class="sub-h">Le planning de recrutement, un problème d'affectation sous contraintes</h3>
     <p class="mb-0">L'outil répartit les inscrits entre les créneaux en respectant la capacité maximale de chaque créneau et les disponibilités de chacun. Il ne sépare jamais un binôme et donne la priorité aux personnes qui ont le moins de créneaux. Il contrôle ensuite les doublons, les dépassements et les personnes oubliées.</p>
   </section>
 
   <!-- ===================== 04 CLASSEMENT ===================== -->
   <section class="card reveal" id="classement">
     <span class="section-num">04</span>
-    <h3>Le classement des commentaires en trois étages</h3>
+    <h2 class="sec-h">Le classement des commentaires en trois étages</h2>
     <p>C'est le cœur de l'outil. Chaque commentaire libre est classé dans un thème. Pour que le résultat soit reproductible, l'IA n'a jamais le dernier mot.</p>
     <div class="featured-flow hybrid" aria-label="Schéma du classement des commentaires en trois étages">
       <div class="ff-step">Commentaire libre d'un panéliste</div>
@@ -161,7 +163,7 @@
     </div>
     <div class="two-col">
       <div>
-        <h4>Des cas réels difficiles à gérer</h4>
+        <h3 class="sub-h">Des cas réels difficiles à gérer</h3>
         <ul>
           <li>Les <strong>fautes de frappe et les mots collés</strong> (« pasbon », « bongout »).</li>
           <li>Les <strong>énumérations sans ponctuation</strong>, à découper en plusieurs idées.</li>
@@ -170,7 +172,7 @@
         </ul>
       </div>
       <div>
-        <h4>Des contrôles qualité intégrés</h4>
+        <h3 class="sub-h">Des contrôles qualité intégrés</h3>
         <ul>
           <li><strong>Bouclage des effectifs</strong> : chaque commentaire est compté une fois et une seule.</li>
           <li><strong>Détection d'incohérences</strong>, par exemple un compliment dans « ce qui déplaît ».</li>
@@ -185,7 +187,7 @@
   <!-- ===================== 05 STATISTIQUES ===================== -->
   <section class="card reveal" id="stats">
     <span class="section-num">05</span>
-    <h3>Des statistiques adaptées aux plans de dégustation</h3>
+    <h2 class="sec-h">Des statistiques adaptées aux plans de dégustation</h2>
     <p>Dans une dégustation, ce sont souvent <strong>les mêmes panélistes qui goûtent tous les produits</strong>. Les réponses ne sont donc pas indépendantes, et il faut des tests pour plans appariés. L'outil choisit le test selon la situation :</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -199,7 +201,7 @@
       </table>
     </div>
     <div class="test-picker" id="test-picker">
-      <h4>Essayez : quel test choisir ?</h4>
+      <h3 class="sub-h">Essayez : quel test choisir ?</h3>
       <p class="tp-intro">Pour une dégustation où les mêmes panélistes goûtent tous les produits, répondez à ces questions :</p>
       <div class="tp-q"><span>Type de réponse</span>
         <div class="tp-opts" data-q="type"><button type="button" data-v="note" class="active">Une note</button><button type="button" data-v="bin">Oui / non</button><button type="button" data-v="rank">Un classement</button></div></div>
@@ -210,7 +212,7 @@
       <div class="tp-result" role="status" aria-live="polite"><b id="tp-test">t de Student apparié</b><span id="tp-why"></span></div>
     </div>
 
-    <h4>Un apport méthodologique</h4>
+    <h3 class="sub-h">Un apport méthodologique</h3>
     <p>Pour comparer un produit à ses concurrents, le laboratoire utilisait un test du khi-deux, qui suppose des groupes indépendants. Quand chaque panéliste goûte toutes les références, j'ai proposé de le remplacer par des <strong>tests appariés</strong> (McNemar, Cochran). Le test de Stuart-Maxwell est envisagé pour les échelles « pas assez / juste bien / trop ».</p>
     <p class="mb-0">Comme l'outil fonctionne sans serveur, j'ai codé moi-même en JavaScript les <strong>fonctions de probabilité</strong> dont les tests ont besoin : lois de Student, de Fisher, du khi-deux, loi normale et quantiles.</p>
   </section>
@@ -218,7 +220,7 @@
   <!-- ===================== 06 QUALITÉ ===================== -->
   <section class="card reveal" id="qualite">
     <span class="section-num">06</span>
-    <h3>Qualité et fiabilité de l'outil</h3>
+    <h2 class="sec-h">Qualité et fiabilité de l'outil</h2>
     <div class="mini-grid">
       <div><b>Tests de non-régression</b>Après chaque évolution, des tests automatisés en Python (Playwright) rejouent des exports réels et des jeux de données fictifs</div>
       <div><b>Sauvegarde contrôlée</b>Une sauvegarde complète, avec un indicateur permanent : « Sauvegarde à jour » ou « N modifications non sauvegardées »</div>
@@ -234,7 +236,7 @@
   <!-- ===================== 07 DOCUMENTATION ===================== -->
   <section class="card reveal" id="documentation">
     <span class="section-num">07</span>
-    <h3>Documentation, formation et identité visuelle</h3>
+    <h2 class="sec-h">Documentation, formation et identité visuelle</h2>
     <div class="mini-grid three">
       <div><b>Un manuel de 99 pages</b><span>rédigé en LaTeX, avec 72 captures d'écran, une FAQ et des fiches réflexes</span></div>
       <div><b>Un tutoriel vidéo</b><span>d'environ 12 minutes, sous-titré en français</span></div>
@@ -246,7 +248,7 @@
   <!-- ===================== 08 AUTRES MISSIONS ===================== -->
   <section class="card reveal" id="missions">
     <span class="section-num">08</span>
-    <h3>Mes autres missions</h3>
+    <h2 class="sec-h">Mes autres missions</h2>
     <ol class="steps">
       <li><b>Un prompt structuré pour Copilot.</b> Avant l'outil, j'ai rédigé un long prompt selon la méthode CRAFT (contexte, rôle, actions, format, cible) pour faire analyser les commentaires de façon contrôlée : règles numérotées, priorités, contrôles chiffrés qui doivent valoir zéro. Constat : l'IA seule ne donne pas des résultats stables, d'où le choix final de règles fixes.</li>
       <li><b>Des retours méthodologiques sur les questionnaires.</b> À partir des études traitées, j'ai proposé de retirer des variables héritées d'un autre questionnaire, d'ajouter une question « Pourquoi ce classement ? » juste après la question de classement, et d'harmoniser le nom des colonnes d'un même produit.</li>
@@ -261,7 +263,7 @@
   <!-- ===================== 09 ENVIRONNEMENT ===================== -->
   <section class="card reveal" id="techno">
     <span class="section-num">09</span>
-    <h3>Environnement technique</h3>
+    <h2 class="sec-h">Environnement technique</h2>
     <div class="spec-grid">
       <div class="spec"><div class="spec-k">Collecte des données</div><div class="spec-v">Sphinx iQ et SphinxOnline : questionnaires et exports Excel</div></div>
       <div class="spec"><div class="spec-k">Développement</div><div class="spec-v">HTML, CSS, JavaScript : une application en un seul fichier, sans serveur</div></div>
@@ -277,14 +279,14 @@
   <!-- ===================== 10 AVANCEMENT ===================== -->
   <section class="card reveal" id="avancement">
     <span class="section-num">10</span>
-    <h3>Où en est le projet, et la suite</h3>
+    <h2 class="sec-h">Où en est le projet, et la suite</h2>
     <ol class="timeline">
       <li><span class="tl-date">Premières semaines</span><b>Immersion et première version</b>J'ai suivi une étude complète, étudié les méthodes pour plans appariés, puis livré une première version de l'outil, testée sur de vraies études.</li>
       <li class="tl-hl"><span class="tl-date">Décembre 2026</span><b>Un outil complet, documenté et testé</b>Sept modules, des tests de non-régression, un manuel de 99 pages, un tutoriel vidéo et le nouveau logo de Léa Senso intégré.</li>
       <li><span class="tl-date">Prochaine étape</span><b>Fiabiliser l'outil</b>Éprouver l'outil sur davantage d'études et enrichir le référentiel lexical.</li>
       <li><span class="tl-date">Ensuite</span><b>Base panélistes et cosmétique</b>Caractériser la base de données des panélistes et étendre l'outil aux études cosmétiques.</li>
     </ol>
-    <h4>Les améliorations déjà identifiées</h4>
+    <h3 class="sub-h">Les améliorations déjà identifiées</h3>
     <div class="site-cloud">
       <span>Sauvegarde automatique dans SharePoint</span><span>Référentiel partagé entre les postes</span><span>Auto-test intégré</span><span>Contrôle de cohérence avant diffusion</span><span>Dossier d'étude enregistré en un clic</span>
     </div>
@@ -293,14 +295,14 @@
   <!-- ===================== 11 BILAN ===================== -->
   <section class="card reveal" id="bilan-alt">
     <span class="section-num">11</span>
-    <h3>Bilan à mi-parcours</h3>
+    <h2 class="sec-h">Bilan à mi-parcours</h2>
     <p>Cette alternance me permet d'appliquer ce que j'apprends en BUT Science des Données sur un vrai besoin métier. J'ai découvert l'analyse sensorielle et la rigueur méthodologique qu'elle demande, et l'outil que j'ai construit est utilisé par l'équipe.</p>
     <div class="site-cloud">
       <span>Traitement et nettoyage de données</span><span>Statistique inférentielle</span><span>Analyse de texte à base de règles</span><span>Développement d'application</span><span>Visualisation et restitution</span><span>Confidentialité des données</span><span>Communication</span><span>Gestion de projet</span>
     </div>
     <div class="two-col">
       <div class="pro-box">
-        <h4>Ce que j'apporte</h4>
+        <h3 class="sub-h">Ce que j'apporte</h3>
         <ul>
           <li>Un outil utilisé par l'équipe, documenté et testé</li>
           <li>Un usage encadré de l'IA : elle propose, mais des règles fixes et un humain décident</li>
@@ -309,7 +311,7 @@
         </ul>
       </div>
       <div class="pro-box improve">
-        <h4>Mes difficultés</h4>
+        <h3 class="sub-h">Mes difficultés</h3>
         <ul>
           <li><strong>Des exports Sphinx qui changent d'une étude à l'autre</strong> (noms de colonnes, échelles, codes produits) : il faut sans cesse rendre l'outil plus robuste</li>
           <li><strong>Des résultats instables avec l'IA seule</strong>, d'où le choix de règles fixes</li>

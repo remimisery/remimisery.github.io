@@ -21,10 +21,12 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261226" defer></script>
+  <script src="../assets/js/main.js?v=20261227" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -70,9 +72,9 @@
   <!-- ===================== 01 AUDIT ===================== -->
   <section class="card reveal" id="audit">
     <span class="section-num">01</span>
-    <h3>L'audit : comprendre la base avant de modéliser</h3>
+    <h2 class="sec-h">L'audit : comprendre la base avant de modéliser</h2>
     <p>Dans la base brute, une ligne ne correspond pas à un dossier, mais à une combinaison date × client × segment × cause × distance, avec le nombre de dossiers correspondant. <strong>L'activité d'une journée s'obtient donc en sommant ce nombre, et non en comptant les lignes.</strong> L'audit a aussi vérifié qu'il n'y avait ni date manquante ni doublon.</p>
-    <h4>Trois familles de ruptures</h4>
+    <h3 class="sub-h">Trois familles de ruptures</h3>
     <div class="problem-list">
       <div class="problem">
         <div class="p-q">La crise sanitaire de 2020-2021 a fait chuter l'activité pendant les confinements.</div>
@@ -93,7 +95,7 @@
   <!-- ===================== 02 ENRICHISSEMENT ===================== -->
   <section class="card reveal" id="enrichissement">
     <span class="section-num">02</span>
-    <h3>L'enrichissement : traduire le calendrier en variables</h3>
+    <h2 class="sec-h">L'enrichissement : traduire le calendrier en variables</h2>
     <p>L'activité dépend surtout des déplacements des automobilistes. Nous avons donc construit des variables qui décrivent chaque jour :</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -116,7 +118,7 @@
   <!-- ===================== 03 PROTOCOLE ===================== -->
   <section class="card reveal" id="protocole">
     <span class="section-num">03</span>
-    <h3>Le protocole : tester dans les conditions réelles</h3>
+    <h2 class="sec-h">Le protocole : tester dans les conditions réelles</h2>
     <p>En situation réelle, la prévision est faite le 1er décembre pour les 12 mois suivants, sans connaître aucune donnée de cette période. Nous avons reproduit exactement ces conditions, par <strong>origine glissante sur deux plis</strong> :</p>
     <div class="folds" aria-label="Schéma des deux plis de validation">
       <div class="fold"><span class="fold-name">Pli 1</span><div class="fold-bar"><span class="fold-train" style="flex:9">apprentissage · 2015 – nov. 2023</span><span class="fold-test" style="flex:1">test</span><span class="fold-rest" style="flex:1"></span></div></div>
@@ -133,10 +135,10 @@
   <!-- ===================== 04 MODÈLES ===================== -->
   <section class="card reveal" id="modeles">
     <span class="section-num">04</span>
-    <h3>Deux modèles, deux logiques</h3>
+    <h2 class="sec-h">Deux modèles, deux logiques</h2>
     <div class="two-col">
       <div class="pro-box">
-        <h4>Modèle 1 : régression dynamique</h4>
+        <h3 class="sub-h">Modèle 1 : régression dynamique</h3>
         <ul>
           <li>Une régression du <strong>logarithme</strong> de l'activité sur 38 variables, dont les résidus suivent un processus <strong>ARIMA</strong>.</li>
           <li>Le log rend les effets multiplicatifs : un coefficient se lit directement en pourcentage.</li>
@@ -145,7 +147,7 @@
         </ul>
       </div>
       <div class="pro-box">
-        <h4>Modèle 2 : forêt aléatoire</h4>
+        <h3 class="sub-h">Modèle 2 : forêt aléatoire</h3>
         <ul>
           <li><strong>800 arbres</strong>, qui captent seuls les interactions : un samedi d'août en début de vacances n'est pas la somme de trois effets.</li>
           <li>Une forêt ne sait pas extrapoler une tendance : nous avons estimé la tendance à part, appris la forêt sur l'écart à cette tendance, puis recomposé la prévision.</li>
@@ -160,7 +162,7 @@
   <!-- ===================== 05 RÉSULTATS ===================== -->
   <section class="card reveal" id="resultats">
     <span class="section-num">05</span>
-    <h3>Les résultats : la forêt aléatoire est retenue</h3>
+    <h2 class="sec-h">Les résultats : la forêt aléatoire est retenue</h2>
     <div class="table-wrap">
       <table class="data-table">
         <thead><tr><th>Moyenne des deux plis</th><th>MAPE quotidienne</th><th>MASE</th><th>R²</th><th>MAPE mensuelle</th></tr></thead>
@@ -183,7 +185,7 @@
   <!-- ===================== 06 POWER BI ===================== -->
   <section class="card reveal" id="powerbi">
     <span class="section-num">06</span>
-    <h3>L'outil de suivi Power BI</h3>
+    <h2 class="sec-h">L'outil de suivi Power BI</h2>
     <p>Le script R produit quatre tables qui alimentent un modèle en étoile : une table de dates créée en DAX, une table de segments, deux tables de faits (réel et prévu) et une table de métriques.</p>
     <div class="module-grid">
       <div><b>Accueil</b>Quatre chiffres clés recalculés à chaque actualisation et un accès direct aux pages d'analyse</div>
@@ -199,10 +201,10 @@
   <!-- ===================== 07 LIMITES ===================== -->
   <section class="card reveal" id="limites">
     <span class="section-num">07</span>
-    <h3>Limites et pistes d'amélioration</h3>
+    <h2 class="sec-h">Limites et pistes d'amélioration</h2>
     <div class="two-col">
       <div class="pro-box improve">
-        <h4>Limites</h4>
+        <h3 class="sub-h">Limites</h3>
         <ul>
           <li><strong>La météo</strong> : vagues de chaleur ou de froid ne sont pas anticipées. C'est la principale source d'erreur restante.</li>
           <li><strong>Le portefeuille</strong> : la prévision suppose qu'il reste stable. L'arrivée ou le départ d'un client important obligerait à la corriger.</li>
@@ -211,7 +213,7 @@
         </ul>
       </div>
       <div class="pro-box">
-        <h4>Pistes</h4>
+        <h3 class="sub-h">Pistes</h3>
         <ul>
           <li><strong>Recaler le modèle chaque mois</strong> : le script R s'exécute en environ deux minutes de bout en bout.</li>
           <li><strong>Une prévision à court terme</strong>, avec l'activité récente et les prévisions météo.</li>
@@ -225,7 +227,7 @@
   <!-- ===================== 08 RETENIR ===================== -->
   <section class="card reveal" id="retenir">
     <span class="section-num">08</span>
-    <h3>Ce que j'en retiens</h3>
+    <h2 class="sec-h">Ce que j'en retiens</h2>
     <div class="site-cloud">
       <span>Audit de données</span><span>Ruptures de séries</span><span>Enrichissement calendaire</span><span>Régression dynamique ARIMA</span><span>Forêt aléatoire</span><span>Validation croisée temporelle</span><span>Power BI · DAX</span><span>Travail en équipe</span>
     </div>
