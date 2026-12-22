@@ -1262,3 +1262,44 @@ code {
 #nav-menu a.lang-switch:hover { background: var(--gold); color: var(--black); }
 
 .lang-note { color: var(--muted); font-size: .9rem; text-align: center; margin: -8px auto 8px; max-width: 760px; }
+
+/* ---------- Fiabilisation : démonstration de la valeur aberrante ---------- */
+.outlier-demo { margin-top: 14px; }
+.od-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.od-toggle button { font-family: var(--font-heading); font-size: .82rem; color: var(--text); background: #1c1c1c; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: all var(--transition); }
+.od-toggle button.active { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+.od-toggle button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.od-figure { position: relative; margin: 0; border: 1px solid var(--border); border-radius: 12px; background: #151515; padding: 10px 12px 12px; }
+.od-chart { width: 100%; }
+.od-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.od-grid { stroke: #2a2a2a; stroke-width: 1; }
+.od-axis { fill: var(--muted); font-family: var(--font-heading); font-size: 11px; }
+.od-row { fill: var(--text); font-family: var(--font-heading); font-size: 12px; font-weight: 600; }
+.od-pt { stroke: #151515; stroke-width: 1.5; opacity: .85; }
+.od-F { fill: #c08f00; }
+.od-H { fill: #4c8fe8; }
+.od-out { stroke: var(--white); stroke-width: 2; opacity: 1; }
+.od-out-lab { fill: var(--white); font-family: var(--font-heading); font-size: 11px; }
+.od-mean { stroke: var(--white); stroke-width: 2.5; }
+.od-med { stroke: var(--white); stroke-width: 2; stroke-dasharray: 4 3; opacity: .8; }
+.od-legend { display: flex; gap: 18px; font-family: var(--font-heading); font-size: .75rem; color: var(--text); margin: 4px 0 2px 78px; }
+.od-legend span::before { content: ''; display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--white); vertical-align: middle; margin-right: 6px; }
+.od-legend .od-l-med::before { border-top: 2px dashed var(--white); }
+.od-figure figcaption { color: var(--muted); font-size: .8rem; margin-top: 6px; }
+.od-tip { position: absolute; transform: translate(-50%, -100%); margin-top: 10px; background: #0a0a0a; border: 1px solid var(--gold); color: var(--white); font-family: var(--font-heading); font-size: .75rem; padding: 4px 8px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
+.od-table td:first-child { color: var(--white); font-family: var(--font-heading); }
+.od-verdict { margin: 10px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(245,197,24,.07); border-radius: 8px; }
+@media (max-width: 600px) { .od-legend { margin-left: 0; } }
+.od-note { color: var(--muted); font-size: .8rem; margin: 4px 0 0; }
+
+/* ---------- Étude de cas Prévision : schéma des plis ---------- */
+.folds { display: grid; gap: 10px; margin: 16px 0 18px; }
+.fold { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; }
+.fold-name { font-family: var(--font-heading); font-size: .8rem; color: var(--white); font-weight: 600; }
+.fold-bar { display: flex; gap: 2px; height: 34px; }
+.fold-bar span { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-family: var(--font-heading); font-size: .72rem; white-space: nowrap; overflow: hidden; }
+.fold-train { background: #262626; color: var(--text); border: 1px solid var(--border); }
+.fold-test { background: var(--gold); color: var(--black); font-weight: 600; min-width: 44px; }
+.fold-rest { background: transparent; }
+.data-table tr.row-best td { color: var(--gold); font-weight: 600; }
+@media (max-width: 480px) { .fold-train { font-size: .62rem; } }

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Étude de cas de Rémi Misery : fiabilisation d'un fichier de salaires, contrôle de qualité, z-score et règle de Tukey, et démonstration interactive de l'effet d'une valeur aberrante sur la moyenne et la médiane.">
+  <title>Fiabiliser des données : une valeur aberrante — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/fiabilisation.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Fiabiliser des données : une valeur aberrante — Rémi Misery">
+  <meta property="og:description" content="Étude de cas de Rémi Misery : fiabilisation d'un fichier de salaires, contrôle de qualité, z-score et règle de Tukey, et démonstration interactive de l'effet d'une valeur aberrante sur la moyenne et la médiane.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/fiabilisation.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js?v=20261224" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">Fiabilisation des données · BUT 3 · décembre 2026</span>
+    <h1>Une seule valeur aberrante peut inverser une conclusion</h1>
+    <p class="lead">Dans ce TP du cours de fiabilisation des données, je devais mesurer l'écart de salaire entre femmes et hommes. Avant le nettoyage, les chiffres laissaient croire à l'égalité. Après un contrôle de qualité rigoureux, la conclusion s'inversait : <strong>une seule erreur de saisie masquait un écart en faveur des hommes</strong>.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · TP, travail individuel</div>
+      <div><b>Données</b> · 439 lignes de salaires</div>
+      <div><b>Outils</b> · Excel, Python (pandas, scipy)</div>
+    </div>
+  </section>
+
+  <!-- ===================== CHIFFRES CLÉS ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">439</div><div class="stat-label">lignes contrôlées une par une</div></div>
+    <div class="stat"><div class="stat-num">−0,1 <small>%</small></div><div class="stat-label">d'écart de salaire moyen avant nettoyage : on croirait à l'égalité</div></div>
+    <div class="stat"><div class="stat-num">2,2 <small>%</small></div><div class="stat-label">d'écart en faveur des hommes après nettoyage</div></div>
+    <div class="stat"><div class="stat-num">3,0 → 3,2 <small>%</small></div><div class="stat-label">l'écart médian, robuste, ne bouge presque pas</div></div>
+  </div>
+
+  <!-- ===================== SOMMAIRE ===================== -->
+  <nav class="toc reveal" aria-label="Sommaire de l'étude de cas">
+    <span class="toc-title">Sommaire</span>
+    <a href="#controle">Le contrôle de qualité</a>
+    <a href="#atypiques">Les valeurs atypiques</a>
+    <a href="#demo">Démonstration interactive</a>
+    <a href="#retenir">Ce que j'en retiens</a>
+  </nav>
+
+  <!-- ===================== 01 CONTRÔLE ===================== -->
+  <section class="card reveal" id="controle">
+    <span class="section-num">01</span>
+    <h3>Le contrôle de qualité : ce qu'une formule ne voit pas</h3>
+    <p>Avant toute analyse, j'ai contrôlé les 439 lignes du fichier et tenu un <strong>journal des anomalies</strong>. Voici ce que j'ai trouvé :</p>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">Un salaire saisi en texte au lieu d'un nombre.</div>
+        <div class="p-a">La fonction MOYENNE d'Excel l'ignore <strong>sans prévenir</strong> : le calcul semble juste, mais il porte sur une ligne de moins.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Une ligne vide et un identifiant en double.</div>
+        <div class="p-a">Un salarié compté deux fois pèse deux fois dans la moyenne.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Des sexes manquants ou mal codés.</div>
+        <div class="p-a">Ces lignes ne peuvent pas entrer dans la comparaison tant qu'elles ne sont pas corrigées ou écartées.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Des classes d'ancienneté qui se chevauchent.</div>
+        <div class="p-a">Une même personne peut tomber dans deux classes : les regroupements deviennent faux.</div>
+      </div>
+    </div>
+    <p class="mb-0">Dans le classeur, les formules sont liées aux données et chaque anomalie est notée dans le journal, avec la décision prise. J'ai ensuite tout revérifié en Python (pandas, scipy).</p>
+  </section>
+
+  <!-- ===================== 02 ATYPIQUES ===================== -->
+  <section class="card reveal" id="atypiques">
+    <span class="section-num">02</span>
+    <h3>Repérer les valeurs atypiques, puis décider</h3>
+    <div class="two-col">
+      <div>
+        <h4>Deux méthodes de détection</h4>
+        <ul>
+          <li><strong>Le z-score</strong> : il mesure à combien d'écarts-types une valeur se trouve de la moyenne.</li>
+          <li><strong>La règle de Tukey</strong> : elle signale les valeurs situées à plus de 1,5 fois l'écart interquartile au-delà des quartiles.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Des choix argumentés</h4>
+        <ul>
+          <li>J'ai <strong>exclu</strong> une valeur impossible : 21 634 € par mois.</li>
+          <li>J'ai <strong>gardé</strong> les hauts salaires rares mais plausibles : une valeur atypique n'est pas forcément une erreur.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>Une méthode de détection <strong>signale</strong>, elle ne décide pas. Supprimer toutes les valeurs extrêmes aurait pu fausser le résultat, dans l'autre sens.</p></div>
+  </section>
+
+  <!-- ===================== 03 DÉMO ===================== -->
+  <section class="card reveal" id="demo">
+    <span class="section-num">03</span>
+    <h3>Démonstration : la moyenne bouge, la médiane tient</h3>
+    <p>Pour montrer le mécanisme sans diffuser les données du TP, j'ai construit un jeu de <strong>données fictives</strong> de même nature : 180 salaires de femmes, 180 salaires d'hommes, et une erreur de saisie (un zéro de trop : 1 537 € devenu 15 370 €). Activez ou retirez l'erreur :</p>
+
+    <div class="outlier-demo" id="outlier-demo">
+      <div class="od-toggle" role="group" aria-label="Valeur aberrante">
+        <button type="button" class="active" data-out="1" aria-pressed="true">Avec l'erreur de saisie</button>
+        <button type="button" data-out="0" aria-pressed="false">Après nettoyage</button>
+      </div>
+      <figure class="od-figure">
+        <div class="od-chart" id="od-chart"></div>
+        <script type="application/json" id="od-data">{"F":[2470,2120,2370,2950,2290,2440,3310,2020,3710,3150,2340,2470,2340,3540,2650,2920,2820,1940,2870,2550,2190,2890,3790,2260,2350,1920,2260,2330,2850,2500,3580,1640,3240,3160,2550,2920,2820,2520,3580,2580,2360,2100,4020,2820,2560,2000,3240,2470,2480,2640,3150,3140,2750,2470,2610,3150,4840,1980,3550,2710,2470,2830,2260,2600,3020,3060,3880,2620,3840,3550,2220,3000,2050,3070,3030,3480,2360,2210,1860,3170,2560,2610,2160,2590,2530,2920,2580,2840,2920,2480,2370,3130,3760,2480,3360,3110,2590,3600,3030,2000,2730,2740,2010,4940,3110,3570,1860,2980,2600,2600,2180,2760,3110,2320,1330,1850,3400,2610,3410,1920,1760,2080,2570,2550,2800,2830,1780,2820,3400,3320,2990,2770,3480,3280,2370,2090,2660,2320,3700,2320,2040,2700,2770,2290,2310,2580,2770,2360,3340,2420,2090,2190,3050,2960,2360,2200,2990,2690,2940,2680,2670,2230,2310,1920,3310,3340,2710,2440,2650,2540,3520,2980,2670,2440,2210,2610,2580,4430,4120,3180],"H":[2790,3940,2380,3200,3460,1670,3300,2660,2980,3370,2820,3260,2260,3290,2750,2600,3270,1700,2640,2340,3460,3160,2210,2710,2230,3190,2830,3060,3400,1820,2570,3060,2360,2420,3000,3220,2640,3670,3180,4270,2450,2710,2300,2270,2540,2540,1790,3920,3380,1950,2160,2470,2380,3040,2760,2160,2100,2660,2020,2950,3120,2870,2660,3250,2260,2930,3350,2450,3750,2580,3640,3600,2680,2160,2620,3040,2860,2580,2250,2980,2490,3190,2660,3560,2800,3170,3290,2250,2210,2360,1770,2070,3630,2510,4090,2020,2190,2730,3960,3010,2770,2950,2570,3830,2480,2270,4760,2750,2470,3370,4750,1810,2870,1710,2720,3540,2620,3720,3950,2730,3780,2860,3490,3100,2490,1920,1380,3770,2600,2520,2340,3270,2440,2010,2680,2630,3570,2650,3030,3460,2250,3450,3190,2830,3520,2750,2640,2440,2490,2760,2440,3110,2590,2000,3090,2560,2580,2490,3200,2810,2220,2240,3090,3240,2150,1790,3600,2690,2740,2190,1910,2460,3260,2750,3480,2720,3330,3280,3110,1660],"X":15370}</script>
+        <div class="od-legend" aria-hidden="true"><span class="od-l-mean">moyenne</span><span class="od-l-med">médiane</span></div>
+        <figcaption>Données fictives, simulées pour illustrer le TP. Chaque point est un salaire mensuel ; survolez un point pour lire sa valeur.</figcaption>
+        <div class="od-tip" id="od-tip" hidden></div>
+      </figure>
+      <div class="table-wrap">
+        <table class="data-table od-table">
+          <thead><tr><th></th><th>Femmes</th><th>Hommes</th><th>Écart<sup>*</sup></th></tr></thead>
+          <tbody>
+            <tr><td>Moyenne</td><td id="od-mf"></td><td id="od-mh"></td><td id="od-gm"></td></tr>
+            <tr><td>Médiane</td><td id="od-df"></td><td id="od-dh"></td><td id="od-gd"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="od-note"><sup>*</sup> Écart en faveur des hommes : (hommes − femmes) ÷ hommes.</p>
+      <p class="od-verdict" id="od-verdict" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===================== 04 RETENIR ===================== -->
+  <section class="card reveal" id="retenir">
+    <span class="section-num">04</span>
+    <h3>Ce que j'en retiens</h3>
+    <div class="site-cloud">
+      <span>Audit de données</span><span>Journal des anomalies</span><span>z-score</span><span>Règle de Tukey</span><span>Statistique robuste</span><span>Excel</span><span>Python</span>
+    </div>
+    <ul>
+      <li><strong>Le nettoyage fait partie de l'analyse.</strong> Ici, il ne changeait pas un détail : il changeait la conclusion.</li>
+      <li><strong>Toujours regarder la médiane à côté de la moyenne.</strong> Quand les deux racontent des histoires différentes, c'est le signe qu'une valeur pèse trop.</li>
+      <li><strong>Tracer chaque décision.</strong> Le journal des anomalies permet à n'importe qui de refaire le même nettoyage et d'obtenir les mêmes chiffres. C'est la même exigence de reproductibilité que dans mon alternance.</li>
+    </ul>
+    <p class="mb-0"><strong>Compétences du BUT mobilisées :</strong> C1 — Traiter (contrôle et nettoyage) et C2 — Analyser (statistique robuste).</p>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="projets.html" class="btn btn-primary">Voir tous mes projets</a>
+    <a href="alternance.html" class="btn btn-outline">Voir mon alternance</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
+</footer>
+</body>
+</html>

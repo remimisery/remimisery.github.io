@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Étude de cas de Rémi Misery : prévision quotidienne de l'activité d'un plateau d'assistance sur 13 mois, audit des ruptures, enrichissement calendaire, régression dynamique ARIMA contre forêt aléatoire, et outil Power BI. Données confidentielles anonymisées.">
+  <title>SAE Prévision d'activité — Rémi Misery</title>
+  <link rel="canonical" href="https://remimisery.github.io/pages/prevision.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="SAE Prévision d'activité — Rémi Misery">
+  <meta property="og:description" content="Étude de cas de Rémi Misery : prévision quotidienne de l'activité d'un plateau d'assistance sur 13 mois, audit des ruptures, enrichissement calendaire, régression dynamique ARIMA contre forêt aléatoire, et outil Power BI. Données confidentielles anonymisées.">
+  <meta property="og:url" content="https://remimisery.github.io/pages/prevision.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js?v=20261224" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">SAE · BUT 3 · novembre – décembre 2026</span>
+    <h1>Prévoir l'activité quotidienne d'un plateau d'assistance</h1>
+    <p class="lead">Un acteur de l'assistance automobile doit placer chaque jour le bon nombre de conseillers pour répondre aux automobilistes en panne ou accidentés. En trinôme, nous avons construit une <strong>prévision quotidienne du nombre de dossiers sur 13 mois</strong>, à partir de dix ans d'historique, et un <strong>outil Power BI</strong> pour la suivre.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · SAE, projet en trinôme</div>
+      <div><b>Historique</b> · 10 ans de données quotidiennes</div>
+      <div><b>Outils</b> · R, Power BI, DAX</div>
+    </div>
+  </section>
+
+  <div class="callout reveal"><p><strong>Données confidentielles.</strong> Les données de l'entreprise ne doivent pas sortir de l'IUT. Cette page présente donc uniquement la démarche et la qualité des modèles : aucun volume, aucun client et aucune prévision chiffrée n'y figure.</p></div>
+
+  <!-- ===================== CHIFFRES CLÉS ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">6,4 <small>%</small></div><div class="stat-label">d'erreur quotidienne moyenne (MAPE) en test, pour le modèle retenu</div></div>
+    <div class="stat"><div class="stat-num">× 0,53</div><div class="stat-label">l'erreur de la référence naïve (MASE) : près de deux fois moins</div></div>
+    <div class="stat"><div class="stat-num">3,6 <small>%</small></div><div class="stat-label">d'erreur sur les totaux mensuels</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">années de test hors échantillon, dans les conditions réelles</div></div>
+  </div>
+
+  <!-- ===================== SOMMAIRE ===================== -->
+  <nav class="toc reveal" aria-label="Sommaire de l'étude de cas">
+    <span class="toc-title">Sommaire</span>
+    <a href="#audit">L'audit</a>
+    <a href="#enrichissement">L'enrichissement</a>
+    <a href="#protocole">Le protocole</a>
+    <a href="#modeles">Les deux modèles</a>
+    <a href="#resultats">Les résultats</a>
+    <a href="#powerbi">L'outil Power BI</a>
+    <a href="#limites">Limites et suite</a>
+    <a href="#retenir">Ce que j'en retiens</a>
+  </nav>
+
+  <!-- ===================== 01 AUDIT ===================== -->
+  <section class="card reveal" id="audit">
+    <span class="section-num">01</span>
+    <h3>L'audit : comprendre la base avant de modéliser</h3>
+    <p>Dans la base brute, une ligne ne correspond pas à un dossier, mais à une combinaison date × client × segment × cause × distance, avec le nombre de dossiers correspondant. <strong>L'activité d'une journée s'obtient donc en sommant ce nombre, et non en comptant les lignes.</strong> L'audit a aussi vérifié qu'il n'y avait ni date manquante ni doublon.</p>
+    <h4>Trois familles de ruptures</h4>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">La crise sanitaire de 2020-2021 a fait chuter l'activité pendant les confinements.</div>
+        <div class="p-a">Des indicatrices de confinement, de couvre-feu et de limite de déplacement dans le modèle statistique, et l'exclusion de ces périodes de l'apprentissage de la forêt aléatoire.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Des clients sont sortis du portefeuille au fil des ans : l'historique ancien contient une activité qui n'existe plus.</div>
+        <div class="p-a">Une modélisation à périmètre constant, sur les seuls clients encore actifs.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Des ruptures de qualité : une variable non collectée les premières années, des causes recodées.</div>
+        <div class="p-a">Ces variables ont été écartées de la modélisation plutôt que corrigées à l'aveugle.</div>
+      </div>
+    </div>
+    <p class="mb-0">Les ruptures ont notamment été analysées avec un test de ruptures structurelles (Bai-Perron). Une base de travail agrégée par date et par segment a ensuite été construite, avec un contrôle automatique : la somme de la base agrégée doit être égale à celle de la base brute.</p>
+  </section>
+
+  <!-- ===================== 02 ENRICHISSEMENT ===================== -->
+  <section class="card reveal" id="enrichissement">
+    <span class="section-num">02</span>
+    <h3>L'enrichissement : traduire le calendrier en variables</h3>
+    <p>L'activité dépend surtout des déplacements des automobilistes. Nous avons donc construit des variables qui décrivent chaque jour :</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Famille</th><th>Exemples</th><th>Ce qu'elle doit capter</th></tr></thead>
+        <tbody>
+          <tr><td>Calendrier</td><td>jour de la semaine, mois, saison, week-end</td><td>le rythme de la semaine et de l'année</td></tr>
+          <tr><td>Vacances scolaires</td><td>zones A, B et C, nombre de zones en vacances, premiers et derniers jours</td><td>le volume des départs</td></tr>
+          <tr><td>Jours fériés</td><td>fériés (date de Pâques calculée par l'algorithme de Meeus), ponts</td><td>les week-ends prolongés</td></tr>
+          <tr><td>Veille et lendemain</td><td>férié, vacances ou pont la veille et le lendemain</td><td>les départs, qui ont lieu la veille</td></tr>
+          <tr><td>Variables métier</td><td>week-end prolongé, samedi d'été, chassé-croisé, rang de la semaine dans l'été, retours d'été</td><td>les pics des grands départs</td></tr>
+          <tr><td>Crise sanitaire</td><td>confinement, couvre-feu, limite de 100 km</td><td>neutraliser la rupture</td></tr>
+          <tr><td>Tendance et saisonnalité</td><td>tendance, harmoniques de Fourier</td><td>la croissance et une saisonnalité lisse</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Les vacances scolaires étant la variable la plus influente, nous avons <strong>contrôlé leurs dates contre les arrêtés officiels</strong> : ce contrôle a conduit à 5 corrections.</p>
+    <div class="callout"><p><strong>Une donnée volontairement écartée : la météo.</strong> Elle expliquerait une partie des pics, mais aucune prévision météo n'existe à 13 mois : elle ne servirait qu'à expliquer le passé, pas à prévoir.</p></div>
+  </section>
+
+  <!-- ===================== 03 PROTOCOLE ===================== -->
+  <section class="card reveal" id="protocole">
+    <span class="section-num">03</span>
+    <h3>Le protocole : tester dans les conditions réelles</h3>
+    <p>En situation réelle, la prévision est faite le 1er décembre pour les 12 mois suivants, sans connaître aucune donnée de cette période. Nous avons reproduit exactement ces conditions, par <strong>origine glissante sur deux plis</strong> :</p>
+    <div class="folds" aria-label="Schéma des deux plis de validation">
+      <div class="fold"><span class="fold-name">Pli 1</span><div class="fold-bar"><span class="fold-train" style="flex:9">apprentissage · 2015 – nov. 2023</span><span class="fold-test" style="flex:1">test</span><span class="fold-rest" style="flex:1"></span></div></div>
+      <div class="fold"><span class="fold-name">Pli 2</span><div class="fold-bar"><span class="fold-train" style="flex:10">apprentissage · 2015 – nov. 2024</span><span class="fold-test" style="flex:1">test</span></div></div>
+    </div>
+    <ul>
+      <li><strong>Deux années de test (730 jours)</strong> : un modèle qui gagnerait par chance sur une seule année serait démasqué.</li>
+      <li><strong>Aucune variable retardée</strong> (activité de la veille ou de la semaine passée) : elle serait inconnue au moment de prévoir à plusieurs mois.</li>
+      <li><strong>Une référence naïve saisonnière</strong> (le même jour de la semaine, 52 semaines plus tôt) pour mesurer le gain réel des modèles.</li>
+      <li><strong>Un contrôle final</strong> sur le dernier mois de la base, jamais utilisé pour apprendre.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 04 MODÈLES ===================== -->
+  <section class="card reveal" id="modeles">
+    <span class="section-num">04</span>
+    <h3>Deux modèles, deux logiques</h3>
+    <div class="two-col">
+      <div class="pro-box">
+        <h4>Modèle 1 : régression dynamique</h4>
+        <ul>
+          <li>Une régression du <strong>logarithme</strong> de l'activité sur 38 variables, dont les résidus suivent un processus <strong>ARIMA</strong>.</li>
+          <li>Le log rend les effets multiplicatifs : un coefficient se lit directement en pourcentage.</li>
+          <li>Ordre ARIMA choisi par le critère AIC, et retour à l'échelle réelle corrigé du biais.</li>
+          <li>Limite : le test de Ljung-Box montre qu'une structure hebdomadaire reste dans les résidus.</li>
+        </ul>
+      </div>
+      <div class="pro-box">
+        <h4>Modèle 2 : forêt aléatoire</h4>
+        <ul>
+          <li><strong>800 arbres</strong>, qui captent seuls les interactions : un samedi d'août en début de vacances n'est pas la somme de trois effets.</li>
+          <li>Une forêt ne sait pas extrapoler une tendance : nous avons estimé la tendance à part, appris la forêt sur l'écart à cette tendance, puis recomposé la prévision.</li>
+          <li>Réglage du nombre de variables par nœud sur l'erreur out-of-bag.</li>
+          <li>Une <strong>forêt quantile</strong> fournit les intervalles de prévision à 80 % et 95 %.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mb-0">L'importance des variables confirme le choix de l'enrichissement : les plus utiles à la forêt sont des <strong>variables calendaires que nous avons ajoutées</strong>, comme le rang de la semaine dans les vacances d'été.</p>
+  </section>
+
+  <!-- ===================== 05 RÉSULTATS ===================== -->
+  <section class="card reveal" id="resultats">
+    <span class="section-num">05</span>
+    <h3>Les résultats : la forêt aléatoire est retenue</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Moyenne des deux plis</th><th>MAPE quotidienne</th><th>MASE</th><th>R²</th><th>MAPE mensuelle</th></tr></thead>
+        <tbody>
+          <tr><td>Référence naïve</td><td>11,9 %</td><td>1,00</td><td>0,72</td><td>5,3 %</td></tr>
+          <tr><td>Régression dynamique</td><td>8,6 %</td><td>0,70</td><td>0,88</td><td>5,4 %</td></tr>
+          <tr class="row-best"><td>Forêt aléatoire</td><td>6,4 %</td><td>0,53</td><td>0,93</td><td>3,6 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Plus précise sur les deux plis</strong>, donc un résultat stable et non dû au hasard d'une année.</li>
+      <li><strong>Meilleure sur les journées de pointe</strong> (RMSE inférieur de 25 %) : c'est là que le dimensionnement des équipes est critique.</li>
+      <li><strong>Des intervalles bien calibrés</strong> : sur le second pli, 84 % des jours tombent dans l'intervalle à 80 %, et 96 % dans celui à 95 %.</li>
+      <li><strong>Confirmée sur le contrôle final</strong> : 6,0 % d'erreur quotidienne sur un mois que le modèle n'avait jamais vu.</li>
+    </ul>
+    <div class="callout"><p><strong>Une limite assumée :</strong> la forêt est moins interprétable. La régression reste utile pour <em>expliquer</em> les effets du calendrier ; la forêt sert à <em>prévoir</em>.</p></div>
+  </section>
+
+  <!-- ===================== 06 POWER BI ===================== -->
+  <section class="card reveal" id="powerbi">
+    <span class="section-num">06</span>
+    <h3>L'outil de suivi Power BI</h3>
+    <p>Le script R produit quatre tables qui alimentent un modèle en étoile : une table de dates créée en DAX, une table de segments, deux tables de faits (réel et prévu) et une table de métriques.</p>
+    <div class="module-grid">
+      <div><b>Accueil</b>Quatre chiffres clés recalculés à chaque actualisation et un accès direct aux pages d'analyse</div>
+      <div><b>Activité réelle</b>Courbe et carte de chaleur année × mois, filtre par segment</div>
+      <div><b>Réel contre prévu</b>Les deux courbes, la bande d'intervalle à 80 %, le choix du modèle et de la période de test</div>
+      <div><b>Robustesse</b>MAE, RMSE, MAPE et biais recalculés selon les filtres, et la matrice complète des métriques</div>
+      <div><b>Planification</b>Conversion de la prévision en nombre de conseillers, selon une productivité réglable</div>
+      <div><b>Granularité</b>Un paramètre de champ pour passer du jour à la semaine, au mois ou à l'année</div>
+    </div>
+    <p class="mb-0">Un détail qui compte : la <strong>MAPE dynamique est toujours calculée au pas quotidien</strong>, même quand le graphique affiche des mois. La métrique ne change donc pas de sens selon la granularité choisie.</p>
+  </section>
+
+  <!-- ===================== 07 LIMITES ===================== -->
+  <section class="card reveal" id="limites">
+    <span class="section-num">07</span>
+    <h3>Limites et pistes d'amélioration</h3>
+    <div class="two-col">
+      <div class="pro-box improve">
+        <h4>Limites</h4>
+        <ul>
+          <li><strong>La météo</strong> : vagues de chaleur ou de froid ne sont pas anticipées. C'est la principale source d'erreur restante.</li>
+          <li><strong>Le portefeuille</strong> : la prévision suppose qu'il reste stable. L'arrivée ou le départ d'un client important obligerait à la corriger.</li>
+          <li><strong>La validation</strong> : le périmètre constant est défini avec les clients actifs à la fin, ce qui avantage légèrement les tests.</li>
+          <li><strong>Une légère sous-prévision</strong> (−2,5 % en moyenne dans les tests), liée à une croissance récente plus rapide que la tendance longue.</li>
+        </ul>
+      </div>
+      <div class="pro-box">
+        <h4>Pistes</h4>
+        <ul>
+          <li><strong>Recaler le modèle chaque mois</strong> : le script R s'exécute en environ deux minutes de bout en bout.</li>
+          <li><strong>Une prévision à court terme</strong>, avec l'activité récente et les prévisions météo.</li>
+          <li><strong>Combiner les modèles</strong> ou tester un gradient boosting, avec le même protocole.</li>
+          <li><strong>Passer au pas horaire</strong> pour construire les plannings des conseillers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 RETENIR ===================== -->
+  <section class="card reveal" id="retenir">
+    <span class="section-num">08</span>
+    <h3>Ce que j'en retiens</h3>
+    <div class="site-cloud">
+      <span>Audit de données</span><span>Ruptures de séries</span><span>Enrichissement calendaire</span><span>Régression dynamique ARIMA</span><span>Forêt aléatoire</span><span>Validation croisée temporelle</span><span>Power BI · DAX</span><span>Travail en équipe</span>
+    </div>
+    <ul>
+      <li><strong>L'audit compte autant que le modèle.</strong> Sans le périmètre constant et le traitement des ruptures, le meilleur algorithme aurait appris une activité qui n'existe plus.</li>
+      <li><strong>Valider comme on utilisera.</strong> Tester sur deux années, sans variable retardée et face à une référence naïve, c'est mesurer le vrai gain du modèle.</li>
+      <li><strong>Connaître les limites.</strong> Dire ce que le modèle ne sait pas faire, comme anticiper la météo, fait partie du livrable.</li>
+    </ul>
+    <p class="mb-0"><strong>Compétences du BUT mobilisées :</strong> C1 — Traiter, C2 — Analyser, C3 — Valoriser (outil Power BI) et C4 — Modéliser.</p>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="projets.html" class="btn btn-primary">Voir tous mes projets</a>
+    <a href="fiabilisation.html" class="btn btn-outline">Voir l'étude de cas Fiabilisation</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery.pdf" download>CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. Tous droits réservés.</p>
+</footer>
+</body>
+</html>
