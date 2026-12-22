@@ -1291,3 +1291,15 @@ code {
 .od-verdict { margin: 10px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(245,197,24,.07); border-radius: 8px; }
 @media (max-width: 600px) { .od-legend { margin-left: 0; } }
 .od-note { color: var(--muted); font-size: .8rem; margin: 4px 0 0; }
+
+/* ---------- Étude de cas Prévision : schéma des plis ---------- */
+.folds { display: grid; gap: 10px; margin: 16px 0 18px; }
+.fold { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; }
+.fold-name { font-family: var(--font-heading); font-size: .8rem; color: var(--white); font-weight: 600; }
+.fold-bar { display: flex; gap: 2px; height: 34px; }
+.fold-bar span { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-family: var(--font-heading); font-size: .72rem; white-space: nowrap; overflow: hidden; }
+.fold-train { background: #262626; color: var(--text); border: 1px solid var(--border); }
+.fold-test { background: var(--gold); color: var(--black); font-weight: 600; min-width: 44px; }
+.fold-rest { background: transparent; }
+.data-table tr.row-best td { color: var(--gold); font-weight: 600; }
+@media (max-width: 480px) { .fold-train { font-size: .62rem; } }
