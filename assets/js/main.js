@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerHTML = `
   <header>
     <div class="nav-inner">
-      <a href="${base}${isEn ? "en/" : ""}index.html" class="nav-logo" aria-label="Rémi Misery — ${isEn ? "home" : "accueil"}">R<span>.</span>Misery</a>
+      <a href="${base}${isEn ? "en/" : ""}index.html" class="nav-logo" aria-label="R.Misery — ${isEn ? "home page of Rémi Misery" : "accueil, Rémi Misery"}">R<span>.</span>Misery</a>
       <nav aria-label="Navigation principale">
         <ul id="nav-menu">
           ${links.map(([href, label]) => `<li><a href="${base}${href}">${label}</a></li>`).join("")}
@@ -297,8 +297,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const NS = "http://www.w3.org/2000/svg";
   const chart = document.getElementById("od-chart");
   const tip = document.getElementById("od-tip");
-  const eur = v => Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " €";
-  const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",") + " %";
+  const en = document.documentElement.lang === "en";
+  const T = en
+    ? { F: "Women", H: "Men", out: "data-entry error: ", outShort: " (data-entry error)", aria: "Fictitious monthly salaries of women and men, with mean and median",
+        vWith: (gm, gd) => `With the error, the mean gap is ${gm}: you would conclude there is equality. The median already shows a gap of ${gd}.`,
+        vWithout: (gm, gd) => `After cleaning, the mean gap rises to ${gm}, close to the median gap (${gd}). Both indicators finally tell the same story.` }
+    : { F: "Femmes", H: "Hommes", out: "erreur de saisie : ", outShort: " (erreur de saisie)", aria: "Salaires mensuels fictifs des femmes et des hommes, avec moyenne et médiane",
+        vWith: (gm, gd) => `Avec l'erreur, l'écart moyen est de ${gm} : on conclurait à l'égalité. La médiane, elle, montre déjà un écart de ${gd}.`,
+        vWithout: (gm, gd) => `Après nettoyage, l'écart moyen passe à ${gm}, proche de l'écart médian (${gd}). Les deux indicateurs racontent enfin la même histoire.` };
+  const eur = v => en ? "€" + Math.round(v).toLocaleString("en-GB") : Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " €";
+  const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + (en ? Math.abs(v).toFixed(1) + "%" : Math.abs(v).toFixed(1).replace(".", ",") + " %");
   const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const jitter = i => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 - 0.5;
@@ -314,15 +322,15 @@ document.addEventListener("DOMContentLoaded", () => {
     svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
     svg.setAttribute("width", W); svg.setAttribute("height", Hh);
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Salaires mensuels fictifs des femmes et des hommes, avec moyenne et médiane");
+    svg.setAttribute("aria-label", T.aria);
     const el = (tag, attrs, parent = svg) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
     // grille et axe
     for (let t = Math.ceil(min / step) * step; t <= max; t += step) {
       el("line", { x1: x(t), x2: x(t), y1: 28, y2: 195, class: "od-grid" });
-      const lab = el("text", { x: x(t), y: 214, class: "od-axis", "text-anchor": "middle" }); lab.textContent = (t / 1000) + " k€";
+      const lab = el("text", { x: x(t), y: 214, class: "od-axis", "text-anchor": "middle" }); lab.textContent = en ? "€" + (t / 1000) + "k" : (t / 1000) + " k€";
     }
     pts = [];
-    [["F", "Femmes", F2], ["H", "Hommes", H]].forEach(([k, name, arr]) => {
+    [["F", T.F, F2], ["H", T.H, H]].forEach(([k, name, arr]) => {
       const y0 = rows[k];
       const lab = el("text", { x: 0, y: y0 + 4, class: "od-row" }); lab.textContent = name;
       arr.forEach((v, i) => {
@@ -330,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cy = y0 + jitter(i + (k === "H" ? 999 : 0)) * 44;
         const c = el("circle", { cx: x(v), cy, r: isOut ? 6 : 4, class: "od-pt od-" + k + (isOut ? " od-out" : "") });
         pts.push({ x: x(v), y: cy, v, name, isOut });
-        if (isOut) { const t = el("text", { x: x(v) - 10, y: y0 - 30, class: "od-out-lab", "text-anchor": "end" }); t.textContent = "erreur de saisie : " + eur(v); }
+        if (isOut) { const t = el("text", { x: x(v) - 10, y: y0 - 30, class: "od-out-lab", "text-anchor": "end" }); t.textContent = T.out + eur(v); }
       });
       const m = mean(arr), d = median(arr);
       el("line", { x1: x(m), x2: x(m), y1: y0 - 30, y2: y0 + 30, class: "od-mean" });
@@ -346,9 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("od-dh").textContent = eur(dH);
     document.getElementById("od-gm").textContent = pct(gm);
     document.getElementById("od-gd").textContent = pct(gd);
-    document.getElementById("od-verdict").textContent = withOut
-      ? `Avec l'erreur, l'écart moyen est de ${pct(gm)} : on conclurait à l'égalité. La médiane, elle, montre déjà un écart de ${pct(gd)}.`
-      : `Après nettoyage, l'écart moyen passe à ${pct(gm)}, proche de l'écart médian (${pct(gd)}). Les deux indicateurs racontent enfin la même histoire.`;
+    document.getElementById("od-verdict").textContent = withOut ? T.vWith(pct(gm), pct(gd)) : T.vWithout(pct(gm), pct(gd));
   };
 
   root.querySelector(".od-toggle").addEventListener("click", ev => {
@@ -362,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let best = null, bd = 14 * 14;
     pts.forEach(p => { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } });
     if (!best) { tip.hidden = true; return; }
-    tip.textContent = `${best.name} · ${eur(best.v)}${best.isOut ? " (erreur de saisie)" : ""}`;
+    tip.textContent = `${best.name} · ${eur(best.v)}${best.isOut ? T.outShort : ""}`;
     tip.style.left = (chart.offsetLeft + best.x) + "px"; tip.style.top = (chart.offsetTop + best.y - 10) + "px"; tip.hidden = false;
   });
   chart.addEventListener("pointerleave", () => { tip.hidden = true; });

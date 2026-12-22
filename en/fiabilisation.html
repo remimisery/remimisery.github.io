@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data quality case study: one outlier — Rémi Misery</title>
+  <meta name="description" content="Case study by Rémi Misery: data quality check of a salary file, z-score and Tukey's rule, and an interactive demo of how one outlier moves the mean but not the median.">
+  <meta name="author" content="Rémi Misery">
+  <link rel="canonical" href="https://remimisery.github.io/en/fiabilisation.html">
+  <link rel="alternate" hreflang="fr" href="https://remimisery.github.io/pages/fiabilisation.html">
+  <link rel="alternate" hreflang="en" href="https://remimisery.github.io/en/fiabilisation.html">
+  <meta name="alt-lang" content="../pages/fiabilisation.html">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Data quality case study: one outlier — Rémi Misery">
+  <meta property="og:description" content="Case study by Rémi Misery: data quality check of a salary file, z-score and Tukey's rule, and an interactive demo of how one outlier moves the mean but not the median.">
+  <meta property="og:url" content="https://remimisery.github.io/en/fiabilisation.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og/fiabilisation-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rémi Misery — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261228">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js?v=20261228" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">Data quality · Year 3 · December 2026</span>
+    <h1>One single outlier can reverse a conclusion</h1>
+    <p class="lead">In this lab for my data quality course, I had to measure the pay gap between women and men. Before cleaning, the figures suggested equality. After a rigorous quality check, the conclusion was reversed: <strong>a single data-entry error was hiding a gap in favour of men</strong>.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · Lab work, individual</div>
+      <div><b>Data</b> · 439 salary records</div>
+      <div><b>Tools</b> · Excel, Python (pandas, scipy)</div>
+    </div>
+  </section>
+
+  <!-- ===================== KEY FIGURES ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">439</div><div class="stat-label">records checked one by one</div></div>
+    <div class="stat"><div class="stat-num">−0.1<small>%</small></div><div class="stat-label">mean pay gap before cleaning: it looks like equality</div></div>
+    <div class="stat"><div class="stat-num">2.2<small>%</small></div><div class="stat-label">gap in favour of men after cleaning</div></div>
+    <div class="stat"><div class="stat-num">3.0 → 3.2<small>%</small></div><div class="stat-label">the robust median gap barely moves</div></div>
+  </div>
+
+  <!-- ===================== CONTENTS ===================== -->
+  <nav class="toc reveal" aria-label="Case study contents">
+    <span class="toc-title">Contents</span>
+    <a href="#controle">The quality check</a>
+    <a href="#atypiques">Outliers</a>
+    <a href="#demo">Interactive demo</a>
+    <a href="#retenir">What I learned</a>
+  </nav>
+
+  <!-- ===================== 01 CHECK ===================== -->
+  <section class="card reveal" id="controle">
+    <span class="section-num">01</span>
+    <h2 class="sec-h">The quality check: what a formula does not see</h2>
+    <p>Before any analysis, I checked all 439 records and kept an <strong>anomaly log</strong>. Here is what I found:</p>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">A salary typed as text instead of a number.</div>
+        <div class="p-a">Excel's AVERAGE function ignores it <strong>without any warning</strong>: the result looks right, but it is computed on one record fewer.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">An empty row and a duplicate ID.</div>
+        <div class="p-a">An employee counted twice weighs twice in the mean.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Missing or wrongly coded sex.</div>
+        <div class="p-a">These records cannot enter the comparison until they are corrected or set aside.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Overlapping seniority brackets.</div>
+        <div class="p-a">One person can fall into two brackets: the groupings become wrong.</div>
+      </div>
+    </div>
+    <p class="mb-0">In the workbook, formulas are linked to the data and each anomaly is recorded in the log with the decision taken. I then double-checked everything in Python (pandas, scipy).</p>
+  </section>
+
+  <!-- ===================== 02 OUTLIERS ===================== -->
+  <section class="card reveal" id="atypiques">
+    <span class="section-num">02</span>
+    <h2 class="sec-h">Detecting outliers, then deciding</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="sub-h">Two detection methods</h3>
+        <ul>
+          <li><strong>The z-score</strong>: how many standard deviations a value lies from the mean.</li>
+          <li><strong>Tukey's rule</strong>: it flags values more than 1.5 times the interquartile range beyond the quartiles.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub-h">Reasoned choices</h3>
+        <ul>
+          <li>I <strong>removed</strong> one impossible value: €21,634 a month.</li>
+          <li>I <strong>kept</strong> rare but plausible high salaries: an unusual value is not necessarily an error.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>A detection method <strong>flags</strong>, it does not decide. Removing every extreme value could also have distorted the result, in the other direction.</p></div>
+  </section>
+
+  <!-- ===================== 03 DEMO ===================== -->
+  <section class="card reveal" id="demo">
+    <span class="section-num">03</span>
+    <h2 class="sec-h">Demo: the mean moves, the median holds</h2>
+    <p>To show the mechanism without sharing the lab data, I built a <strong>fictitious dataset</strong> of the same kind: 180 women's salaries, 180 men's salaries, and one data-entry error (an extra zero: €1,537 typed as €15,370). Switch the error on or off:</p>
+
+    <div class="outlier-demo" id="outlier-demo">
+      <div class="od-toggle" role="group" aria-label="Outlier">
+        <button type="button" class="active" data-out="1" aria-pressed="true">With the data-entry error</button>
+        <button type="button" data-out="0" aria-pressed="false">After cleaning</button>
+      </div>
+      <figure class="od-figure">
+        <div class="od-chart" id="od-chart"></div>
+        <script type="application/json" id="od-data">{"F":[2470,2120,2370,2950,2290,2440,3310,2020,3710,3150,2340,2470,2340,3540,2650,2920,2820,1940,2870,2550,2190,2890,3790,2260,2350,1920,2260,2330,2850,2500,3580,1640,3240,3160,2550,2920,2820,2520,3580,2580,2360,2100,4020,2820,2560,2000,3240,2470,2480,2640,3150,3140,2750,2470,2610,3150,4840,1980,3550,2710,2470,2830,2260,2600,3020,3060,3880,2620,3840,3550,2220,3000,2050,3070,3030,3480,2360,2210,1860,3170,2560,2610,2160,2590,2530,2920,2580,2840,2920,2480,2370,3130,3760,2480,3360,3110,2590,3600,3030,2000,2730,2740,2010,4940,3110,3570,1860,2980,2600,2600,2180,2760,3110,2320,1330,1850,3400,2610,3410,1920,1760,2080,2570,2550,2800,2830,1780,2820,3400,3320,2990,2770,3480,3280,2370,2090,2660,2320,3700,2320,2040,2700,2770,2290,2310,2580,2770,2360,3340,2420,2090,2190,3050,2960,2360,2200,2990,2690,2940,2680,2670,2230,2310,1920,3310,3340,2710,2440,2650,2540,3520,2980,2670,2440,2210,2610,2580,4430,4120,3180],"H":[2790,3940,2380,3200,3460,1670,3300,2660,2980,3370,2820,3260,2260,3290,2750,2600,3270,1700,2640,2340,3460,3160,2210,2710,2230,3190,2830,3060,3400,1820,2570,3060,2360,2420,3000,3220,2640,3670,3180,4270,2450,2710,2300,2270,2540,2540,1790,3920,3380,1950,2160,2470,2380,3040,2760,2160,2100,2660,2020,2950,3120,2870,2660,3250,2260,2930,3350,2450,3750,2580,3640,3600,2680,2160,2620,3040,2860,2580,2250,2980,2490,3190,2660,3560,2800,3170,3290,2250,2210,2360,1770,2070,3630,2510,4090,2020,2190,2730,3960,3010,2770,2950,2570,3830,2480,2270,4760,2750,2470,3370,4750,1810,2870,1710,2720,3540,2620,3720,3950,2730,3780,2860,3490,3100,2490,1920,1380,3770,2600,2520,2340,3270,2440,2010,2680,2630,3570,2650,3030,3460,2250,3450,3190,2830,3520,2750,2640,2440,2490,2760,2440,3110,2590,2000,3090,2560,2580,2490,3200,2810,2220,2240,3090,3240,2150,1790,3600,2690,2740,2190,1910,2460,3260,2750,3480,2720,3330,3280,3110,1660],"X":15370}</script>
+        <div class="od-legend" aria-hidden="true"><span class="od-l-mean">mean</span><span class="od-l-med">median</span></div>
+        <figcaption>Fictitious data, simulated to illustrate the lab. Each dot is a monthly salary; hover over a dot to read its value.</figcaption>
+        <div class="od-tip" id="od-tip" hidden></div>
+      </figure>
+      <div class="table-wrap">
+        <table class="data-table od-table">
+          <thead><tr><th>Indicator</th><th>Women</th><th>Men</th><th>Gap<sup>*</sup></th></tr></thead>
+          <tbody>
+            <tr><td>Mean</td><td id="od-mf"></td><td id="od-mh"></td><td id="od-gm"></td></tr>
+            <tr><td>Median</td><td id="od-df"></td><td id="od-dh"></td><td id="od-gd"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="od-note"><sup>*</sup> Gap in favour of men: (men − women) ÷ men.</p>
+      <p class="od-verdict" id="od-verdict" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===================== 04 LEARNED ===================== -->
+  <section class="card reveal" id="retenir">
+    <span class="section-num">04</span>
+    <h2 class="sec-h">What I learned</h2>
+    <div class="site-cloud">
+      <span>Data audit</span><span>Anomaly log</span><span>z-score</span><span>Tukey's rule</span><span>Robust statistics</span><span>Excel</span><span>Python</span>
+    </div>
+    <ul>
+      <li><strong>Cleaning is part of the analysis.</strong> Here it did not change a detail: it changed the conclusion.</li>
+      <li><strong>Always look at the median next to the mean.</strong> When they tell different stories, one value is weighing too much.</li>
+      <li><strong>Log every decision.</strong> The anomaly log lets anyone repeat the same cleaning and get the same figures. It is the same reproducibility standard as in my work-study position.</li>
+    </ul>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="index.html" class="btn btn-primary">Back to the English home page</a>
+    <a href="prevision.html" class="btn btn-outline">Forecasting case study</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_EN.pdf" download>Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="../pages/fiabilisation.html" hreflang="fr" lang="fr">Version française</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. All rights reserved.</p>
+</footer>
+</body>
+</html>

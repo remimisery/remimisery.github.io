@@ -1328,3 +1328,17 @@ code {
 .cc-cta { font-family: var(--font-heading); font-size: .8rem; color: var(--white); margin-top: 8px; }
 @media (max-width: 1000px) { .case-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .case-cards { grid-template-columns: 1fr; } .cc-title { min-height: 0; } }
+
+/* ---------- Hiérarchie des titres des études de cas (h2 / h3 au style h3 / h4) ---------- */
+h2.sec-h { font-size: 1.2rem; font-weight: 600; letter-spacing: 0; margin-bottom: 14px; }
+h2.sec-h::after { display: none; }
+h3.sub-h { font-size: 1rem; font-weight: 600; color: var(--gold); margin: 20px 0 8px; }
+.section-num ~ h2.sec-h { padding-right: 60px; }
+.two-col h3.sub-h { margin-top: 8px; }
+.pro-box h3.sub-h { color: #8ff0b0; }
+.pro-box.improve h3.sub-h { color: var(--gold); }
+.test-picker h3.sub-h { margin-top: 0; }
+@media (max-width: 768px) { h2.sec-h { font-size: 1.2rem; } }
+
+/* Liens dans le texte : soulignés pour ne pas dépendre de la seule couleur */
+main p a:not(.btn), main li a:not(.btn), main td a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

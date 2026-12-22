@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forecasting case study: an assistance call centre — Rémi Misery</title>
+  <meta name="description" content="Case study by Rémi Misery: 13-month daily forecast of an assistance call centre's activity, break audit, calendar features, dynamic regression with ARIMA errors versus random forest, and a Power BI tool. Confidential data anonymised.">
+  <meta name="author" content="Rémi Misery">
+  <link rel="canonical" href="https://remimisery.github.io/en/prevision.html">
+  <link rel="alternate" hreflang="fr" href="https://remimisery.github.io/pages/prevision.html">
+  <link rel="alternate" hreflang="en" href="https://remimisery.github.io/en/prevision.html">
+  <meta name="alt-lang" content="../pages/prevision.html">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Forecasting case study: an assistance call centre — Rémi Misery">
+  <meta property="og:description" content="Case study by Rémi Misery: 13-month daily forecast of an assistance call centre's activity, break audit, calendar features, dynamic regression with ARIMA errors versus random forest, and a Power BI tool. Confidential data anonymised.">
+  <meta property="og:url" content="https://remimisery.github.io/en/prevision.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og/prevision-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rémi Misery — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261228">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js?v=20261228" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">Course project · Year 3 · November – December 2026</span>
+    <h1>Forecasting the daily activity of an assistance call centre</h1>
+    <p class="lead">A roadside assistance company must schedule the right number of agents every day to answer drivers who have broken down or had an accident. As a team of three, we built a <strong>daily forecast of the number of cases over 13 months</strong> from ten years of history, and a <strong>Power BI tool</strong> to monitor it.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · Course project, team of 3</div>
+      <div><b>History</b> · 10 years of daily data</div>
+      <div><b>Tools</b> · R, Power BI, DAX</div>
+    </div>
+  </section>
+
+  <div class="callout reveal"><p><strong>Confidential data.</strong> The company's data must not leave the university. This page therefore only presents the approach and the quality of the models: no volumes, no clients and no forecast figures appear on it.</p></div>
+
+  <!-- ===================== KEY FIGURES ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">6.4<small>%</small></div><div class="stat-label">average daily error (MAPE) in testing for the selected model</div></div>
+    <div class="stat"><div class="stat-num">× 0.53</div><div class="stat-label">the error of the naive baseline (MASE): almost half</div></div>
+    <div class="stat"><div class="stat-num">3.6<small>%</small></div><div class="stat-label">error on monthly totals</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">out-of-sample test years, in real-world conditions</div></div>
+  </div>
+
+  <!-- ===================== CONTENTS ===================== -->
+  <nav class="toc reveal" aria-label="Case study contents">
+    <span class="toc-title">Contents</span>
+    <a href="#audit">The audit</a>
+    <a href="#enrichissement">Feature engineering</a>
+    <a href="#protocole">The protocol</a>
+    <a href="#modeles">The two models</a>
+    <a href="#resultats">Results</a>
+    <a href="#powerbi">The Power BI tool</a>
+    <a href="#limites">Limits and next steps</a>
+    <a href="#retenir">What I learned</a>
+  </nav>
+
+  <!-- ===================== 01 AUDIT ===================== -->
+  <section class="card reveal" id="audit">
+    <span class="section-num">01</span>
+    <h2 class="sec-h">The audit: understand the data before modelling</h2>
+    <p>In the raw database, a row is not a case but a combination of date × client × segment × cause × distance, with the matching number of cases. <strong>A day's activity is therefore the sum of that number, not the number of rows.</strong> The audit also checked that there were no missing dates and no duplicates.</p>
+    <h3 class="sub-h">Three kinds of breaks</h3>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="p-q">The 2020-2021 health crisis made activity collapse during lockdowns.</div>
+        <div class="p-a">Lockdown, curfew and travel-limit indicators in the statistical model, and those periods excluded from random forest training.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Some clients left the portfolio over the years: older history contains activity that no longer exists.</div>
+        <div class="p-a">Modelling on a constant scope, with active clients only.</div>
+      </div>
+      <div class="problem">
+        <div class="p-q">Quality breaks: a variable not collected in the early years, recoded causes.</div>
+        <div class="p-a">These variables were left out of the model rather than corrected blindly.</div>
+      </div>
+    </div>
+    <p class="mb-0">The breaks were analysed, among other things, with a structural break test (Bai-Perron). A working table aggregated by date and segment was then built, with an automatic check: its total must equal that of the raw database.</p>
+  </section>
+
+  <!-- ===================== 02 FEATURES ===================== -->
+  <section class="card reveal" id="enrichissement">
+    <span class="section-num">02</span>
+    <h2 class="sec-h">Feature engineering: turning the calendar into variables</h2>
+    <p>Activity depends above all on how much drivers travel. We therefore built variables describing each day:</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Family</th><th>Examples</th><th>What it should capture</th></tr></thead>
+        <tbody>
+          <tr><td>Calendar</td><td>day of week, month, season, weekend</td><td>the weekly and yearly rhythm</td></tr>
+          <tr><td>School holidays</td><td>zones A, B and C, number of zones on holiday, first and last days</td><td>the volume of departures</td></tr>
+          <tr><td>Public holidays</td><td>holidays (Easter computed with Meeus's algorithm), bridge days</td><td>long weekends</td></tr>
+          <tr><td>Day before and after</td><td>holiday, school holiday or bridge day before and after</td><td>departures, which happen the day before</td></tr>
+          <tr><td>Business variables</td><td>long weekend, summer Saturday, peak summer travel days, week rank in summer, summer returns</td><td>the big departure peaks</td></tr>
+          <tr><td>Health crisis</td><td>lockdown, curfew, 100 km limit</td><td>neutralising the break</td></tr>
+          <tr><td>Trend and seasonality</td><td>trend, Fourier terms</td><td>growth and a smooth seasonality</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>As school holidays were the most influential variable, we <strong>checked their dates against the official decrees</strong>: this check led to 5 corrections.</p>
+    <div class="callout"><p><strong>One variable deliberately left out: the weather.</strong> It would explain some peaks, but no weather forecast exists 13 months ahead: it could only explain the past, not forecast.</p></div>
+  </section>
+
+  <!-- ===================== 03 PROTOCOL ===================== -->
+  <section class="card reveal" id="protocole">
+    <span class="section-num">03</span>
+    <h2 class="sec-h">The protocol: testing in real-world conditions</h2>
+    <p>In practice, the forecast is made on 1 December for the next 12 months, without any data from that period. We reproduced exactly these conditions with a <strong>rolling origin over two folds</strong>:</p>
+    <div class="folds" aria-label="Diagram of the two validation folds">
+      <div class="fold"><span class="fold-name">Fold 1</span><div class="fold-bar"><span class="fold-train" style="flex:9">training · 2015 – Nov 2023</span><span class="fold-test" style="flex:1">test</span><span class="fold-rest" style="flex:1"></span></div></div>
+      <div class="fold"><span class="fold-name">Fold 2</span><div class="fold-bar"><span class="fold-train" style="flex:10">training · 2015 – Nov 2024</span><span class="fold-test" style="flex:1">test</span></div></div>
+    </div>
+    <ul>
+      <li><strong>Two test years (730 days)</strong>: a model that won by luck on a single year would be exposed.</li>
+      <li><strong>No lagged variables</strong> (yesterday's or last week's activity): they would be unknown when forecasting months ahead.</li>
+      <li><strong>A seasonal naive baseline</strong> (same weekday, 52 weeks earlier) to measure the models' real gain.</li>
+      <li><strong>A final check</strong> on the last month of the database, never used for training.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 04 MODELS ===================== -->
+  <section class="card reveal" id="modeles">
+    <span class="section-num">04</span>
+    <h2 class="sec-h">Two models, two approaches</h2>
+    <div class="two-col">
+      <div class="pro-box">
+        <h3 class="sub-h">Model 1: dynamic regression</h3>
+        <ul>
+          <li>A regression of the <strong>log</strong> of activity on 38 variables, with <strong>ARIMA</strong> errors.</li>
+          <li>The log makes effects multiplicative: a coefficient reads directly as a percentage.</li>
+          <li>ARIMA order chosen by AIC, and bias-corrected back-transformation.</li>
+          <li>Limit: the Ljung-Box test shows a weekly pattern left in the residuals.</li>
+        </ul>
+      </div>
+      <div class="pro-box">
+        <h3 class="sub-h">Model 2: random forest</h3>
+        <ul>
+          <li><strong>800 trees</strong> that capture interactions on their own: a Saturday in August at the start of the holidays is not the sum of three effects.</li>
+          <li>A forest cannot extrapolate a trend: we estimated the trend separately, trained the forest on the deviation from it, then recombined the forecast.</li>
+          <li>Number of variables per split tuned on the out-of-bag error.</li>
+          <li>A <strong>quantile forest</strong> provides 80% and 95% prediction intervals.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mb-0">Variable importance confirms the value of the feature engineering: the most useful variables for the forest are <strong>calendar variables we added</strong>, such as the week rank within the summer holidays.</p>
+  </section>
+
+  <!-- ===================== 05 RESULTS ===================== -->
+  <section class="card reveal" id="resultats">
+    <span class="section-num">05</span>
+    <h2 class="sec-h">Results: the random forest is selected</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Average of both folds</th><th>Daily MAPE</th><th>MASE</th><th>R²</th><th>Monthly MAPE</th></tr></thead>
+        <tbody>
+          <tr><td>Naive baseline</td><td>11.9%</td><td>1.00</td><td>0.72</td><td>5.3%</td></tr>
+          <tr><td>Dynamic regression</td><td>8.6%</td><td>0.70</td><td>0.88</td><td>5.4%</td></tr>
+          <tr class="row-best"><td>Random forest</td><td>6.4%</td><td>0.53</td><td>0.93</td><td>3.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>More accurate on both folds</strong>, so a stable result rather than one lucky year.</li>
+      <li><strong>Better on peak days</strong> (RMSE 25% lower): that is when staffing matters most.</li>
+      <li><strong>Well-calibrated intervals</strong>: on the second fold, 84% of days fall within the 80% interval and 96% within the 95% one.</li>
+      <li><strong>Confirmed by the final check</strong>: 6.0% daily error on a month the model had never seen.</li>
+    </ul>
+    <div class="callout"><p><strong>An accepted limit:</strong> the forest is less interpretable. The regression remains useful to <em>explain</em> calendar effects; the forest is used to <em>forecast</em>.</p></div>
+  </section>
+
+  <!-- ===================== 06 POWER BI ===================== -->
+  <section class="card reveal" id="powerbi">
+    <span class="section-num">06</span>
+    <h2 class="sec-h">The Power BI monitoring tool</h2>
+    <p>The R script produces four tables feeding a star schema: a date table built in DAX, a segment table, two fact tables (actual and forecast) and a metrics table.</p>
+    <div class="module-grid">
+      <div><b>Home</b>Four key figures recalculated at each refresh and direct access to the analysis pages</div>
+      <div><b>Actual activity</b>A line chart and a year × month heatmap, with a segment filter</div>
+      <div><b>Actual vs forecast</b>Both curves, the 80% interval band, and a choice of model and test period</div>
+      <div><b>Robustness</b>MAE, RMSE, MAPE and bias recalculated with the filters, and the full metrics matrix</div>
+      <div><b>Planning</b>The forecast converted into the number of agents needed, with an adjustable productivity rate</div>
+      <div><b>Granularity</b>A field parameter to switch between day, week, month and year</div>
+    </div>
+    <p class="mb-0">A detail that matters: the <strong>dynamic MAPE is always computed at daily level</strong>, even when the chart shows months, so the metric keeps the same meaning whatever the granularity.</p>
+  </section>
+
+  <!-- ===================== 07 LIMITS ===================== -->
+  <section class="card reveal" id="limites">
+    <span class="section-num">07</span>
+    <h2 class="sec-h">Limits and next steps</h2>
+    <div class="two-col">
+      <div class="pro-box improve">
+        <h3 class="sub-h">Limits</h3>
+        <ul>
+          <li><strong>Weather</strong>: heat waves and cold snaps are not anticipated. It is the main remaining source of error.</li>
+          <li><strong>The portfolio</strong>: the forecast assumes it stays stable. Gaining or losing a major client would require a correction.</li>
+          <li><strong>Validation</strong>: the constant scope is defined with clients active at the end, which slightly favours the tests.</li>
+          <li><strong>Slight under-forecasting</strong> (−2.5% on average in testing), due to recent growth faster than the long-term trend.</li>
+        </ul>
+      </div>
+      <div class="pro-box">
+        <h3 class="sub-h">Next steps</h3>
+        <ul>
+          <li><strong>Refit the model every month</strong>: the R script runs end to end in about two minutes.</li>
+          <li><strong>A short-term forecast</strong>, using recent activity and weather forecasts.</li>
+          <li><strong>Combine the models</strong> or test gradient boosting, with the same protocol.</li>
+          <li><strong>Move to hourly level</strong> to build agents' schedules.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 LEARNED ===================== -->
+  <section class="card reveal" id="retenir">
+    <span class="section-num">08</span>
+    <h2 class="sec-h">What I learned</h2>
+    <div class="site-cloud">
+      <span>Data audit</span><span>Series breaks</span><span>Calendar features</span><span>Dynamic regression with ARIMA errors</span><span>Random forest</span><span>Time-series cross-validation</span><span>Power BI · DAX</span><span>Teamwork</span>
+    </div>
+    <ul>
+      <li><strong>The audit matters as much as the model.</strong> Without a constant scope and the treatment of breaks, the best algorithm would have learned activity that no longer exists.</li>
+      <li><strong>Validate the way it will be used.</strong> Testing over two years, with no lagged variables and against a naive baseline, measures the model's real gain.</li>
+      <li><strong>Know the limits.</strong> Saying what the model cannot do, such as anticipating the weather, is part of the deliverable.</li>
+    </ul>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="index.html" class="btn btn-primary">Back to the English home page</a>
+    <a href="fiabilisation.html" class="btn btn-outline">Data quality case study</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_EN.pdf" download>Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="../pages/prevision.html" hreflang="fr" lang="fr">Version française</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. All rights reserved.</p>
+</footer>
+</body>
+</html>

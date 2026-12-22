@@ -24,10 +24,12 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261228">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261226" defer></script>
+  <script src="../assets/js/main.js?v=20261228" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -74,7 +76,7 @@
   <!-- ===================== 01 ENJEU ===================== -->
   <section class="card reveal" id="enjeu">
     <span class="section-num">01</span>
-    <h3>L'enjeu : pourquoi passer à MongoDB ?</h3>
+    <h2 class="sec-h">L'enjeu : pourquoi passer à MongoDB ?</h2>
     <p>La base contient environ <strong>100 000 commandes</strong> passées entre septembre 2016 et octobre 2018. La direction voulait passer à MongoDB pour trois raisons :</p>
     <div class="mini-grid three">
       <div><b>Des commandes riches</b><span>articles, paiements, avis et dates forment un objet imbriqué</span></div>
@@ -87,7 +89,7 @@
   <!-- ===================== 02 DONNÉES ===================== -->
   <section class="card reveal" id="donnees">
     <span class="section-num">02</span>
-    <h3>Explorer avant de modéliser : les imperfections de la base</h3>
+    <h2 class="sec-h">Explorer avant de modéliser : les imperfections de la base</h2>
     <p>Avant toute modélisation, nous avons exploré la base en SQL. Chaque constat a une conséquence dans le code :</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -109,7 +111,7 @@
   <!-- ===================== 03 MODÈLE ===================== -->
   <section class="card reveal" id="modele">
     <span class="section-num">03</span>
-    <h3>Le modèle documentaire : 4 collections</h3>
+    <h2 class="sec-h">Le modèle documentaire : 4 collections</h2>
     <p>Notre règle de découpage : <strong>imbriquer ce qui appartient à la commande et se lit avec elle</strong>, et <strong>garder à part ce qui est partagé par beaucoup de commandes ou trop volumineux</strong>.</p>
     <div class="docmodel" aria-label="Schéma des quatre collections MongoDB">
       <div class="doc-src">SQLite<small>9 tables relationnelles</small></div>
@@ -127,14 +129,14 @@
     </div>
     <div class="two-col">
       <div>
-        <h4>Pourquoi pas 1 collection, ni 9 ?</h4>
+        <h3 class="sub-h">Pourquoi pas 1 collection, ni 9 ?</h3>
         <ul>
           <li><strong>Pas une seule :</strong> un vendeur ou un produit apparaît dans des milliers de commandes. L'imbriquer le recopierait partout, et une modification devrait être faite des milliers de fois. Un préfixe postal peut compter plus de 1 000 points GPS : les mettre dans chaque commande alourdirait énormément les documents.</li>
           <li><strong>Pas neuf :</strong> ce serait recopier le modèle relationnel, avec des jointures (<code>$lookup</code>) partout, ce qui annulerait l'intérêt de MongoDB.</li>
         </ul>
       </div>
       <div>
-        <h4>Deux choix assumés</h4>
+        <h3 class="sub-h">Deux choix assumés</h3>
         <ul>
           <li><strong>Une duplication volontaire :</strong> la catégorie du produit est recopiée dans chaque article. Le classement des catégories et le filtre du tableau de bord n'ont ainsi besoin d'aucune jointure.</li>
           <li><strong>La règle du champ absent :</strong> un champ sans valeur n'est pas écrit, au lieu d'un NULL. Un avis sans commentaire n'a pas de champ commentaire, ce qu'on teste avec <code>$exists</code>.</li>
@@ -146,7 +148,7 @@
   <!-- ===================== 04 CONTRÔLE ===================== -->
   <section class="card reveal" id="controle">
     <span class="section-num">04</span>
-    <h3>Contrôler les documents et accélérer les requêtes</h3>
+    <h2 class="sec-h">Contrôler les documents et accélérer les requêtes</h2>
     <div class="module-grid">
       <div><b>Validation par <code>$jsonSchema</code></b>À la création de chaque collection, MongoDB reçoit la liste des champs obligatoires et leur type : tout document non conforme est refusé.</div>
       <div><b>9 contrôles de migration</b>Après l'insertion, le script vérifie automatiquement 9 comptages entre SQLite et MongoDB.</div>
@@ -160,7 +162,7 @@
   <!-- ===================== 05 PREUVE ===================== -->
   <section class="card reveal" id="preuve">
     <span class="section-num">05</span>
-    <h3>Prouver que la migration est fidèle</h3>
+    <h2 class="sec-h">Prouver que la migration est fidèle</h2>
     <p>Chacune des 16 requêtes d'analyse a été écrite une première fois en SQL, une seconde fois en pipeline d'agrégation MongoDB. Un script compare ensuite les deux résultats : même nombre de lignes, et plus grand écart entre deux valeurs.</p>
     <div class="flow">
       <span>16 requêtes SQL</span><i>→</i><span>16 pipelines MongoDB</span><i>→</i><span>Comparaison automatique</span><i>→</i><span>16 / 16 identiques</span>
@@ -194,8 +196,8 @@
   <!-- ===================== 06 RÉSULTATS ===================== -->
   <section class="card reveal" id="resultats">
     <span class="section-num">06</span>
-    <h3>Ce que disent les données</h3>
-    <h4>Le retard de livraison fait chuter la satisfaction</h4>
+    <h2 class="sec-h">Ce que disent les données</h2>
+    <h3 class="sub-h">Le retard de livraison fait chuter la satisfaction</h3>
     <figure class="hbars" aria-label="Note moyenne des clients selon le retard de livraison">
       <div class="hbar" title="À l'heure : 89 443 commandes, note moyenne 4,29"><span class="hb-lab">À l'heure</span><span class="hb-track"><span class="hb-fill" style="width:85.8%"></span></span><span class="hb-val">4,29</span></div>
       <div class="hbar" title="1 à 3 jours de retard : 1 852 commandes, note moyenne 3,29"><span class="hb-lab">1 à 3 jours de retard</span><span class="hb-track"><span class="hb-fill" style="width:65.8%"></span></span><span class="hb-val">3,29</span></div>
@@ -216,7 +218,7 @@
   <!-- ===================== 07 DASHBOARD ===================== -->
   <section class="card reveal" id="dashboard">
     <span class="section-num">07</span>
-    <h3>Le tableau de bord, mis en ligne</h3>
+    <h2 class="sec-h">Le tableau de bord, mis en ligne</h2>
     <p>L'application Streamlit interroge directement MongoDB. Elle compte quatre pages :</p>
     <div class="module-grid">
       <div><b>Vue d'ensemble</b>Des graphiques matplotlib, chacun accompagné de la décision qu'il éclaire</div>
@@ -224,7 +226,7 @@
       <div><b>Carte des vendeurs</b>Des marqueurs colorés selon un critère de performance (la note, par exemple), avec des filtres par État, période, catégorie et nombre minimal de commandes</div>
       <div><b>Fiche vendeur</b>Commandes, chiffre d'affaires, note, taux de retard et délai de traitement, puis une carte de ses zones de livraison avec la distance vendeur-client calculée par MongoDB</div>
     </div>
-    <h4>Une mise en ligne sécurisée</h4>
+    <h3 class="sub-h">Une mise en ligne sécurisée</h3>
     <ul>
       <li>La base est hébergée sur <strong>MongoDB Atlas</strong> et l'application sur <strong>Streamlit Community Cloud</strong>.</li>
       <li><strong>Deux utilisateurs</strong> sur la base : un en lecture et écriture pour la migration, un en <strong>lecture seule</strong> pour l'application.</li>
@@ -237,7 +239,7 @@
   <!-- ===================== 08 BILAN ===================== -->
   <section class="card reveal" id="bilan-olist">
     <span class="section-num">08</span>
-    <h3>Ce que j'en retiens</h3>
+    <h2 class="sec-h">Ce que j'en retiens</h2>
     <div class="site-cloud">
       <span>Exploration SQL</span><span>Modélisation documentaire</span><span>Pipelines d'agrégation</span><span>Validation de schéma</span><span>Index</span><span>Tests de non-régression</span><span>Streamlit · Folium</span><span>Déploiement cloud</span><span>Travail en équipe</span>
     </div>
