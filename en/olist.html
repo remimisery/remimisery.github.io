@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olist case study: SQL to MongoDB migration — Rémi Misery</title>
+  <meta name="description" content="Case study by Rémi Misery: migrating the Olist e-commerce database from SQLite to MongoDB, a 4-collection document model, 16 queries with identical results in both databases, and a live Streamlit dashboard.">
+  <meta name="author" content="Rémi Misery">
+  <link rel="canonical" href="https://remimisery.github.io/en/olist.html">
+  <link rel="alternate" hreflang="fr" href="https://remimisery.github.io/pages/olist.html">
+  <link rel="alternate" hreflang="en" href="https://remimisery.github.io/en/olist.html">
+  <meta name="alt-lang" content="../pages/olist.html">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:site_name" content="Rémi Misery — Portfolio">
+  <meta property="og:title" content="Olist case study: SQL to MongoDB migration — Rémi Misery">
+  <meta property="og:description" content="Case study by Rémi Misery: migrating the Olist e-commerce database from SQLite to MongoDB, a 4-collection document model, 16 queries with identical results in both databases, and a live Streamlit dashboard.">
+  <meta property="og:url" content="https://remimisery.github.io/en/olist.html">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og/olist-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rémi Misery — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/main.js?v=20261226" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress-bar"></div>
+
+<main class="page-wrap" id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="stage-hero reveal">
+    <span class="kicker">Course project · Year 3 · Autumn 2026</span>
+    <h1>Migrating a SQL database to MongoDB without losing a single result</h1>
+    <p class="lead">Acting as data analysts for a consulting firm hired by Olist, a Brazilian e-commerce platform, we migrated its SQLite database (9 tables, 1.5 million rows) to MongoDB. We then <strong>proved</strong> that the 16 analysis queries returned exactly the same results in both databases, and built a Streamlit dashboard that is <strong>live online</strong>.</p>
+    <div class="stage-meta">
+      <div><b>Type</b> · Course project, team of 4</div>
+      <div><b>Data</b> · Olist public dataset (2016 – 2018)</div>
+      <div><b>Tools</b> · Python, SQLite, MongoDB, Streamlit, Docker</div>
+    </div>
+    <div class="hero-cta">
+      <a href="https://sae-olist-app.streamlit.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open the live app</a>
+    </div>
+  </section>
+
+  <!-- ===================== KEY FIGURES ===================== -->
+  <div class="stat-grid reveal-children">
+    <div class="stat"><div class="stat-num">9 → 4</div><div class="stat-label">SQL tables turned into 4 MongoDB collections</div></div>
+    <div class="stat"><div class="stat-num">16 / 16</div><div class="stat-label">queries with identical results in SQL and MongoDB</div></div>
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">automated migration checks, all passed</div></div>
+    <div class="stat"><div class="stat-num">1.5 M</div><div class="stat-label">rows migrated, including over a million GPS points</div></div>
+  </div>
+
+  <!-- ===================== CONTENTS ===================== -->
+  <nav class="toc reveal" aria-label="Case study contents">
+    <span class="toc-title">Contents</span>
+    <a href="#enjeu">The challenge</a>
+    <a href="#donnees">Data flaws</a>
+    <a href="#modele">The document model</a>
+    <a href="#controle">Checks and indexes</a>
+    <a href="#preuve">Proving the migration</a>
+    <a href="#resultats">What the data says</a>
+    <a href="#dashboard">The dashboard</a>
+    <a href="#bilan-olist">What I learned</a>
+  </nav>
+
+  <!-- ===================== 01 CHALLENGE ===================== -->
+  <section class="card reveal" id="enjeu">
+    <span class="section-num">01</span>
+    <h3>The challenge: why move to MongoDB?</h3>
+    <p>The database holds about <strong>100,000 orders</strong> placed between September 2016 and October 2018. Management wanted to move to MongoDB for three reasons:</p>
+    <div class="mini-grid three">
+      <div><b>Rich orders</b><span>items, payments, reviews and dates form one nested object</span></div>
+      <div><b>Free text</b><span>reviews often have no comment: semi-structured data</span></div>
+      <div><b>Geolocation</b><span>over a million GPS points to feed dynamic maps</span></div>
+    </div>
+    <p class="mb-0">The work answered the questions of <strong>five decision-makers</strong>: the CEO (growth), the sales director (sales and catalogue), the logistics director (lead times and delays), the customer satisfaction manager (reviews) and the CFO (payments). Every query ends with a one-line “key takeaway” for the relevant decision-maker.</p>
+  </section>
+
+  <!-- ===================== 02 DATA FLAWS ===================== -->
+  <section class="card reveal" id="donnees">
+    <span class="section-num">02</span>
+    <h3>Explore before modelling: the flaws in the database</h3>
+    <p>Before any modelling, we explored the database in SQL. Each finding led to a decision in the code:</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Finding</th><th>What we did about it</th></tr></thead>
+        <tbody>
+          <tr><td>99,441 customer IDs, but only 96,096 real people</td><td>The customer is nested in the order; people are counted by their unique ID</td></tr>
+          <tr><td>775 orders with no item, 768 with no review, 547 with several reviews</td><td>Items, payments and reviews are arrays, sometimes empty; an order's rating is the mean of its reviews</td></tr>
+          <tr><td>58,247 reviews with no comment, and a review ID that is not unique</td><td>The comment field is left out when empty; the review ID is not used as a key</td></tr>
+          <tr><td>8 “delivered” orders with no delivery date</td><td>A delivered order has the delivered status <em>and</em> a delivery date (96,470 orders)</td></tr>
+          <tr><td>610 products with no category, 2 categories with no translation</td><td>The English name, or the Portuguese name as a fallback</td></tr>
+          <tr><td>1,000,163 GPS points for 19,015 postcode prefixes, city names spelled in several ways, 31 points outside Brazil</td><td>One document per prefix, normalised city names, and an average position computed without the outliers</td></tr>
+          <tr><td>Dates stored as text</td><td>Converted to real dates in MongoDB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p>We also set <strong>shared business rules</strong> for SQL, MongoDB and the dashboard (delivered order, revenue, lead time, days of delay, order rating), written once in a configuration file. Without shared definitions, the two databases could never return the same figures.</p></div>
+  </section>
+
+  <!-- ===================== 03 MODEL ===================== -->
+  <section class="card reveal" id="modele">
+    <span class="section-num">03</span>
+    <h3>The document model: 4 collections</h3>
+    <p>Our rule: <strong>embed what belongs to the order and is read with it</strong>, and <strong>keep separate what many orders share or what is too large</strong>.</p>
+    <div class="docmodel" aria-label="Diagram of the four MongoDB collections">
+      <div class="doc-src">SQLite<small>9 relational tables</small></div>
+      <div class="doc-arrow">migration<br><i>→</i></div>
+      <div class="doc-cols">
+        <div class="doc-col doc-main">
+          <b>orders</b>
+          <span class="doc-emb">customer</span><span class="doc-emb">dates</span><span class="doc-emb">items</span><span class="doc-emb">payments</span><span class="doc-emb">reviews</span>
+          <small>99,441 documents</small>
+        </div>
+        <div class="doc-col"><b>sellers</b><small>3,095 documents</small></div>
+        <div class="doc-col"><b>products</b><small>32,951 documents, category in Portuguese and English</small></div>
+        <div class="doc-col"><b>geolocation</b><small>19,015 documents, one per postcode prefix</small></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h4>Why not 1 collection, or 9?</h4>
+        <ul>
+          <li><strong>Not one:</strong> a seller or a product appears in thousands of orders. Embedding it would copy it everywhere, and one change would have to be made thousands of times. A postcode prefix can have over 1,000 GPS points: putting them in every order would make documents far too heavy.</li>
+          <li><strong>Not nine:</strong> that would copy the relational model, with joins (<code>$lookup</code>) everywhere, which defeats the purpose of MongoDB.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Two deliberate choices</h4>
+        <ul>
+          <li><strong>Intentional duplication:</strong> the product category is copied into each item, so the category ranking and the dashboard filter need no join.</li>
+          <li><strong>The missing-field rule:</strong> a field with no value is not written, instead of storing NULL. A review with no comment has no comment field, which is tested with <code>$exists</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 CHECKS ===================== -->
+  <section class="card reveal" id="controle">
+    <span class="section-num">04</span>
+    <h3>Validating documents and speeding up queries</h3>
+    <div class="module-grid">
+      <div><b><code>$jsonSchema</code> validation</b>When each collection is created, MongoDB receives the required fields and their types: any non-compliant document is rejected.</div>
+      <div><b>9 migration checks</b>After insertion, the script automatically compares 9 counts between SQLite and MongoDB.</div>
+      <div><b>Index on status and purchase date</b>For the “delivered orders over a period” filter used by the queries and the dashboard.</div>
+      <div><b>Index on item sellers</b>To quickly find all of a seller's orders on the seller page.</div>
+      <div><b><code>2dsphere</code> geospatial index</b>So that MongoDB itself computes the seller-to-customer distance with <code>$geoNear</code>.</div>
+      <div><b>An untouched source</b>The SQLite database is opened read-only: the migration never modifies it.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 PROOF ===================== -->
+  <section class="card reveal" id="preuve">
+    <span class="section-num">05</span>
+    <h3>Proving the migration is faithful</h3>
+    <p>Each of the 16 analysis queries was written once in SQL and once as a MongoDB aggregation pipeline. A script then compares the two results: same number of rows, and the largest gap between any two values.</p>
+    <div class="flow">
+      <span>16 SQL queries</span><i>→</i><span>16 MongoDB pipelines</span><i>→</i><span>Automated comparison</span><i>→</i><span>16 / 16 identical</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table compare-16">
+        <thead><tr><th>Query</th><th>SQL rows</th><th>MongoDB rows</th><th>Max gap</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly revenue</td><td>23</td><td>23</td><td>0</td><td>identical</td></tr>
+          <tr><td>Average basket by state</td><td>27</td><td>27</td><td>0</td><td>identical</td></tr>
+          <tr><td>Top categories</td><td>10</td><td>10</td><td>0</td><td>identical</td></tr>
+          <tr><td>Lead times and delays by state</td><td>27</td><td>27</td><td>0</td><td>identical</td></tr>
+          <tr><td>Top sellers</td><td>10</td><td>10</td><td>0</td><td>identical</td></tr>
+          <tr><td>Poorly rated sellers who deliver on time</td><td>4</td><td>4</td><td>0</td><td>identical</td></tr>
+          <tr><td>On-time delivery rate (overall)</td><td>1</td><td>1</td><td>0</td><td>identical</td></tr>
+          <tr><td>On-time rate by month</td><td>23</td><td>23</td><td>0</td><td>identical</td></tr>
+          <tr><td>Customers and sellers by state</td><td>27</td><td>27</td><td>0</td><td>identical</td></tr>
+          <tr><td>Rating by delay bracket</td><td>4</td><td>4</td><td>0</td><td>identical</td></tr>
+          <tr><td>Delay / rating correlation by state</td><td>27</td><td>27</td><td>0</td><td>identical</td></tr>
+          <tr><td>Payment methods</td><td>5</td><td>5</td><td>0</td><td>identical</td></tr>
+          <tr><td>Slowest sellers</td><td>10</td><td>10</td><td>0</td><td>identical</td></tr>
+          <tr><td>Repeat customers by state</td><td>27</td><td>27</td><td>0</td><td>identical</td></tr>
+          <tr><td>Delivery speed by state</td><td>81</td><td>81</td><td>0</td><td>identical</td></tr>
+          <tr><td>Shipping costs by price range</td><td>3</td><td>3</td><td>0</td><td>identical</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mb-0">The comparison gives the same result locally and on the online database. It works like a regression test: we do not claim the migration works, we demonstrate it.</p>
+  </section>
+
+  <!-- ===================== 06 RESULTS ===================== -->
+  <section class="card reveal" id="resultats">
+    <span class="section-num">06</span>
+    <h3>What the data says</h3>
+    <h4>Late deliveries crush customer satisfaction</h4>
+    <figure class="hbars" aria-label="Average customer rating by delivery delay">
+      <div class="hbar" title="On time: 89,443 orders, average rating 4.29"><span class="hb-lab">On time</span><span class="hb-track"><span class="hb-fill" style="width:85.8%"></span></span><span class="hb-val">4.29</span></div>
+      <div class="hbar" title="1 to 3 days late: 1,852 orders, average rating 3.29"><span class="hb-lab">1 to 3 days late</span><span class="hb-track"><span class="hb-fill" style="width:65.8%"></span></span><span class="hb-val">3.29</span></div>
+      <div class="hbar" title="4 to 7 days late: 1,748 orders, average rating 2.11"><span class="hb-lab">4 to 7 days late</span><span class="hb-track"><span class="hb-fill" style="width:42.2%"></span></span><span class="hb-val">2.11</span></div>
+      <div class="hbar" title="More than 7 days late: 2,781 orders, average rating 1.70"><span class="hb-lab">More than 7 days late</span><span class="hb-track"><span class="hb-fill" style="width:34%"></span></span><span class="hb-val">1.70</span></div>
+      <figcaption>Average rating out of 5 for delivered orders, by delay against the estimated date. Source: Olist public dataset.</figcaption>
+    </figure>
+    <div class="mini-grid">
+      <div><b>93.2% on time</b><span>but 87.6% in November 2017 (Black Friday) and 81% in March 2018</span></div>
+      <div><b>26 states out of 27</b><span>show a negative correlation between delay and rating</span></div>
+      <div><b>Uneven logistics</b><span>24.5 days lead time and 21% late in Alagoas, versus 8.8 days and 4.5% in São Paulo</span></div>
+      <div><b>3.1% repeat customers</b><span>almost every customer buys only once</span></div>
+      <div><b>Heavy shipping costs</b><span>47% of the price for items under R$50, versus 8% above R$200</span></div>
+      <div><b>4 sellers to watch</b><span>poorly rated although they deliver on time: the problem is not delivery</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 DASHBOARD ===================== -->
+  <section class="card reveal" id="dashboard">
+    <span class="section-num">07</span>
+    <h3>The dashboard, live online</h3>
+    <p>The Streamlit app queries MongoDB directly. It has four pages:</p>
+    <div class="module-grid">
+      <div><b>Overview</b>Matplotlib charts, each with the decision it supports</div>
+      <div><b>State map</b>A Folium choropleth map, with a choice of indicator</div>
+      <div><b>Seller map</b>Markers coloured by a performance criterion (such as rating), with filters by state, period, category and minimum number of orders</div>
+      <div><b>Seller page</b>Orders, revenue, rating, delay rate and handling time, then a map of delivery areas with the seller-to-customer distance computed by MongoDB</div>
+    </div>
+    <h4>Secure deployment</h4>
+    <ul>
+      <li>The database is hosted on <strong>MongoDB Atlas</strong> and the app on <strong>Streamlit Community Cloud</strong>.</li>
+      <li><strong>Two database users</strong>: one with read-write access for the migration, one <strong>read-only</strong> for the app.</li>
+      <li>The connection string lives in the platform's secrets: it is never written in the code or committed.</li>
+      <li>Locally, a Docker Compose file starts a MongoDB server with a single command.</li>
+    </ul>
+    <p class="mb-0">The app also offers an <strong>enhanced version of the interface</strong> (Plotly charts, cleaner maps), built with AI with the teacher's agreement and clearly labelled as such. It reuses exactly our queries and indicators, so its figures are ours. <a href="https://sae-olist-app.streamlit.app" target="_blank" rel="noopener noreferrer">Open the app →</a></p>
+  </section>
+
+  <!-- ===================== 08 LEARNED ===================== -->
+  <section class="card reveal" id="bilan-olist">
+    <span class="section-num">08</span>
+    <h3>What I learned</h3>
+    <div class="site-cloud">
+      <span>SQL exploration</span><span>Document modelling</span><span>Aggregation pipelines</span><span>Schema validation</span><span>Indexes</span><span>Regression testing</span><span>Streamlit · Folium</span><span>Cloud deployment</span><span>Teamwork</span>
+    </div>
+    <ul>
+      <li><strong>Explore before modelling.</strong> Every flaw found in SQL drove a decision in the MongoDB model.</li>
+      <li><strong>Model for how the data is used.</strong> Relational design splits data to avoid duplicates; document design groups what is read together, even if that means duplicating a field on purpose.</li>
+      <li><strong>A migration must be proven.</strong> Replaying the 16 queries in both databases is the only reliable way to show nothing was lost. I apply the same approach in my work-study position, with regression tests after every change to my tool.</li>
+      <li><strong>Good analysis tells a story.</strong> The link between delays and ratings turns a technical database into a clear message for a decision-maker.</li>
+    </ul>
+  </section>
+
+  <div class="text-center mt-40 reveal">
+    <a href="index.html" class="btn btn-primary">Back to the English home page</a>
+    <a href="../pages/projets.html" class="btn btn-outline">All projects (in French)</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="../assets/docs/CV_Remi_Misery_EN.pdf" download>Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/r%C3%A9mi-misery-6370322a0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:remi.misery@etu.univ-poitiers.fr">Email</a>
+    <a href="../pages/olist.html" hreflang="fr" lang="fr">Version française</a>
+  </div>
+  <p>&copy; 2026 Rémi Misery. All rights reserved.</p>
+</footer>
+</body>
+</html>
