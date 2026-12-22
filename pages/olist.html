@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, modèle documentaire en 4 collections, 16 requêtes rejouées à l'identique et tableau de bord Streamlit.">
+  <meta name="description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, exploration des imperfections, modèle documentaire en 4 collections, 16 requêtes identiques dans les deux bases et tableau de bord Streamlit mis en ligne.">
   <title>SAE Olist : migration SQL vers MongoDB — Rémi Misery</title>
   <link rel="canonical" href="https://remimisery.github.io/pages/olist.html">
   <meta name="theme-color" content="#0a0a0a">
@@ -11,7 +11,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Rémi Misery — Portfolio">
   <meta property="og:title" content="SAE Olist : migration SQL vers MongoDB — Rémi Misery">
-  <meta property="og:description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, modèle documentaire en 4 collections, 16 requêtes rejouées à l'identique et tableau de bord Streamlit.">
+  <meta property="og:description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, exploration des imperfections, modèle documentaire en 4 collections, 16 requêtes identiques dans les deux bases et tableau de bord Streamlit mis en ligne.">
   <meta property="og:url" content="https://remimisery.github.io/pages/olist.html">
   <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261224">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261225">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261224" defer></script>
+  <script src="../assets/js/main.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -34,30 +34,34 @@
   <section class="stage-hero reveal">
     <span class="kicker">SAE · BUT 3 · automne 2026</span>
     <h1>Migrer une base SQL vers MongoDB, sans perdre un seul résultat</h1>
-    <p class="lead">La base e-commerce brésilienne Olist, stockée dans SQLite en 9 tables, devait être migrée vers MongoDB. Notre défi : choisir un modèle documentaire adapté à l'usage, puis <strong>prouver</strong> que la nouvelle base donne exactement les mêmes résultats que l'ancienne. Nous avons ensuite restitué les analyses dans un tableau de bord Streamlit.</p>
+    <p class="lead">Dans le rôle de data analysts d'un cabinet de conseil mandaté par Olist, une plateforme e-commerce brésilienne, nous avons migré sa base SQLite (9 tables, 1,5 million de lignes) vers MongoDB. Nous avons ensuite <strong>prouvé</strong> que les 16 requêtes d'analyse donnaient exactement les mêmes résultats dans les deux bases, puis construit un tableau de bord Streamlit, <strong>mis en ligne</strong>.</p>
     <div class="stage-meta">
-      <div><b>Type</b> · SAE, projet de groupe</div>
-      <div><b>Équipe</b> · 4 étudiants</div>
-      <div><b>Données</b> · Olist, jeu de données public</div>
-      <div><b>Outils</b> · Python, SQLite, MongoDB, Streamlit</div>
+      <div><b>Type</b> · SAE, projet en équipe de 4</div>
+      <div><b>Données</b> · Olist, jeu de données public (2016 – 2018)</div>
+      <div><b>Outils</b> · Python, SQLite, MongoDB, Streamlit, Docker</div>
+    </div>
+    <div class="hero-cta">
+      <a href="https://sae-olist-app.streamlit.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ouvrir l'application en ligne</a>
     </div>
   </section>
 
   <!-- ===================== CHIFFRES CLÉS ===================== -->
   <div class="stat-grid reveal-children">
     <div class="stat"><div class="stat-num">9 → 4</div><div class="stat-label">tables SQL transformées en 4 collections MongoDB</div></div>
-    <div class="stat"><div class="stat-num">16</div><div class="stat-label">requêtes rejouées dans les deux bases</div></div>
-    <div class="stat"><div class="stat-num">0</div><div class="stat-label">écart entre les résultats SQL et MongoDB</div></div>
-    <div class="stat"><div class="stat-num">99 441</div><div class="stat-label">commandes migrées, dont 96 470 livrées</div></div>
+    <div class="stat"><div class="stat-num">16 / 16</div><div class="stat-label">requêtes aux résultats identiques en SQL et en MongoDB</div></div>
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">contrôles automatiques de la migration, tous conformes</div></div>
+    <div class="stat"><div class="stat-num">1,5 M</div><div class="stat-label">lignes migrées, dont plus d'un million de points GPS</div></div>
   </div>
 
   <!-- ===================== SOMMAIRE ===================== -->
   <nav class="toc reveal" aria-label="Sommaire de l'étude de cas">
     <span class="toc-title">Sommaire</span>
     <a href="#enjeu">L'enjeu</a>
+    <a href="#donnees">Les imperfections</a>
     <a href="#modele">Le modèle documentaire</a>
-    <a href="#controle">Contrôler les documents</a>
+    <a href="#controle">Contrôles et index</a>
     <a href="#preuve">Prouver la migration</a>
+    <a href="#resultats">Ce que disent les données</a>
     <a href="#dashboard">Le tableau de bord</a>
     <a href="#bilan-olist">Ce que j'en retiens</a>
   </nav>
@@ -65,104 +69,185 @@
   <!-- ===================== 01 ENJEU ===================== -->
   <section class="card reveal" id="enjeu">
     <span class="section-num">01</span>
-    <h3>L'enjeu : changer de modèle sans changer les réponses</h3>
-    <p>Une base relationnelle répartit l'information dans des tables reliées par des clés : pour reconstituer une commande, il faut joindre le client, les articles, les paiements et les avis. MongoDB fonctionne autrement : il stocke des <strong>documents</strong>, qui peuvent contenir directement les informations liées.</p>
-    <div class="problem-list">
-      <div class="problem">
-        <div class="p-q">Mal découpé, un modèle documentaire duplique des données partout, ou oblige à refaire des jointures à chaque lecture.</div>
-        <div class="p-a">Partir de l'usage : regrouper dans un même document ce qui se lit ensemble.</div>
-      </div>
-      <div class="problem">
-        <div class="p-q">Une migration peut perdre ou déformer des données sans que personne ne s'en aperçoive.</div>
-        <div class="p-a">Ne pas se contenter de « ça a l'air bon » : comparer les résultats des deux bases, requête par requête.</div>
-      </div>
+    <h3>L'enjeu : pourquoi passer à MongoDB ?</h3>
+    <p>La base contient environ <strong>100 000 commandes</strong> passées entre septembre 2016 et octobre 2018. La direction voulait passer à MongoDB pour trois raisons :</p>
+    <div class="mini-grid three">
+      <div><b>Des commandes riches</b><span>articles, paiements, avis et dates forment un objet imbriqué</span></div>
+      <div><b>Du texte libre</b><span>des avis souvent sans commentaire : des données semi-structurées</span></div>
+      <div><b>De la géolocalisation</b><span>plus d'un million de points GPS pour des cartes dynamiques</span></div>
     </div>
+    <p class="mb-0">Le travail répondait aux questions de <strong>cinq décideurs</strong> : le directeur général (croissance), le directeur commercial (ventes et catalogue), le directeur logistique (délais et retards), le responsable satisfaction (avis) et le directeur financier (paiements). Chaque requête se termine par une phrase « À retenir » pour le décideur concerné.</p>
   </section>
 
-  <!-- ===================== 02 MODÈLE ===================== -->
-  <section class="card reveal" id="modele">
+  <!-- ===================== 02 DONNÉES ===================== -->
+  <section class="card reveal" id="donnees">
     <span class="section-num">02</span>
+    <h3>Explorer avant de modéliser : les imperfections de la base</h3>
+    <p>Avant toute modélisation, nous avons exploré la base en SQL. Chaque constat a une conséquence dans le code :</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Constat</th><th>Ce que nous en avons fait</th></tr></thead>
+        <tbody>
+          <tr><td>99 441 identifiants clients, mais 96 096 personnes réelles</td><td>Le client est imbriqué dans la commande ; les personnes sont comptées par identifiant unique</td></tr>
+          <tr><td>775 commandes sans article, 768 sans avis, 547 avec plusieurs avis</td><td>Articles, paiements et avis sont des tableaux, parfois vides ; la note d'une commande est la moyenne de ses avis</td></tr>
+          <tr><td>58 247 avis sans commentaire, et un identifiant d'avis non unique</td><td>Le champ commentaire est absent quand il est vide ; l'identifiant d'avis n'est pas une clé</td></tr>
+          <tr><td>8 commandes « livrées » sans date de livraison</td><td>Une commande livrée a le statut livré <em>et</em> une date de livraison (96 470 commandes)</td></tr>
+          <tr><td>610 produits sans catégorie, 2 catégories sans traduction</td><td>Le nom anglais, à défaut le nom portugais</td></tr>
+          <tr><td>1 000 163 points GPS pour 19 015 préfixes postaux, des noms de villes écrits de plusieurs façons, 31 points hors du Brésil</td><td>Un document par préfixe, des villes normalisées, et une position moyenne calculée sans les points aberrants</td></tr>
+          <tr><td>Des dates stockées en texte</td><td>Converties en vraies dates dans MongoDB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p>Nous avons aussi fixé des <strong>règles métier communes</strong> à SQL, à MongoDB et au tableau de bord (commande livrée, chiffre d'affaires, délai, jours de retard, note d'une commande), écrites une seule fois dans un fichier de configuration. Sans définitions partagées, les deux bases ne pourraient pas donner les mêmes chiffres.</p></div>
+  </section>
+
+  <!-- ===================== 03 MODÈLE ===================== -->
+  <section class="card reveal" id="modele">
+    <span class="section-num">03</span>
     <h3>Le modèle documentaire : 4 collections</h3>
-    <p>Notre règle de découpage : <strong>imbriquer ce qui se lit avec la commande</strong>, et <strong>garder à part ce qui est partagé par beaucoup de commandes</strong>.</p>
+    <p>Notre règle de découpage : <strong>imbriquer ce qui appartient à la commande et se lit avec elle</strong>, et <strong>garder à part ce qui est partagé par beaucoup de commandes ou trop volumineux</strong>.</p>
     <div class="docmodel" aria-label="Schéma des quatre collections MongoDB">
       <div class="doc-src">SQLite<small>9 tables relationnelles</small></div>
       <div class="doc-arrow">migration<br><i>→</i></div>
       <div class="doc-cols">
         <div class="doc-col doc-main">
           <b>commandes</b>
-          <span class="doc-emb">client</span><span class="doc-emb">articles</span><span class="doc-emb">paiements</span><span class="doc-emb">avis</span>
-          <small>imbriqués dans chaque commande</small>
+          <span class="doc-emb">client</span><span class="doc-emb">dates</span><span class="doc-emb">articles</span><span class="doc-emb">paiements</span><span class="doc-emb">avis</span>
+          <small>99 441 documents</small>
         </div>
-        <div class="doc-col"><b>vendeurs</b><small>partagés par de nombreuses commandes</small></div>
-        <div class="doc-col"><b>produits</b><small>partagés par de nombreuses commandes</small></div>
-        <div class="doc-col"><b>géolocalisation</b><small>points GeoJSON, index 2dsphere</small></div>
+        <div class="doc-col"><b>vendeurs</b><small>3 095 documents</small></div>
+        <div class="doc-col"><b>produits</b><small>32 951 documents, catégorie en portugais et en anglais</small></div>
+        <div class="doc-col"><b>géolocalisation</b><small>19 015 documents, un par préfixe postal</small></div>
       </div>
     </div>
     <div class="two-col">
       <div>
-        <h4>Ce qui est imbriqué</h4>
-        <p class="mb-0">Le client, les articles, les paiements et les avis sont lus presque toujours avec leur commande. Les placer dans le même document permet de lire une commande complète en une seule fois, sans jointure.</p>
+        <h4>Pourquoi pas 1 collection, ni 9 ?</h4>
+        <ul>
+          <li><strong>Pas une seule :</strong> un vendeur ou un produit apparaît dans des milliers de commandes. L'imbriquer le recopierait partout, et une modification devrait être faite des milliers de fois. Un préfixe postal peut compter plus de 1 000 points GPS : les mettre dans chaque commande alourdirait énormément les documents.</li>
+          <li><strong>Pas neuf :</strong> ce serait recopier le modèle relationnel, avec des jointures (<code>$lookup</code>) partout, ce qui annulerait l'intérêt de MongoDB.</li>
+        </ul>
       </div>
       <div>
-        <h4>Ce qui reste à part</h4>
-        <p class="mb-0">Un vendeur ou un produit apparaît dans un grand nombre de commandes. Les recopier dans chaque commande multiplierait les doublons et les risques d'incohérence. Ils ont donc leur propre collection, et les pipelines d'agrégation les rapprochent quand il le faut avec <code>$lookup</code>.</p>
+        <h4>Deux choix assumés</h4>
+        <ul>
+          <li><strong>Une duplication volontaire :</strong> la catégorie du produit est recopiée dans chaque article. Le classement des catégories et le filtre du tableau de bord n'ont ainsi besoin d'aucune jointure.</li>
+          <li><strong>La règle du champ absent :</strong> un champ sans valeur n'est pas écrit, au lieu d'un NULL. Un avis sans commentaire n'a pas de champ commentaire, ce qu'on teste avec <code>$exists</code>.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 03 CONTRÔLE ===================== -->
+  <!-- ===================== 04 CONTRÔLE ===================== -->
   <section class="card reveal" id="controle">
-    <span class="section-num">03</span>
-    <h3>Contrôler les documents dès l'insertion</h3>
-    <div class="module-grid">
-      <div><b>Validation par <code>$jsonSchema</code></b>Chaque collection a un schéma : MongoDB refuse un document dont la structure ou les types ne correspondent pas.</div>
-      <div><b>Géolocalisation en GeoJSON</b>Les coordonnées sont stockées au format GeoJSON, avec un index <code>2dsphere</code> qui permet les recherches de proximité avec <code>$geoNear</code>.</div>
-      <div><b>Pipelines d'agrégation</b>Les analyses sont écrites en pipelines MongoDB (<code>$lookup</code>, <code>$group</code>, <code>$geoNear</code>), pilotés depuis Python avec pymongo.</div>
-    </div>
-  </section>
-
-  <!-- ===================== 04 PREUVE ===================== -->
-  <section class="card reveal" id="preuve">
     <span class="section-num">04</span>
-    <h3>Prouver que la migration est fidèle</h3>
-    <p>Pour vérifier la migration, nous avons écrit <strong>16 requêtes</strong> qui répondent à des questions d'analyse, une première fois en SQL sur SQLite, une seconde fois en pipeline d'agrégation sur MongoDB. Nous avons ensuite comparé les résultats valeur par valeur.</p>
-    <div class="flow">
-      <span>Requête SQL sur SQLite</span><i>→</i><span>Même question en pipeline MongoDB</span><i>→</i><span>Comparaison des résultats</span><i>→</i><span>Écart maximal : 0</span>
+    <h3>Contrôler les documents et accélérer les requêtes</h3>
+    <div class="module-grid">
+      <div><b>Validation par <code>$jsonSchema</code></b>À la création de chaque collection, MongoDB reçoit la liste des champs obligatoires et leur type : tout document non conforme est refusé.</div>
+      <div><b>9 contrôles de migration</b>Après l'insertion, le script vérifie automatiquement 9 comptages entre SQLite et MongoDB.</div>
+      <div><b>Index sur le statut et la date d'achat</b>Pour le filtre « commandes livrées sur une période », utilisé par les requêtes et le tableau de bord.</div>
+      <div><b>Index sur le vendeur des articles</b>Pour retrouver vite toutes les commandes d'un vendeur, dans la fiche vendeur.</div>
+      <div><b>Index géographique <code>2dsphere</code></b>Pour que MongoDB calcule lui-même la distance entre vendeur et client avec <code>$geoNear</code>.</div>
+      <div><b>Une base source intacte</b>La base SQLite est ouverte en lecture seule : la migration ne la modifie jamais.</div>
     </div>
-    <div class="callout"><p>Résultat : sur les 16 requêtes, les résultats sont <strong>identiques</strong>, avec un <strong>écart maximal nul</strong>. C'est la même logique qu'un test de non-régression : on ne dit pas que la migration fonctionne, on le démontre.</p></div>
   </section>
 
-  <!-- ===================== 05 DASHBOARD ===================== -->
-  <section class="card reveal" id="dashboard">
+  <!-- ===================== 05 PREUVE ===================== -->
+  <section class="card reveal" id="preuve">
     <span class="section-num">05</span>
-    <h3>Le tableau de bord Streamlit</h3>
-    <p>Nous avons restitué les analyses dans un tableau de bord Streamlit, avec des cartes folium et des graphiques. Quelques résultats :</p>
-    <div class="stat-grid reveal-children">
-      <div class="stat"><div class="stat-num">96 096</div><div class="stat-label">clients réels distincts</div></div>
-      <div class="stat"><div class="stat-num">93,2 <small>%</small></div><div class="stat-label">des livraisons arrivent à l'heure</div></div>
-      <div class="stat"><div class="stat-num">4,29 → 1,70</div><div class="stat-label">note moyenne : à l'heure, puis plus de 7 jours de retard</div></div>
+    <h3>Prouver que la migration est fidèle</h3>
+    <p>Chacune des 16 requêtes d'analyse a été écrite une première fois en SQL, une seconde fois en pipeline d'agrégation MongoDB. Un script compare ensuite les deux résultats : même nombre de lignes, et plus grand écart entre deux valeurs.</p>
+    <div class="flow">
+      <span>16 requêtes SQL</span><i>→</i><span>16 pipelines MongoDB</span><i>→</i><span>Comparaison automatique</span><i>→</i><span>16 / 16 identiques</span>
     </div>
-    <p class="mb-0">Le dernier chiffre est le plus parlant : <strong>le retard de livraison fait chuter la satisfaction</strong>. Une commande livrée à l'heure obtient en moyenne 4,29 sur 5, contre 1,70 quand elle arrive avec plus d'une semaine de retard.</p>
+    <div class="table-wrap">
+      <table class="data-table compare-16">
+        <thead><tr><th>Requête</th><th>Lignes SQL</th><th>Lignes MongoDB</th><th>Écart maximal</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Chiffre d'affaires mensuel</td><td>23</td><td>23</td><td>0</td><td>identique</td></tr>
+          <tr><td>Panier moyen par État</td><td>27</td><td>27</td><td>0</td><td>identique</td></tr>
+          <tr><td>Top des catégories</td><td>10</td><td>10</td><td>0</td><td>identique</td></tr>
+          <tr><td>Délais et retards par État</td><td>27</td><td>27</td><td>0</td><td>identique</td></tr>
+          <tr><td>Top des vendeurs</td><td>10</td><td>10</td><td>0</td><td>identique</td></tr>
+          <tr><td>Vendeurs mal notés mais à l'heure</td><td>4</td><td>4</td><td>0</td><td>identique</td></tr>
+          <tr><td>Taux de livraison à l'heure (global)</td><td>1</td><td>1</td><td>0</td><td>identique</td></tr>
+          <tr><td>Taux à l'heure par mois</td><td>23</td><td>23</td><td>0</td><td>identique</td></tr>
+          <tr><td>Clients et vendeurs par État</td><td>27</td><td>27</td><td>0</td><td>identique</td></tr>
+          <tr><td>Note par tranche de retard</td><td>4</td><td>4</td><td>0</td><td>identique</td></tr>
+          <tr><td>Corrélation retard / note par État</td><td>27</td><td>27</td><td>0</td><td>identique</td></tr>
+          <tr><td>Moyens de paiement</td><td>5</td><td>5</td><td>0</td><td>identique</td></tr>
+          <tr><td>Vendeurs les plus lents</td><td>10</td><td>10</td><td>0</td><td>identique</td></tr>
+          <tr><td>Clients récurrents par État</td><td>27</td><td>27</td><td>0</td><td>identique</td></tr>
+          <tr><td>Rapidité de livraison par État</td><td>81</td><td>81</td><td>0</td><td>identique</td></tr>
+          <tr><td>Frais de port par gamme de prix</td><td>3</td><td>3</td><td>0</td><td>identique</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mb-0">La comparaison donne le même résultat en local et sur la base en ligne. C'est la même logique qu'un test de non-régression : on ne dit pas que la migration fonctionne, on le démontre.</p>
   </section>
 
-  <!-- ===================== 06 BILAN ===================== -->
-  <section class="card reveal" id="bilan-olist">
+  <!-- ===================== 06 RÉSULTATS ===================== -->
+  <section class="card reveal" id="resultats">
     <span class="section-num">06</span>
+    <h3>Ce que disent les données</h3>
+    <h4>Le retard de livraison fait chuter la satisfaction</h4>
+    <figure class="hbars" aria-label="Note moyenne des clients selon le retard de livraison">
+      <div class="hbar" title="À l'heure : 89 443 commandes, note moyenne 4,29"><span class="hb-lab">À l'heure</span><span class="hb-track"><span class="hb-fill" style="width:85.8%"></span></span><span class="hb-val">4,29</span></div>
+      <div class="hbar" title="1 à 3 jours de retard : 1 852 commandes, note moyenne 3,29"><span class="hb-lab">1 à 3 jours de retard</span><span class="hb-track"><span class="hb-fill" style="width:65.8%"></span></span><span class="hb-val">3,29</span></div>
+      <div class="hbar" title="4 à 7 jours de retard : 1 748 commandes, note moyenne 2,11"><span class="hb-lab">4 à 7 jours de retard</span><span class="hb-track"><span class="hb-fill" style="width:42.2%"></span></span><span class="hb-val">2,11</span></div>
+      <div class="hbar" title="Plus de 7 jours de retard : 2 781 commandes, note moyenne 1,70"><span class="hb-lab">Plus de 7 jours de retard</span><span class="hb-track"><span class="hb-fill" style="width:34%"></span></span><span class="hb-val">1,70</span></div>
+      <figcaption>Note moyenne sur 5 des commandes livrées, selon le retard par rapport à la date estimée. Source : base publique Olist.</figcaption>
+    </figure>
+    <div class="mini-grid">
+      <div><b>93,2 % à l'heure</b><span>mais 87,6 % en novembre 2017 (Black Friday) et 81 % en mars 2018</span></div>
+      <div><b>26 États sur 27</b><span>montrent une corrélation négative entre retard et note</span></div>
+      <div><b>Une logistique inégale</b><span>24,5 jours de délai et 21 % de retards en Alagoas, contre 8,8 jours et 4,5 % à São Paulo</span></div>
+      <div><b>3,1 % de clients récurrents</b><span>presque tous les clients n'achètent qu'une fois</span></div>
+      <div><b>Des frais de port lourds</b><span>47 % du prix pour les articles de moins de 50 R$, contre 8 % au-delà de 200 R$</span></div>
+      <div><b>4 vendeurs à surveiller</b><span>mal notés alors qu'ils livrent à l'heure : le problème ne vient pas de la livraison</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 DASHBOARD ===================== -->
+  <section class="card reveal" id="dashboard">
+    <span class="section-num">07</span>
+    <h3>Le tableau de bord, mis en ligne</h3>
+    <p>L'application Streamlit interroge directement MongoDB. Elle compte quatre pages :</p>
+    <div class="module-grid">
+      <div><b>Vue d'ensemble</b>Des graphiques matplotlib, chacun accompagné de la décision qu'il éclaire</div>
+      <div><b>Carte des États</b>Une carte choroplèthe Folium, avec le choix de l'indicateur à cartographier</div>
+      <div><b>Carte des vendeurs</b>Des marqueurs colorés selon un critère de performance (la note, par exemple), avec des filtres par État, période, catégorie et nombre minimal de commandes</div>
+      <div><b>Fiche vendeur</b>Commandes, chiffre d'affaires, note, taux de retard et délai de traitement, puis une carte de ses zones de livraison avec la distance vendeur-client calculée par MongoDB</div>
+    </div>
+    <h4>Une mise en ligne sécurisée</h4>
+    <ul>
+      <li>La base est hébergée sur <strong>MongoDB Atlas</strong> et l'application sur <strong>Streamlit Community Cloud</strong>.</li>
+      <li><strong>Deux utilisateurs</strong> sur la base : un en lecture et écriture pour la migration, un en <strong>lecture seule</strong> pour l'application.</li>
+      <li>L'adresse de connexion est rangée dans les secrets de la plateforme : elle n'est jamais écrite dans le code ni versionnée.</li>
+      <li>En local, un fichier Docker Compose démarre un serveur MongoDB en une commande.</li>
+    </ul>
+    <p class="mb-0">L'application propose aussi une <strong>version améliorée de l'interface</strong> (graphiques Plotly, cartes épurées), réalisée avec une IA avec l'accord de l'enseignant et signalée comme telle. Elle réutilise exactement nos requêtes et nos indicateurs : ses chiffres sont les nôtres. <a href="https://sae-olist-app.streamlit.app" target="_blank" rel="noopener noreferrer">Ouvrir l'application →</a></p>
+  </section>
+
+  <!-- ===================== 08 BILAN ===================== -->
+  <section class="card reveal" id="bilan-olist">
+    <span class="section-num">08</span>
     <h3>Ce que j'en retiens</h3>
     <div class="site-cloud">
-      <span>Modélisation documentaire</span><span>Pipelines d'agrégation</span><span>Validation de schéma</span><span>Index géospatial</span><span>Tests de non-régression</span><span>Dataviz</span><span>Travail en équipe</span>
+      <span>Exploration SQL</span><span>Modélisation documentaire</span><span>Pipelines d'agrégation</span><span>Validation de schéma</span><span>Index</span><span>Tests de non-régression</span><span>Streamlit · Folium</span><span>Déploiement cloud</span><span>Travail en équipe</span>
     </div>
     <ul>
-      <li><strong>Modéliser, c'est partir de l'usage.</strong> En relationnel, on découpe pour éviter les doublons ; en documentaire, on regroupe ce qui se lit ensemble. Les deux logiques se justifient, mais il faut savoir pourquoi on choisit l'une ou l'autre.</li>
-      <li><strong>Une migration se prouve.</strong> Rejouer les mêmes requêtes dans les deux bases est la seule façon sûre de montrer qu'aucune donnée n'a été perdue. C'est la démarche que j'applique aussi en alternance, avec des tests de non-régression après chaque évolution de mon outil.</li>
-      <li><strong>Une bonne analyse raconte quelque chose.</strong> Le lien entre retard et note des clients transforme une base technique en un message clair pour un décideur.</li>
+      <li><strong>Explorer avant de modéliser.</strong> Chaque imperfection repérée en SQL a guidé une décision du modèle MongoDB.</li>
+      <li><strong>Modéliser, c'est partir de l'usage.</strong> En relationnel, on découpe pour éviter les doublons ; en documentaire, on regroupe ce qui se lit ensemble, quitte à dupliquer volontairement une information.</li>
+      <li><strong>Une migration se prouve.</strong> Rejouer les 16 requêtes dans les deux bases est la seule façon sûre de montrer qu'aucune donnée n'a été perdue. C'est la démarche que j'applique aussi en alternance, avec des tests de non-régression après chaque évolution de mon outil.</li>
+      <li><strong>Une bonne analyse raconte quelque chose.</strong> Le lien entre retard et note transforme une base technique en un message clair pour un décideur.</li>
     </ul>
-    <p class="mb-0"><strong>Compétences du BUT mobilisées :</strong> C1 — Traiter (migration et contrôle des données) et C3 — Valoriser (tableau de bord).</p>
+    <p class="mb-0"><strong>Compétences du BUT mobilisées :</strong> C1 — Traiter (exploration, migration et contrôles) et C3 — Valoriser (tableau de bord en ligne).</p>
   </section>
 
   <div class="text-center mt-40 reveal">
     <a href="projets.html" class="btn btn-primary">Voir tous mes projets</a>
-    <a href="stage.html" class="btn btn-outline">Voir mon stage chez Tikimob</a>
+    <a href="prevision.html" class="btn btn-outline">Voir l'étude de cas Prévision</a>
   </div>
 
 </main>
