@@ -1303,3 +1303,14 @@ code {
 .fold-rest { background: transparent; }
 .data-table tr.row-best td { color: var(--gold); font-weight: 600; }
 @media (max-width: 480px) { .fold-train { font-size: .62rem; } }
+
+/* ---------- Olist : barres horizontales (note selon le retard) ---------- */
+.hbars { margin: 12px 0 20px; display: grid; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 190px 1fr 46px; align-items: center; gap: 10px; }
+.hb-lab { font-family: var(--font-heading); font-size: .8rem; color: var(--text); }
+.hb-track { height: 22px; background: #151515; border-radius: 4px; overflow: hidden; }
+.hb-fill { display: block; height: 100%; background: #c08f00; border-radius: 0 4px 4px 0; }
+.hb-val { font-family: var(--font-heading); font-weight: 600; color: var(--white); font-size: .9rem; }
+.hbars figcaption { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.compare-16 td:last-child { color: #8ff0b0; font-family: var(--font-heading); font-size: .8rem; }
+@media (max-width: 560px) { .hbar { grid-template-columns: 1fr 40px; } .hb-lab { grid-column: 1 / -1; } }

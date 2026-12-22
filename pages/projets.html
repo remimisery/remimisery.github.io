@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261224">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261225">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261224" defer></script>
+  <script src="../assets/js/main.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -170,14 +170,14 @@
         </div>
         <div class="project-body">
           <h3 class="project-title"><svg class="ttl-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Migrer une base SQL vers MongoDB — Olist</h3>
-          <p class="project-desc">Migration de la base e-commerce brésilienne Olist (SQLite, 9 tables) vers MongoDB, en prouvant que les résultats restent identiques, puis restitution dans un tableau de bord Streamlit. Projet en équipe de quatre.</p>
+          <p class="project-desc">Migration de la base e-commerce brésilienne Olist (SQLite, 9 tables) vers MongoDB, en prouvant que les 16 requêtes d'analyse donnent des résultats identiques, puis restitution dans un tableau de bord Streamlit mis en ligne (MongoDB Atlas et Streamlit Community Cloud). Projet en équipe de quatre.</p>
           <details class="project-more">
             <summary>Démarche et résultats</summary>
             <ul>
               <li><strong>Modèle documentaire en 4 collections</strong> (commandes, vendeurs, produits, géolocalisation) : nous avons imbriqué ce qui se lit avec la commande (client, articles, paiements, avis) et gardé à part ce qui est partagé par beaucoup de commandes.</li>
               <li><strong>Contrôle des documents :</strong> schémas validés par <code>$jsonSchema</code>, géolocalisation en GeoJSON avec un index <code>2dsphere</code>.</li>
               <li><strong>Preuve de la migration :</strong> 16 requêtes rejouées dans les deux bases, avec des résultats identiques et un écart maximal nul.</li>
-              <li><strong>Tableau de bord</strong> Streamlit avec des cartes folium et des graphiques.</li>
+              <li><strong>Tableau de bord</strong> Streamlit en quatre pages, avec des cartes folium et des graphiques, mis en ligne avec un accès en lecture seule à la base.</li>
               <li><strong>Chiffres clés :</strong> 99 441 commandes dont 96 470 livrées, 96 096 clients réels, 93,2 % des livraisons à l'heure, et une note moyenne qui passe de 4,29 (à l'heure) à 1,70 (plus de 7 jours de retard).</li>
             </ul>
           </details>
@@ -187,7 +187,7 @@
           </div>
           <div class="skill-block">
             <div class="skill-label">Logiciels</div>
-            <div class="chips"><span class="chip-tool">MongoDB</span><span class="chip-tool">Python</span><span class="chip-tool">SQLite</span><span class="chip-tool">Streamlit</span><span class="chip-tool">folium</span></div>
+            <div class="chips"><span class="chip-tool">MongoDB</span><span class="chip-tool">Python</span><span class="chip-tool">SQLite</span><span class="chip-tool">Docker</span><span class="chip-tool">Streamlit</span><span class="chip-tool">folium</span></div>
           </div>
           <div class="skill-block">
             <div class="skill-label">Compétences du BUT</div>
