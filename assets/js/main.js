@@ -284,3 +284,85 @@ document.addEventListener("DOMContentLoaded", () => {
   tp.querySelectorAll(".tp-opts button").forEach(x => x.setAttribute("aria-pressed", x.classList.contains("active") ? "true" : "false"));
   render();
 });
+
+/* ---- étude de cas Fiabilisation : démonstration de la valeur aberrante (données fictives) ---- */
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.getElementById("outlier-demo");
+  const dataEl = document.getElementById("od-data");
+  if (!root || !dataEl) return;
+  const { F, H, X } = JSON.parse(dataEl.textContent);
+  const NS = "http://www.w3.org/2000/svg";
+  const chart = document.getElementById("od-chart");
+  const tip = document.getElementById("od-tip");
+  const eur = v => Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " €";
+  const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",") + " %";
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const jitter = i => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 - 0.5;
+  let withOut = true, pts = [];
+
+  const draw = () => {
+    const W = Math.max(chart.clientWidth, 300), Hh = 230, left = 78, right = 18, rows = { F: 70, H: 155 };
+    const F2 = withOut ? F.concat([X]) : F;
+    const max = withOut ? 16000 : 5500, min = 1000;
+    const x = v => left + (v - min) / (max - min) * (W - left - right);
+    const step = withOut ? (W < 520 ? 5000 : 3000) : 1000;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    svg.setAttribute("width", W); svg.setAttribute("height", Hh);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Salaires mensuels fictifs des femmes et des hommes, avec moyenne et médiane");
+    const el = (tag, attrs, parent = svg) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+    // grille et axe
+    for (let t = Math.ceil(min / step) * step; t <= max; t += step) {
+      el("line", { x1: x(t), x2: x(t), y1: 28, y2: 195, class: "od-grid" });
+      const lab = el("text", { x: x(t), y: 214, class: "od-axis", "text-anchor": "middle" }); lab.textContent = (t / 1000) + " k€";
+    }
+    pts = [];
+    [["F", "Femmes", F2], ["H", "Hommes", H]].forEach(([k, name, arr]) => {
+      const y0 = rows[k];
+      const lab = el("text", { x: 0, y: y0 + 4, class: "od-row" }); lab.textContent = name;
+      arr.forEach((v, i) => {
+        const isOut = k === "F" && withOut && i === arr.length - 1;
+        const cy = y0 + jitter(i + (k === "H" ? 999 : 0)) * 44;
+        const c = el("circle", { cx: x(v), cy, r: isOut ? 6 : 4, class: "od-pt od-" + k + (isOut ? " od-out" : "") });
+        pts.push({ x: x(v), y: cy, v, name, isOut });
+        if (isOut) { const t = el("text", { x: x(v) - 10, y: y0 - 30, class: "od-out-lab", "text-anchor": "end" }); t.textContent = "erreur de saisie : " + eur(v); }
+      });
+      const m = mean(arr), d = median(arr);
+      el("line", { x1: x(m), x2: x(m), y1: y0 - 30, y2: y0 + 30, class: "od-mean" });
+      el("line", { x1: x(d), x2: x(d), y1: y0 - 30, y2: y0 + 30, class: "od-med" });
+    });
+    chart.replaceChildren(svg);
+    // tableau et verdict
+    const mF = mean(F2), mH = mean(H), dF = median(F2), dH = median(H);
+    const gm = (mH - mF) / mH * 100, gd = (dH - dF) / dH * 100;
+    document.getElementById("od-mf").textContent = eur(mF);
+    document.getElementById("od-mh").textContent = eur(mH);
+    document.getElementById("od-df").textContent = eur(dF);
+    document.getElementById("od-dh").textContent = eur(dH);
+    document.getElementById("od-gm").textContent = pct(gm);
+    document.getElementById("od-gd").textContent = pct(gd);
+    document.getElementById("od-verdict").textContent = withOut
+      ? `Avec l'erreur, l'écart moyen est de ${pct(gm)} : on conclurait à l'égalité. La médiane, elle, montre déjà un écart de ${pct(gd)}.`
+      : `Après nettoyage, l'écart moyen passe à ${pct(gm)}, proche de l'écart médian (${pct(gd)}). Les deux indicateurs racontent enfin la même histoire.`;
+  };
+
+  root.querySelector(".od-toggle").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    withOut = b.dataset.out === "1";
+    root.querySelectorAll(".od-toggle button").forEach(o => { o.classList.toggle("active", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    tip.hidden = true; draw();
+  });
+  chart.addEventListener("pointermove", ev => {
+    const r = chart.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = null, bd = 14 * 14;
+    pts.forEach(p => { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } });
+    if (!best) { tip.hidden = true; return; }
+    tip.textContent = `${best.name} · ${eur(best.v)}${best.isOut ? " (erreur de saisie)" : ""}`;
+    tip.style.left = (chart.offsetLeft + best.x) + "px"; tip.style.top = (chart.offsetTop + best.y - 10) + "px"; tip.hidden = false;
+  });
+  chart.addEventListener("pointerleave", () => { tip.hidden = true; });
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  draw();
+});
