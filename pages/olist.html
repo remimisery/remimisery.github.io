@@ -6,6 +6,9 @@
   <meta name="description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, exploration des imperfections, modèle documentaire en 4 collections, 16 requêtes identiques dans les deux bases et tableau de bord Streamlit mis en ligne.">
   <title>SAE Olist : migration SQL vers MongoDB — Rémi Misery</title>
   <link rel="canonical" href="https://remimisery.github.io/pages/olist.html">
+  <link rel="alternate" hreflang="fr" href="https://remimisery.github.io/pages/olist.html">
+  <link rel="alternate" hreflang="en" href="https://remimisery.github.io/en/olist.html">
+  <meta name="alt-lang" content="../en/olist.html">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -13,16 +16,18 @@
   <meta property="og:title" content="SAE Olist : migration SQL vers MongoDB — Rémi Misery">
   <meta property="og:description" content="Étude de cas de Rémi Misery : migration de la base e-commerce Olist de SQLite vers MongoDB, exploration des imperfections, modèle documentaire en 4 collections, 16 requêtes identiques dans les deux bases et tableau de bord Streamlit mis en ligne.">
   <meta property="og:url" content="https://remimisery.github.io/pages/olist.html">
-  <meta property="og:image" content="https://remimisery.github.io/assets/images/og-image.jpg">
+  <meta property="og:image" content="https://remimisery.github.io/assets/images/og/olist.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261225">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="../assets/js/main.js?v=20261225" defer></script>
+  <script src="../assets/js/main.js?v=20261226" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -32,7 +37,7 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="stage-hero reveal">
-    <span class="kicker">SAE · BUT 3 · automne 2026</span>
+    <span class="kicker">SAE · BUT 3 · automne 2026 · <a href="../en/olist.html" hreflang="en" lang="en">English version</a></span>
     <h1>Migrer une base SQL vers MongoDB, sans perdre un seul résultat</h1>
     <p class="lead">Dans le rôle de data analysts d'un cabinet de conseil mandaté par Olist, une plateforme e-commerce brésilienne, nous avons migré sa base SQLite (9 tables, 1,5 million de lignes) vers MongoDB. Nous avons ensuite <strong>prouvé</strong> que les 16 requêtes d'analyse donnaient exactement les mêmes résultats dans les deux bases, puis construit un tableau de bord Streamlit, <strong>mis en ligne</strong>.</p>
     <div class="stage-meta">

@@ -6,6 +6,8 @@ document.documentElement.classList.add("js");
 document.addEventListener("DOMContentLoaded", () => {
   const isSubpage = /\/pages\//.test(window.location.pathname);
   const isEn = document.documentElement.lang === "en";
+  // page traduite : <meta name="alt-lang" content="chemin relatif vers l'autre langue">
+  const altLang = (document.querySelector('meta[name="alt-lang"]') || {}).content || "";
   const base = (isSubpage || /\/en\//.test(window.location.pathname)) ? "../" : "";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -14,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["en/index.html", "Home"],
     ["assets/docs/CV_Remi_Misery_EN.pdf", "Resume (PDF)"],
     ["pages/projets.html", "Projects"],
+    ["en/olist.html", "Olist case study"],
     ["pages/alternance.html", "Work-study"],
     ["pages/stage.html", "Internship"],
     ["pages/contact.html", "Contact"]
@@ -36,8 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul id="nav-menu">
           ${links.map(([href, label]) => `<li><a href="${base}${href}">${label}</a></li>`).join("")}
           ${isEn
-            ? `<li><a href="${base}index.html" class="lang-switch" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>`
-            : `<li><a href="${base}en/index.html" class="lang-switch" hreflang="en" lang="en" aria-label="English version">EN</a></li>`}
+            ? `<li><a href="${altLang || base + "index.html"}" class="lang-switch" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>`
+            : `<li><a href="${altLang || base + "en/index.html"}" class="lang-switch" hreflang="en" lang="en" aria-label="English version">EN</a></li>`}
         </ul>
       </nav>
       <button class="burger" id="nav-toggle" aria-label="${isEn ? "Open menu" : "Ouvrir le menu"}" aria-expanded="false" aria-controls="nav-menu">
